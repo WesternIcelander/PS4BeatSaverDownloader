@@ -25,12 +25,12 @@ int cmapi_load(int wait_ms)
         sceKernelUsleep(500 * 1000);
     }
     if (!version) {
-        LOG("CustomMaps: not loaded (or older than API version 1)");
+        LOG("CustomMaps: not loaded");
         return 0;
     }
     CmApi api = {.version = version()};
-    if (api.version < 1) {
-        LOG("CustomMaps: API version %d, need 1", api.version);
+    if (api.version < 2) {
+        LOG("CustomMaps: API version %d, need 2", api.version);
         return 0;
     }
     int missing = 0;
@@ -43,6 +43,7 @@ int cmapi_load(int wait_ms)
     FIND(json_free, "custommaps_json_free");
     FIND(json_root, "custommaps_json_root");
     FIND(json_get, "custommaps_json_get");
+    FIND(request_reload, "custommaps_request_reload");
     if (missing)
         return 0;
     g_cm = api;

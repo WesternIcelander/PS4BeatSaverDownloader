@@ -15,10 +15,11 @@ typedef struct CmApi {
     custommaps_json_free_fn json_free;
     custommaps_json_root_fn json_root;
     custommaps_json_get_fn json_get;
+    custommaps_request_reload_fn request_reload;
 } CmApi;
 
 extern CmApi g_cm;
 
 // Looks CustomMaps up, retrying for up to `wait_ms` (plugins load in plugins.ini order). Returns 1 when every
-// function this plugin needs was found and the API version is at least 1; logs what is missing otherwise.
+// function this plugin needs was found and the API version is at least 2; logs what is missing otherwise.
 int cmapi_load(int wait_ms);

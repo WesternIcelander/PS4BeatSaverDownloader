@@ -41,7 +41,7 @@ static void *attr_entry main_thread(void *arg)
     }
 
     if (!have_cm)
-        LOG("CustomMaps (API version 1 or later) is required: staying idle");
+        LOG("CustomMaps (API version 2 or later) is required: staying idle");
     LOG("main thread done");
     scePthreadExit(NULL);
     return NULL;

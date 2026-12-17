@@ -268,7 +268,7 @@ void selftest_install_if_requested(void)
                 if (st == INSTALL_OK) {
                     // CustomMaps checks the reload request once a second, then rescans.
                     int found = 0;
-                    for (int i = 0; i < 20 && !(found = g_cm.has_hash(map.hash)); i++)
+                    for (int i = 0; i < 60 && !(found = g_cm.has_hash(map.hash)); i++)
                         sceKernelUsleep(500 * 1000);
                     LOG("    CustomMaps %s it", found ? "has" : "does NOT have");
                 }

@@ -1,8 +1,9 @@
 #pragma once
 // Downloads a map and installs it into /data/beatsaber/CustomLevels/<PC folder name>, then asks CustomMaps to
 // reload. Steps: download the zip to tmp/, unzip into tmp/<hash>/ (src/unzip.c), check that the folder's SongCore
-// hash is BeatSaver's, rename it into CustomLevels (same file system: CustomMaps never sees half a map), write
-// CustomMaps' reload request. Blocking; plugin threads only; one install at a time.
+// hash is BeatSaver's, rename it into CustomLevels (same file system: CustomMaps never sees half a map), ask
+// CustomMaps to reload (custommaps_request_reload).
+// Blocking; plugin threads only; one install at a time.
 
 #include <stddef.h>
 #include <stdint.h>
@@ -12,7 +13,6 @@
 #define BSD_DATA_DIR      "/data/beatsaber/beatsaverdownloader"
 #define BSD_TMP_DIR       BSD_DATA_DIR "/tmp"
 #define CUSTOM_LEVELS_DIR "/data/beatsaber/CustomLevels"
-#define CM_RELOAD_REQUEST "/data/beatsaber/custommaps/reload"
 
 typedef enum { INSTALL_DOWNLOADING, INSTALL_UNZIPPING, INSTALL_CHECKING, INSTALL_DONE } InstallPhase;
 

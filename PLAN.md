@@ -4,13 +4,13 @@
 
 A GoldHEN plugin (`beatsaverdownloader.prx`) that searches BeatSaver from inside the game and downloads maps into
 `/data/beatsaber/CustomLevels/<key> (<song name> - <mapper>)/`, like BeatSaverDownloader on PC. After a download it
-writes `/data/beatsaber/custommaps/reload`, and CustomMaps shows the new map without a restart.
+calls `custommaps_request_reload()`, and CustomMaps shows the new map without a restart.
 
 It is separate from CustomMaps (decision of Siggi, 2026-12-17; `../CustomMaps/PLAN.md` step 15): the network code,
 unzip and UI can't break map loading, and CustomMaps never touches the network.
 
 **CustomMaps is a dependency** (Siggi, 2026-12-17): anyone modding Beat Saber on PS4 has it. The downloader uses its
-mod menu (CustomMaps step 13, left of the main menu), its reload request and its shared code (JSON, SHA1, map hash).
+mod menu (CustomMaps step 13, left of the main menu), its reload call and its shared code (JSON, SHA1, map hash).
 Without CustomMaps the plugin logs that and stays idle.
 
 ## Status (2026-12-17)
@@ -63,7 +63,7 @@ GoldHEN plugin (beatsaverdownloader.prx, OpenOrbis C)
  ├─ download: zip to /data/beatsaber/beatsaverdownloader/tmp, size limit, cancel
  ├─ unzip:    native inflate into CustomLevels/.<key>.partial/, path checks, then rename to the PC folder name
  ├─ verify:   SongCore hash of the unzipped map == BeatSaver's version hash
- ├─ reload:   write /data/beatsaber/custommaps/reload (CM_RELOAD_REQUEST); harmless without CustomMaps
+ ├─ reload:   custommaps_request_reload() (CustomMaps API version 2)
  ├─ queue:    /data/beatsaber/beatsaverdownloader/queue (one key per line): headless downloads, tests, PC scripts
  ├─ ui:       a "BeatSaver" entry in CustomMaps' mod menu → list (latest / search), detail, Download with progress
  └─ log:      /data/beatsaber/beatsaverdownloader.log (truncated per start)
@@ -137,7 +137,8 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
    `/data/beatsaber/beatsaverdownloader/tmp/<hash>.zip` (size checked against Content-Length, max 300 MB, progress
    reported), unzip into `tmp/<hash>/`, `custommaps_map_hash` must equal BeatSaver's hash, rename into
    `CustomLevels/<PC name>` (cut to 240 bytes keeping the `)`; ` (1)`, ` (2)` if taken, as on PC), write
-   CustomMaps' reload request. Already installed (CustomMaps' hashes, or installed this session) → nothing done.
+   CustomMaps' reload request (since 2026-12-17 the call `custommaps_request_reload`, CustomMaps API version 2, the
+   minimum: Siggi releases no CustomMaps with an older API, so there is no fallback). Already installed (CustomMaps' hashes, or installed this session) → nothing done.
    Leftovers in `tmp/` are removed at start.
    - `src/unzip.c`: entries flattened to their file name as on PC (`ZipArchiveEntry.Name`), so nothing can land
      outside the folder; an existing name isn't overwritten; stored + deflate only, CRC and sizes checked, no

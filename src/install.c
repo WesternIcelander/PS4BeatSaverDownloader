@@ -190,10 +190,9 @@ InstallStatus install_map(const BsMap *map, install_progress_fn progress, void *
         memcpy(g_recent[g_recent_count++], hash, 41);
 
     // 5. Ask CustomMaps to rescan
-    char request[128];
-    snprintf(request, sizeof(request), "beatsaverdownloader %s\n", map->key);
-    if (bfs_write_text(CM_RELOAD_REQUEST, request) != 0)
-        LOG("install %s: can't write %s", map->key, CM_RELOAD_REQUEST);
+    int reload = g_cm.request_reload();
+    if (reload != 0)
+        LOG("install %s: custommaps_request_reload -> %d", map->key, reload);
 
     const char *installed_as = dest + strlen(CUSTOM_LEVELS_DIR) + 1;
     if (folder)
