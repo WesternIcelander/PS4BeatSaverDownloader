@@ -186,12 +186,20 @@ static void run(const Request *job)
     memset(&out, 0, sizeof(out));
     InstallStatus st = INSTALL_FAILED;
     void *ctx = (void *)(intptr_t)job->id;
-    if (job->is_url) {
-        st = install_url(job->url, job->want[0] ? job->want : NULL, on_progress, ctx, &out, err, sizeof(err));
-    } else {
-        set_state(job->id, BEATSAVERDOWNLOADER_LOOKING_UP, 0, 0);
-        if (bs_get_map(job->key, &map, err, sizeof(err)) == 0 && !cancelled(job->id))
-            st = install_map(&map, on_progress, ctx, &out, err, sizeof(err));
+    for (int attempt = 0; attempt < 3; attempt++) { // BeatSaver says "slow down" (429): wait, at most twice
+        err[0] = 0;
+        if (job->is_url) {
+            st = install_url(job->url, job->want[0] ? job->want : NULL, on_progress, ctx, &out, err, sizeof(err));
+        } else {
+            set_state(job->id, BEATSAVERDOWNLOADER_LOOKING_UP, 0, 0);
+            if (bs_get_map(job->key, &map, err, sizeof(err)) == 0 && !cancelled(job->id))
+                st = install_map(&map, on_progress, ctx, &out, err, sizeof(err));
+        }
+        if (st != INSTALL_FAILED || !strstr(err, "HTTP 429") || cancelled(job->id) || attempt == 2)
+            break;
+        LOG("queue: #%d: BeatSaver asks to slow down: waiting 10 s", job->id);
+        set_state(job->id, BEATSAVERDOWNLOADER_QUEUED, 0, 0);
+        sceKernelUsleep(10 * 1000 * 1000);
     }
     scePthreadMutexLock(&g_lock);
     Request *r = &g_req[job->id % MAX_REQ];

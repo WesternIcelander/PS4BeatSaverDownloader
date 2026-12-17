@@ -8,6 +8,7 @@
 #include <orbis/libkernel.h>
 
 #include "bridge/il2cpp_bridge.h"
+#include "beatsaver.h"
 #include "cmapi.h"
 #include "https.h"
 #include "install.h"
@@ -41,6 +42,7 @@ static void *attr_entry main_thread(void *arg)
     // Plugins load in plugins.ini order: give CustomMaps time to load before looking for it.
     int have_cm = cmapi_load(30 * 1000);
     int have_https = https_init(BSD_USER_AGENT) == 0;
+    bs_hosts_init(); // debug builds: test hosts
     if (!have_https)
         LOG("HTTPS unavailable");
 

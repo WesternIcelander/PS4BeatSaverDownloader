@@ -210,6 +210,8 @@ static InstallStatus install_core(const char *what, const char *url, const char 
             snprintf(err, errcap, "cancelled");
         else if (r.failed && strcmp(r.failed, "sink") == 0)
             snprintf(err, errcap, d.too_big ? "the map is too large" : "can't save the download (disk full?)");
+        else if (r.status == 429)
+            snprintf(err, errcap, "BeatSaver asks to slow down (HTTP 429)");
         else if (r.status)
             snprintf(err, errcap, "download failed: HTTP %d", r.status);
         else
@@ -273,7 +275,17 @@ static InstallStatus install_core(const char *what, const char *url, const char 
     } else {
         static BsMap lookup; // one install at a time
         char lerr[120];
-        if (bs_get_map_by_hash(hash, &lookup, lerr, sizeof(lerr)) == 0) {
+        int rc = bs_get_map_by_hash(hash, &lookup, lerr, sizeof(lerr));
+        for (int retry = 0; retry < 2 && rc != 0 && strstr(lerr, "HTTP 429"); retry++) {
+            LOG("install %s: name lookup: BeatSaver asks to slow down: waiting 10 s", what);
+            sceKernelUsleep(10 * 1000 * 1000);
+            rc = bs_get_map_by_hash(hash, &lookup, lerr, sizeof(lerr));
+        }
+        if (rc != 0 && strstr(lerr, "HTTP 429")) { // a wrong folder name would stay: fail, the caller may try again
+            snprintf(err, errcap, "%s", lerr);
+            goto out;
+        }
+        if (rc == 0) {
             found = &lookup;
             folder_name(found, name, sizeof(name));
         } else {

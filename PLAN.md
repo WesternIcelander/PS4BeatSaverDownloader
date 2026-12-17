@@ -219,8 +219,15 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
       of downloads (its table of requests reuses the oldest of 64 slots).
     - Memory: the list holds at most 100 maps; covers are 256x256 textures kept on the GPU only (markNonReadable),
       destroyed when a new list starts.
-    - Not tried on the console: no network at all, and a real HTTP 429 (the console is reached over the same
-      network; BeatSaver didn't limit us in any test).
+    - HTTP 429 (2026-12-17, with `tools/mock-429.js`: the first request of every path gets 429, later ones go on
+      to BeatSaver; debug builds point the API and zip host at it with `beatsaverdownloader/test-hosts`). Single
+      maps, playlists and playlist maps wait 10 s and try again, at most twice; a name lookup that gets 429 waits
+      too and never falls back to an Info.dat name. Checked on the console: the start list after a 429 loads when
+      the screen opens; 56823 installed on its third try (lookup, then zip, each refused once); a key that always
+      gets 429 gave up with "BeatSaver asks to slow down (HTTP 429)"; a playlist (its file and both maps refused
+      once) installed. That run found the Info.dat naming after a 429 lookup, fixed since; the fix's console run
+      was cut short (GoldHEN's FTP went down).
+    - Not tried on the console yet: no network at all (Siggi can block the console at the router).
 
 
 After the plan (Siggi, 2026-12-17):

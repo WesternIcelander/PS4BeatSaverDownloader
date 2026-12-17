@@ -94,6 +94,13 @@ size_t bs_folder_name(const BsMap *map, char *out, size_t cap);
 // Removes the characters Windows forbids in file names (as PC BeatSaverDownloader); cut on a UTF-8 boundary.
 size_t bs_sanitize_name(const char *raw, char *out, size_t cap);
 
+// BeatSaver's API ("https://api.beatsaver.com") and map zip server ("https://r2cdn.beatsaver.com"). Debug builds
+// only: bs_hosts_init reads replacements from /data/beatsaber/beatsaverdownloader/test-hosts ("api <base URL>" and
+// "cdn <base URL>" lines), for tests against a mock server (e.g. HTTP 429). Call it once before the threads start.
+void bs_hosts_init(void);
+const char *bs_api_base(void);
+const char *bs_cdn_base(void);
+
 // Requests (beatsaver_net.c). Blocking, plugin threads only. 0 on success; *err says why not.
 int bs_get_map(const char *key, BsMap *map, char *err, size_t errcap);
 // The map that has a version with this hash (40 hex digits), e.g. to name a zip that came from elsewhere.

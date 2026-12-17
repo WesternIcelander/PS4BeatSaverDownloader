@@ -13,7 +13,7 @@
 #include "log.h"
 
 #define MAX_PL     8 // playlist requests kept; slot = id % MAX_PL
-#define CDN_ZIP    "https://r2cdn.beatsaver.com/%s.zip" // any version of a BeatSaver map, by hash
+#define CDN_ZIP    "%s/%s.zip" // any version of a BeatSaver map, by hash, on bs_cdn_base()
 #define BS_PL_URL  "https://api.beatsaver.com/"
 
 typedef struct {
@@ -119,7 +119,8 @@ void playlist_path(const char *url, const char *title, char *out, size_t cap)
     bs_sanitize_name(title && title[0] ? title : "Playlist", name, sizeof(name));
     if (!name[0] || strcmp(name, ".") == 0 || strcmp(name, "..") == 0)
         snprintf(name, sizeof(name), "Playlist");
-    if (strncmp(url, BS_PL_URL, strlen(BS_PL_URL)) == 0) // as BeatSaver's own mods save them on PC
+    size_t api = strlen(bs_api_base()); // BeatSaver (or the test API standing in for it)
+    if (strncmp(url, BS_PL_URL, strlen(BS_PL_URL)) == 0 || (strncmp(url, bs_api_base(), api) == 0 && url[api] == '/'))
         snprintf(out, cap, PLAYLISTS_DIR "/BeatSaver/BeatSaver - %s.bplist", name);
     else
         snprintf(out, cap, PLAYLISTS_DIR "/%s.bplist", name);
@@ -183,7 +184,13 @@ static int fetch(const PlRequest *job)
     char err[160] = "", title[128] = "", path[256];
     char *data = NULL;
     size_t len = 0;
-    if (bs_get_raw(job->url, &data, &len, err, sizeof(err)) != 0 ||
+    int got = bs_get_raw(job->url, &data, &len, err, sizeof(err));
+    for (int retry = 0; retry < 2 && got != 0 && strstr(err, "429") && !is_cancelled(job->id); retry++) {
+        LOG("playlist: #%d: BeatSaver asks to slow down: waiting 10 s", job->id);
+        sceKernelUsleep(10 * 1000 * 1000);
+        got = bs_get_raw(job->url, &data, &len, err, sizeof(err));
+    }
+    if (got != 0 ||
         bs_parse_bplist(data, len, title, sizeof(title), &g_songs, &g_song_count, err, sizeof(err)) != 0) {
         free(data);
         end(job->id, BEATSAVERDOWNLOADER_FAILED, err[0] ? err : "can't fetch the playlist");
@@ -247,18 +254,18 @@ static void install_song(int id, int i)
     } else {
         InstallStatus st = INSTALL_FAILED;
         void *ctx = (void *)(intptr_t)id;
-        for (int attempt = 0; attempt < 2; attempt++) {
+        for (int attempt = 0; attempt < 3; attempt++) { // BeatSaver says "slow down" (429): wait, at most twice
             err[0] = 0;
             if (s->hash[0]) { // the exact version the playlist lists
-                char url[96];
-                snprintf(url, sizeof(url), CDN_ZIP, s->hash);
+                char url[256];
+                snprintf(url, sizeof(url), CDN_ZIP, bs_cdn_base(), s->hash);
                 st = install_url(url, s->hash, on_progress, ctx, NULL, err, sizeof(err));
             } else {
                 static BsMap map; // the worker's only
                 if (bs_get_map(s->key, &map, err, sizeof(err)) == 0)
                     st = install_map(&map, on_progress, ctx, NULL, err, sizeof(err));
             }
-            if (st != INSTALL_FAILED || !strstr(err, "429") || is_cancelled(id))
+            if (st != INSTALL_FAILED || !strstr(err, "429") || is_cancelled(id) || attempt == 2)
                 break;
             LOG("playlist: #%d: BeatSaver asks to slow down: waiting 10 s", id);
             sceKernelUsleep(10 * 1000 * 1000);

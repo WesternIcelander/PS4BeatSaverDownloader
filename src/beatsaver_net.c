@@ -8,7 +8,32 @@
 #include "https.h"
 #include "log.h"
 
-#define API_BASE      "https://api.beatsaver.com"
+#include "bfs.h"
+
+static char g_api_base[160] = "https://api.beatsaver.com";
+static char g_cdn_base[160] = "https://r2cdn.beatsaver.com";
+
+const char *bs_api_base(void) { return g_api_base; }
+const char *bs_cdn_base(void) { return g_cdn_base; }
+
+void bs_hosts_init(void)
+{
+#if BSD_DEBUG
+    int fd = bfs_open_read("/data/beatsaber/beatsaverdownloader/test-hosts");
+    if (fd < 0)
+        return;
+    char text[512];
+    int64_t n = bfs_read(fd, text, sizeof(text) - 1);
+    bfs_close(fd);
+    text[n > 0 ? n : 0] = 0;
+    for (char *line = strtok(text, "\r\n"); line; line = strtok(NULL, "\r\n")) {
+        char *dst = strncmp(line, "api ", 4) == 0 ? g_api_base : strncmp(line, "cdn ", 4) == 0 ? g_cdn_base : NULL;
+        if (dst && (strncmp(line + 4, "http://", 7) == 0 || strncmp(line + 4, "https://", 8) == 0))
+            snprintf(dst, sizeof(g_api_base), "%s", line + 4);
+    }
+    LOG("TEST HOSTS: api %s, cdn %s", g_api_base, g_cdn_base);
+#endif
+}
 #define MAX_RESPONSE  (2 * 1024 * 1024)
 
 typedef struct Buffer {
@@ -89,7 +114,7 @@ int bs_get_map(const char *key, BsMap *map, char *err, size_t errcap)
 {
     char enc[64], url[160];
     url_encode(key, enc, sizeof(enc));
-    snprintf(url, sizeof(url), API_BASE "/maps/id/%s", enc);
+    snprintf(url, sizeof(url), "%s/maps/id/%s", g_api_base, enc);
     Buffer b;
     if (api_get(url, &b, err, errcap) != 0)
         return -1;
@@ -102,7 +127,7 @@ int bs_get_map_by_hash(const char *hash, BsMap *map, char *err, size_t errcap)
 {
     char enc[64], url[160];
     url_encode(hash, enc, sizeof(enc));
-    snprintf(url, sizeof(url), API_BASE "/maps/hash/%s", enc);
+    snprintf(url, sizeof(url), "%s/maps/hash/%s", g_api_base, enc);
     Buffer b;
     if (api_get(url, &b, err, errcap) != 0)
         return -1;
@@ -130,10 +155,10 @@ int bs_search_playlists(const char *query, int page_index, BsPlaylistPage *page,
     char enc[512], url[700];
     url_encode(query, enc, sizeof(enc));
     if (query[0])
-        snprintf(url, sizeof(url), API_BASE "/playlists/search/%d?q=%s&sortOrder=Relevance&includeEmpty=false&pageSize=%d",
-                 page_index, enc, BS_PAGE_SIZE);
+        snprintf(url, sizeof(url), "%s/playlists/search/%d?q=%s&sortOrder=Relevance&includeEmpty=false&pageSize=%d",
+                 g_api_base, page_index, enc, BS_PAGE_SIZE);
     else // the newest playlists are mostly spam: the curated ones
-        snprintf(url, sizeof(url), API_BASE "/playlists/search/%d?curated=true&sortOrder=Curated&pageSize=%d", page_index,
+        snprintf(url, sizeof(url), "%s/playlists/search/%d?curated=true&sortOrder=Curated&pageSize=%d", g_api_base, page_index,
                  BS_PAGE_SIZE);
     Buffer b;
     if (api_get(url, &b, err, errcap) != 0)
@@ -164,7 +189,7 @@ int bs_get_latest(const char *before, BsPage *page, char *err, size_t errcap)
     char enc[96] = "", url[256];
     if (before && *before)
         url_encode(before, enc, sizeof(enc));
-    snprintf(url, sizeof(url), API_BASE "/maps/latest?pageSize=%d&sort=FIRST_PUBLISHED%s%s", BS_PAGE_SIZE,
+    snprintf(url, sizeof(url), "%s/maps/latest?pageSize=%d&sort=FIRST_PUBLISHED%s%s", g_api_base, BS_PAGE_SIZE,
              enc[0] ? "&before=" : "", enc);
     return get_page(url, page, err, errcap);
 }
@@ -173,7 +198,7 @@ int bs_search(const char *query, const char *sort_order, int page_index, BsPage 
 {
     char enc[512], url[700];
     url_encode(query, enc, sizeof(enc));
-    snprintf(url, sizeof(url), API_BASE "/search/text/%d?q=%s&sortOrder=%s&pageSize=%d", page_index, enc, sort_order,
+    snprintf(url, sizeof(url), "%s/search/text/%d?q=%s&sortOrder=%s&pageSize=%d", g_api_base, page_index, enc, sort_order,
              BS_PAGE_SIZE);
     return get_page(url, page, err, errcap);
 }
