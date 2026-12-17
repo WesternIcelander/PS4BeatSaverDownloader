@@ -20,7 +20,7 @@ Without CustomMaps the plugin logs that and stays idle.
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
 | HTTPS | ✅ Steps 2/2b: the console's own libSceHttp/libSceSsl reaches every BeatSaver host, certificates validated; the plugin adds its own roots for older firmware |
-| Plugin code | ✅ Step 4: download, unzip, check and install a map, on the console. Step 1 partly done (UI recon open). Next: step 5 |
+| Plugin code | ✅ Steps 1–4: recon; HTTPS; API client; download, unzip and install on the console. Next: step 5 |
 
 ## Environment
 
@@ -74,7 +74,11 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
 
 ## Steps
 
-1. **Recon.** Write `docs/recon.md`:
+1. ✅ **Recon.** Done 2026-12-17, in `docs/recon.md`. The HTTPS question was settled by step 2 (the console's own
+   libSceHttp/libSceSsl; how the game makes its own requests no longer matters). The screen: `TestFlowCoordinator`
+   as our flow coordinator, a copied `LevelCollectionTableView` with detours for our rows, the search tab's
+   `InputFieldView` (the game's keyboard opens for any such field), main-thread work from `VRInputModule.Process`.
+   Not yet tried on the console: the first thing step 7 does. Original scope:
    - Which HTTPS stack a plugin can use (see step 2 options): how the game itself calls `libSceHttp` / `libSceSsl`
      (init order, pool sizes, whether it already initialised them), and whether `UnityWebRequest` survived with its
      TLS backend.
@@ -165,7 +169,8 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
 8. **In-game UI: detail and download.** Selecting a map shows its details and a Download button with progress and
    Cancel; errors (no network, BeatSaver down, disk full, unsupported map: 360-only, Noodle/Mapping Extensions) as
    text. Optional: preview audio from `previewURL`.
-9. **In-game UI: search.** Text search with the game's `UIKeyboard`; sort (relevance, latest, rating).
+9. **In-game UI: search.** Text search with the game's `UIKeyboard` (it is in the PS4 game: the level selection's
+   search tab uses it; Siggi, 2026-12-17); sort (relevance, latest, rating).
 10. **Robustness.** Without CustomMaps (logs, stays idle) and without network, game quit mid-download (temp files cleaned at next start), BeatSaver rate limits, slow or dropped
     connections, a map that already exists under another folder name, many downloads in a row, RAM use.
 
