@@ -225,9 +225,13 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
       too and never falls back to an Info.dat name. Checked on the console: the start list after a 429 loads when
       the screen opens; 56823 installed on its third try (lookup, then zip, each refused once); a key that always
       gets 429 gave up with "BeatSaver asks to slow down (HTTP 429)"; a playlist (its file and both maps refused
-      once) installed. That run found the Info.dat naming after a 429 lookup, fixed since; the fix's console run
-      was cut short (GoldHEN's FTP went down).
-    - Not tried on the console yet: no network at all (Siggi can block the console at the router).
+      once) installed. That run found the Info.dat naming after a 429 lookup; fixed, and checked: zip and lookup
+      each refused once, the map installed as "56823 (Full Of Danger - Rashed)".
+    - No internet (2026-12-17, Siggi blocked the console's TCP at the router): with REJECT the list, a map and a
+      playlist fail at once; with DROP each gives up after the 20 s timeout (0x80431068); the game stays responsive
+      either way. Messages for players: "Can't reach BeatSaver: check the internet connection (0x…)" and
+      "BeatSaver didn't answer: check the internet connection (0x…)" instead of the raw "network error". With
+      the network back the list loads again.
 
 
 After the plan (Siggi, 2026-12-17):

@@ -74,7 +74,8 @@ static int api_get(const char *url, Buffer *out, char *err, size_t errcap)
         else if (r.ssl_err)
             snprintf(err, errcap, "secure connection failed (0x%x, check 0x%x)", (unsigned)r.rc, r.ssl_detail);
         else
-            snprintf(err, errcap, "network error 0x%x in %s", (unsigned)r.rc, r.failed ? r.failed : "?");
+            https_describe((unsigned)r.rc, 0, err, errcap);
+        LOGD("GET %s: 0x%x in %s", url, (unsigned)r.rc, r.failed ? r.failed : "?");
     } else if (r.status == 404) {
         snprintf(err, errcap, "not found");
     } else if (r.status == 429) {

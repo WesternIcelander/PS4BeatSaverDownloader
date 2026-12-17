@@ -215,7 +215,7 @@ static InstallStatus install_core(const char *what, const char *url, const char 
         else if (r.status)
             snprintf(err, errcap, "download failed: HTTP %d", r.status);
         else
-            snprintf(err, errcap, "download failed (0x%x%s)", (unsigned)r.rc, r.ssl_err ? ", secure connection" : "");
+            https_describe((unsigned)r.rc, r.ssl_err != 0, err, errcap);
         goto out;
     }
     if (r.has_length && r.received != r.length) {

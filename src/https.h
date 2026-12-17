@@ -1,4 +1,9 @@
 #pragma once
+
+#define HTTPS_ERR_TIMEOUT 0x80431068u // no answer within the 20 s timeouts (seen with the network dropped)
+
+// A sentence for a player about a failed connection (no HTTP status): what went wrong, the code at the end.
+void https_describe(unsigned rc, int ssl_err, char *out, unsigned long cap);
 // HTTPS GET through the console's own libSceHttp / libSceSsl, with the console's CA certificates.
 // Blocking: call from a plugin thread, never the game's main thread. Certificates are always validated.
 

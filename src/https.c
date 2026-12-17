@@ -22,6 +22,16 @@ typedef int32_t (*http_set_recv_timeout_fn)(int32_t id, uint32_t usec);
 #define HTTP_POOL_SIZE (256 * 1024)
 #define TIMEOUT_US     (20 * 1000 * 1000)
 
+void https_describe(unsigned rc, int ssl_err, char *out, unsigned long cap)
+{
+    if (ssl_err)
+        snprintf(out, cap, "Secure connection to BeatSaver failed (0x%x)", rc);
+    else if (rc == HTTPS_ERR_TIMEOUT)
+        snprintf(out, cap, "BeatSaver didn't answer: check the internet connection (0x%x)", rc);
+    else
+        snprintf(out, cap, "Can't reach BeatSaver: check the internet connection (0x%x)", rc);
+}
+
 // sceHttpsEnableOption flags (as on Vita). Server verify, CN check and known-CA check are on by default; the
 // certificate dates are not (an expired certificate was accepted on the console, 2026-12-17), so turn them on.
 #define HTTPS_FLAG_SERVER_VERIFY    0x01
