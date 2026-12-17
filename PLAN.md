@@ -222,6 +222,19 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
     - Not tried on the console: no network at all, and a real HTTP 429 (the console is reached over the same
       network; BeatSaver didn't limit us in any test).
 
+
+After the plan (Siggi, 2026-12-17):
+
+- **Play button.** An installed map's button says "Play" (no more greyed-out "Installed"): it closes the BeatSaver
+  screen and opens Solo with the map selected in Custom Levels, not started, so the player picks characteristic and
+  difficulty. As the main menu's Solo button: `LevelSelectionFlowCoordinator.Setup(State)` on the Solo flow
+  (State: category CustomSongs, the level's pack and level from `BeatmapLevelsModel`, no beatmap key), then
+  `MainFlowCoordinator.HandleMainMenuViewControllerDidFinish(…, SoloFreePlay)` once our screen is dismissed.
+  Checked on the console: download, Play (Solo opened on the map), deleted with CustomMaps' delete button, the
+  BeatSaver screen offered Download again.
+- **Delete button** in the level detail view: CustomMaps adds it (08bd86c), as BetterSongList on PC. A map counts as
+  installed for this plugin only as long as CustomMaps lists it, once it has.
+
 Later / maybe: curated and ranked lists, playlists (`.bplist`), updating a map to its latest version, deleting maps,
 a "more by this mapper" link, one-click from BeatSaver's site (no: needs a PC-side helper).
 

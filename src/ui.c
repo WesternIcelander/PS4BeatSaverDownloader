@@ -34,6 +34,14 @@
 #define TESTFLOW_RIGHT_VC       0xC0  // TestFlowCoordinator._rightViewController
 #define FLOW_IS_ACTIVATED       0xA2  // FlowCoordinator._isActivated
 #define MAINFLOW_OPTIONS_VC     0x108 // MainFlowCoordinator._optionsViewController
+#define MAINFLOW_SOLO           0xB8  // MainFlowCoordinator._soloFreePlayFlowCoordinator
+#define MAINFLOW_MAIN_MENU_VC   0xF8  // MainFlowCoordinator._mainMenuViewController
+#define MAINFLOW_LEVELS_MODEL   0x128 // MainFlowCoordinator._beatmapLevelsModel
+#define STATE_CATEGORY_HAS      0x10  // LevelSelectionFlowCoordinator.State.levelCategory (Nullable: hasValue)
+#define STATE_CATEGORY_VALUE    0x14  //   (value)
+#define STATE_PACK              0x18  // State.beatmapLevelPack
+#define STATE_LEVEL             0x38  // State.beatmapLevel (beatmapKey at 0x20 left empty: the player picks)
+#define LEVEL_CATEGORY_CUSTOM   2     // SelectLevelCategoryViewController.LevelCategory.CustomSongs
 #define LCTV_TABLE_VIEW         0x20  // LevelCollectionTableView._tableView
 #define LCTV_ALPHABET           0x28  // LevelCollectionTableView._alphabetScrollbar
 #define LCTV_CELL_PREFAB        0x30  // LevelCollectionTableView._levelCellPrefab
@@ -93,6 +101,10 @@
 #define RVA_KEYBOARD_ADD_OK           0x019BB1D0 // HMUI.UIKeyboard.add_okButtonWasPressedEvent
 #define RVA_SEGMENTED_SET_TEXTS       0x021FFDE0 // TextSegmentedControl.SetTexts(IReadOnlyList<string>, HashSet<int>)
 #define RVA_SEGMENTED_SELECT          0x021FFC90 // SegmentedControl.SelectCellWithNumber(int)
+#define RVA_LEVELS_GET_LEVEL          0x00987780 // BeatmapLevelsModel.GetBeatmapLevel(string)
+#define RVA_LEVELS_GET_PACK_FOR_LEVEL 0x00987620 // BeatmapLevelsModel.GetLevelPackForLevelId(string)
+#define RVA_LEVEL_SELECTION_SETUP     0x01BFCA30 // LevelSelectionFlowCoordinator.Setup(State)
+#define RVA_MAINFLOW_MENU_DID_FINISH  0x01BFF750 // MainFlowCoordinator.HandleMainMenuViewControllerDidFinish (Solo button)
 #define RVA_TABLE_SELECT              0x019E0AB0 // TableView.SelectCellWithIdx(int, bool)
 #define RVA_TABLE_SCROLL_TO           0x019DD010 // TableView.ScrollToCellWithIdx(int, ScrollPositionType, bool)
 
@@ -575,6 +587,74 @@ static void *find_button(const char *wanted)
 
 static void update_status(void);
 
+// After our screen is dismissed: open Solo as its menu button does; Setup has given it the level to select.
+static void on_dismissed_for_play(void *context, const MethodInfo *method)
+{
+    (void)context;
+    (void)method;
+    void *main_flow = g_cm.menu_flow_coordinator();
+    if (!main_flow)
+        return;
+    int32_t solo = 0; // MainMenuViewController.MenuButton.SoloFreePlay
+    void *args[2] = {AT(main_flow, MAINFLOW_MAIN_MENU_VC, void *), &solo};
+    call("MainFlowCoordinator.HandleMainMenuViewControllerDidFinish",
+         M("", "MainFlowCoordinator", RVA_MAINFLOW_MENU_DID_FINISH), main_flow, args);
+    LOG("ui: play: Solo opened%s", g_err[0] ? " (failed)" : "");
+}
+
+// "Play" on an installed map: Solo with the map selected in Custom Levels (not started: the player picks the
+// characteristic and difficulty), as the level's own list would show it.
+static void play_selected(void)
+{
+    void *main_flow = g_cm.menu_flow_coordinator();
+    if (!main_flow || !g_have_sel)
+        return;
+    char level_id[64];
+    int n = snprintf(level_id, sizeof(level_id), "custom_level_%s", g_sel_map.hash);
+    for (int i = 13; i < n; i++) // SongCore's ids use the upper-case hash
+        if (level_id[i] >= 'a' && level_id[i] <= 'z')
+            level_id[i] = (char)(level_id[i] - 32);
+    void *model = AT(main_flow, MAINFLOW_LEVELS_MODEL, void *);
+    void *idargs[1] = {il2cpp.string_new(level_id)};
+    void *level = model ? call("BeatmapLevelsModel.GetBeatmapLevel", M("", "BeatmapLevelsModel", RVA_LEVELS_GET_LEVEL),
+                               model, idargs) : NULL;
+    void *pack = model ? call("BeatmapLevelsModel.GetLevelPackForLevelId",
+                              M("", "BeatmapLevelsModel", RVA_LEVELS_GET_PACK_FOR_LEVEL), model, idargs) : NULL;
+    if (!level || !pack) {
+        LOG("ui: play %s: not in the song list (level %p, pack %p)", level_id, level, pack);
+        set_text(g_d_status, "Not in the song list yet: try again in a moment");
+        snprintf(g_last_status, sizeof(g_last_status), "-");
+        return;
+    }
+    // LevelSelectionFlowCoordinator.State is nested: its class comes from the field Setup stores it in.
+    static Il2CppClass *state_k;
+    if (!state_k) {
+        FieldInfo *f = il2cpp.class_get_field_from_name(bridge_find_class(NULL, "", "LevelSelectionFlowCoordinator"),
+                                                        "_startState");
+        state_k = f ? il2cpp.class_from_type(il2cpp.field_get_type(f)) : NULL;
+    }
+    void *state = state_k ? il2cpp.object_new(state_k) : NULL;
+    if (!state) {
+        LOG("ui: play: no LevelSelectionFlowCoordinator.State class");
+        return;
+    }
+    AT(state, STATE_CATEGORY_HAS, uint8_t) = 1;
+    AT(state, STATE_CATEGORY_VALUE, int32_t) = LEVEL_CATEGORY_CUSTOM;
+    set_ref(state, STATE_PACK, pack);
+    set_ref(state, STATE_LEVEL, level);
+    void *sargs[1] = {state};
+    call("LevelSelectionFlowCoordinator.Setup", M("", "LevelSelectionFlowCoordinator", RVA_LEVEL_SELECTION_SETUP),
+         AT(main_flow, MAINFLOW_SOLO, void *), sargs);
+    LOG("ui: play %s (%s)", g_sel_map.key, level_id);
+    if (g_keyboard_manager)
+        call("UIKeyboardManager.CloseKeyboard", M("", "UIKeyboardManager", RVA_KEYBOARD_MANAGER_CLOSE), g_keyboard_manager, NULL);
+    int32_t direction = 0;
+    uint8_t no = 0;
+    Il2CppObject *done = bridge_new_delegate(bridge_find_class(NULL, "System", "Action"), (void *)on_dismissed_for_play, NULL);
+    void *dargs[4] = {g_flow, &direction, done, &no};
+    call("FlowCoordinator.DismissFlowCoordinator", M("HMUI", "FlowCoordinator", RVA_FLOW_DISMISS), main_flow, dargs);
+}
+
 static void on_download(void *context, const MethodInfo *method)
 {
     (void)context;
@@ -582,6 +662,10 @@ static void on_download(void *context, const MethodInfo *method)
     if (!g_have_sel)
         return;
     const BsMap *m = &g_sel_map;
+    if (install_is_installed(m->hash)) {
+        play_selected();
+        return;
+    }
     UiRequest *r = request_for(m->key);
     BeatSaverDownloaderStatus st;
     st.size = sizeof(st);
@@ -787,15 +871,15 @@ static void update_status(void)
     BeatSaverDownloaderStatus st;
     st.size = sizeof(st);
     int have = r && queue_status(r->id, &st) == 0;
-    int done_ok = have && (st.state == BEATSAVERDOWNLOADER_INSTALLED || st.state == BEATSAVERDOWNLOADER_ALREADY_INSTALLED);
-    if (have && st.state == BEATSAVERDOWNLOADER_FAILED) {
+    // Installed: whatever a request said, CustomMaps decides (a map deleted since is not installed).
+    if (install_is_installed(m->hash)) {
+        snprintf(label, sizeof(label), "Play");
+        snprintf(status, sizeof(status), "Installed");
+    } else if (have && st.state == BEATSAVERDOWNLOADER_FAILED) {
         snprintf(status, sizeof(status), "<color=#ff8a5a>%s</color>", st.error);
         snprintf(label, sizeof(label), "Retry");
-    } else if (install_is_installed(m->hash) || done_ok) {
-        snprintf(label, sizeof(label), "Installed");
-        interactable = 0;
-        if (have && st.state == BEATSAVERDOWNLOADER_INSTALLED)
-            snprintf(status, sizeof(status), "Installed: find it in Custom Levels");
+    } else if (have && (st.state == BEATSAVERDOWNLOADER_INSTALLED || st.state == BEATSAVERDOWNLOADER_ALREADY_INSTALLED)) {
+        // Finished but not installed any more (deleted since): offer it again.
     } else if (have && st.state == BEATSAVERDOWNLOADER_CANCELLED) {
         snprintf(status, sizeof(status), "Cancelled");
     } else if (have) {

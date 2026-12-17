@@ -117,6 +117,10 @@ static int get_page(const char *url, BsPage *page, char *err, size_t errcap)
     if (api_get(url, &b, err, errcap) != 0)
         return -1;
     int rc = bs_parse_page_json(b.data, b.len, page, err, errcap);
+    if (rc != 0) { // e.g. an HTML error page while BeatSaver has trouble
+        LOG("BeatSaver page unreadable: %s", err);
+        snprintf(err, errcap, "BeatSaver sent an unreadable answer: try again later");
+    }
     free(b.data);
     return rc;
 }
