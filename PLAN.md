@@ -19,7 +19,7 @@ Without CustomMaps the plugin logs that and stays idle.
 |---|---|
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| HTTPS | ✅ Step 2: the console's own libSceHttp/libSceSsl reaches every BeatSaver host, certificates validated |
+| HTTPS | ✅ Steps 2/2b: the console's own libSceHttp/libSceSsl reaches every BeatSaver host, certificates validated; the plugin adds its own roots for older firmware |
 | Plugin code | Skeleton + `src/https.c`. Step 1 partly done (`docs/recon.md`; UI recon waits for CustomMaps' mod menu). Next: step 3 |
 
 ## Environment
@@ -104,6 +104,20 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
    - `sceHttpsSetSslCallback` on a request id fails (0x80431100); not needed, so not used.
    - CustomMaps is found with `custommaps_find` from a plugin thread 1 s after load. Not checked yet: running without
      CustomMaps and without network (step 10).
+2b. ✅ **Own root certificates** (Siggi, 2026-12-17: firmware older than 9.00, e.g. 5.05, may lack the Let's Encrypt
+    roots; no such console here). The plugin adds ISRG Root X1/X2, GlobalSign Root CA and GTS Root R4
+    (`assets/roots/`, embedded by `tools/make-roots.js`) plus any `*.pem` in
+    `/data/beatsaber/beatsaverdownloader/certs/` to its own HTTP context with `sceHttpsLoadCert` (not the system's
+    or the game's). Tested with a self-signed stand-in: `tools/make-test-ca.sh` makes an RSA and an ECDSA chain (root
+    → intermediate → leaf for the PC's IP), `tools/test-https-server.js` serves them on 8443 / 8444. Checks:
+    without the test roots in `certs/` the test server is refused; with them it loads; amazon.com (DigiCert, not a
+    bundled root) still loads, so the console's own store still applies. Can't test here: whether an old firmware's
+    TLS stack handles BeatSaver's ECDSA certificates and current cipher suites at all.
+    Done 2026-12-17. On the console: `sceHttpsLoadCert` takes the PEM text (4 bundled roots, 6 with the test file:
+    0x0). Without the test roots both test chains are refused (0x20, unknown CA); with them in one `.pem` file both
+    load, RSA and ECDSA (P-384 root → P-256 leaf, shaped like Let's Encrypt's), and amazon.com still loads; all
+    BeatSaver hosts and the "must fail" checks as in step 2 (13 of 13). The first run found a bug: the PEM splitter
+    only read the first certificate of a file; each certificate is now copied on its own.
 3. **API client.** JSON parsing from CustomMaps' exports (see Decisions 9), map-by-key, search and latest into C structs, with a host test against saved BeatSaver responses.
 4. **Download, unzip, install.** Download to a temp file; native inflate; reject absolute paths, `..`, and files outside
    the map folder; cap total size; unzip into a hidden `.partial` folder and rename to the PC name when complete, so

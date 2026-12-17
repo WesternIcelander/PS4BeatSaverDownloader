@@ -45,3 +45,6 @@ Several functions are declared without prototypes in OpenOrbis (`sceHttpsGetSslE
 step 2. Default checks are server verify, host name (CN) and known CA, but **not** the certificate dates:
 `sceHttpsEnableOption(template, 0x3d)` adds them. Failure detail from `sceHttpsGetSslError`: 0x04 host name,
 0x08 expired, 0x10 not yet valid, 0x20 unknown CA.
+
+**Extra roots (step 2b):** `sceHttpsLoadCert(httpCtx, count, const SslPem *list[], NULL, NULL)` with PEM text
+(`ptr`, `size` without the NUL) adds trust anchors to that HTTP context only; the console's own store still applies.
