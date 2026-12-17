@@ -16,8 +16,9 @@
 
 typedef enum { INSTALL_DOWNLOADING, INSTALL_UNZIPPING, INSTALL_CHECKING, INSTALL_DONE } InstallPhase;
 
-// Progress for a UI: bytes done / total (total 0 if unknown). Called on the installing thread.
-typedef void (*install_progress_fn)(void *ctx, InstallPhase phase, uint64_t done, uint64_t total);
+// Progress for a UI: bytes done / total (total 0 if unknown). Called on the installing thread. Returning nonzero
+// cancels the install (honoured until the map is moved into CustomLevels; the install then fails with "cancelled").
+typedef int (*install_progress_fn)(void *ctx, InstallPhase phase, uint64_t done, uint64_t total);
 
 typedef enum {
     INSTALL_OK = 0,

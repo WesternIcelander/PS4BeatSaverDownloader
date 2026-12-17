@@ -303,8 +303,9 @@ static void *sprite_from_image(const unsigned char *bytes, size_t len)
     uint32_t root = il2cpp.gchandle_new(tex, false);
     Il2CppArray *arr = il2cpp.array_new(bridge_find_class(NULL, "System", "Byte"), (uintptr_t)len);
     memcpy(bridge_array_data(arr), bytes, len);
-    void *load_args[2] = {tex, arr};
-    Il2CppObject *ok = call("ImageConversion.LoadImage", N("UnityEngine", "ImageConversion", "LoadImage", 2), NULL, load_args);
+    uint8_t no_readable = 1; // markNonReadable: the pixels live on the GPU only (no second copy in RAM)
+    void *load_args[3] = {tex, arr, &no_readable};
+    Il2CppObject *ok = call("ImageConversion.LoadImage", N("UnityEngine", "ImageConversion", "LoadImage", 3), NULL, load_args);
     void *sprite = NULL;
     if (ok && *(uint8_t *)il2cpp.object_unbox(ok)) {
         Il2CppObject *bw = call("Texture.width", N("UnityEngine", "Texture", "get_width", 0), tex, NULL);
@@ -473,7 +474,7 @@ typedef struct {
     int last_state;
 } UiRequest;
 static UiRequest g_ui_req[64];
-static int g_ui_req_count;
+static int g_ui_req_count, g_ui_req_next;
 
 static UiRequest *request_for(const char *key)
 {
@@ -581,12 +582,23 @@ static void on_download(void *context, const MethodInfo *method)
     if (!g_have_sel)
         return;
     const BsMap *m = &g_sel_map;
+    UiRequest *r = request_for(m->key);
+    BeatSaverDownloaderStatus st;
+    st.size = sizeof(st);
+    if (r && queue_status(r->id, &st) == 0 && st.state < BEATSAVERDOWNLOADER_INSTALLED) { // running: the button cancels
+        LOG("ui: cancel %s (request %d) -> %d", m->key, r->id, queue_cancel(r->id));
+        update_status();
+        return;
+    }
     int id = queue_request_key(m->key);
     LOG("ui: download %s -> request %d", m->key, id);
-    UiRequest *r = request_for(m->key);
     if (id > 0) {
-        if (!r && g_ui_req_count < 64)
-            r = &g_ui_req[g_ui_req_count++];
+        if (!r) {
+            if (g_ui_req_count < 64)
+                r = &g_ui_req[g_ui_req_count++];
+            else
+                r = &g_ui_req[g_ui_req_next++ % 64]; // the oldest; its status is only kept for 64 requests anyway
+        }
         if (r) {
             snprintf(r->key, sizeof(r->key), "%s", m->key);
             r->id = id;
@@ -638,7 +650,9 @@ static int build_detail(void *options, void *level_table)
     if (g_d_title)
         set_bool_prop(g_d_title, "TMPro", "TMP_Text", "set_enableWordWrapping", 0); // one line, cut with "..."
     g_d_info = make_text(t, text_template, "Info", 3.0f, TMP_ALIGN_TOPLEFT, 0.04f, 0.17f, 0.96f, 0.58f);
-    g_d_status = make_text(t, text_template, "Status", 3.4f, TMP_ALIGN_CENTER, 0.02f, 0.11f, 0.98f, 0.17f);
+    g_d_status = make_text(t, text_template, "Status", 3.4f, TMP_ALIGN_CENTER, 0.02f, 0.10f, 0.98f, 0.18f);
+    if (g_d_status) // a box shorter than a line shows nothing at all: never cut it
+        set_int(g_d_status, "TMPro", "TMP_Text", "set_overflowMode", 0);
     if (g_d_info) {
         set_int(g_d_info, "TMPro", "TMP_Text", "set_overflowMode", 0); // Overflow: never cut the details
         set_int(g_d_info, "TMPro", "TMP_Text", "set_maxVisibleLines", 99);
@@ -773,32 +787,37 @@ static void update_status(void)
     BeatSaverDownloaderStatus st;
     st.size = sizeof(st);
     int have = r && queue_status(r->id, &st) == 0;
+    int done_ok = have && (st.state == BEATSAVERDOWNLOADER_INSTALLED || st.state == BEATSAVERDOWNLOADER_ALREADY_INSTALLED);
     if (have && st.state == BEATSAVERDOWNLOADER_FAILED) {
         snprintf(status, sizeof(status), "<color=#ff8a5a>%s</color>", st.error);
         snprintf(label, sizeof(label), "Retry");
-    } else if (install_is_installed(m->hash) || (have && st.state >= BEATSAVERDOWNLOADER_INSTALLED)) {
+    } else if (install_is_installed(m->hash) || done_ok) {
         snprintf(label, sizeof(label), "Installed");
         interactable = 0;
         if (have && st.state == BEATSAVERDOWNLOADER_INSTALLED)
             snprintf(status, sizeof(status), "Installed: find it in Custom Levels");
+    } else if (have && st.state == BEATSAVERDOWNLOADER_CANCELLED) {
+        snprintf(status, sizeof(status), "Cancelled");
     } else if (have) {
-        interactable = 0;
+        // Running: the button cancels; the status line says how far it got.
+        snprintf(label, sizeof(label), "Cancel");
         switch (st.state) {
         case BEATSAVERDOWNLOADER_QUEUED:
-            snprintf(label, sizeof(label), "Waiting");
+            snprintf(status, sizeof(status), "Waiting for the downloads before it");
             break;
         case BEATSAVERDOWNLOADER_DOWNLOADING:
             if (st.total)
-                snprintf(label, sizeof(label), "%d%%", (int)(st.done * 100 / st.total));
+                snprintf(status, sizeof(status), "Downloading: %d%% of %.1f MB", (int)(st.done * 100 / st.total),
+                         st.total / 1048576.0);
             else
-                snprintf(label, sizeof(label), "Downloading");
+                snprintf(status, sizeof(status), "Downloading: %.1f MB", st.done / 1048576.0);
             break;
         case BEATSAVERDOWNLOADER_UNZIPPING:
         case BEATSAVERDOWNLOADER_CHECKING:
-            snprintf(label, sizeof(label), "Installing");
+            snprintf(status, sizeof(status), "Installing");
             break;
         default:
-            snprintf(label, sizeof(label), "Starting");
+            snprintf(status, sizeof(status), "Asking BeatSaver");
         }
     }
     if (strcmp(status, g_last_status) != 0) {

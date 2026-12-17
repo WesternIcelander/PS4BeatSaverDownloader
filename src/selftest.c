@@ -229,7 +229,7 @@ void selftest_api_if_requested(void)
 
 #define INSTALL_TRIGGER_PATH DATA_DIR "/install-test"
 
-static void install_progress(void *ctx, InstallPhase phase, uint64_t done, uint64_t total)
+static int install_progress(void *ctx, InstallPhase phase, uint64_t done, uint64_t total)
 {
     static const char *const names[] = {"downloading", "unzipping", "checking", "done"};
     static uint64_t last;
@@ -237,6 +237,7 @@ static void install_progress(void *ctx, InstallPhase phase, uint64_t done, uint6
         last = done;
         LOG("    progress: %s %llu / %llu", names[phase], (unsigned long long)done, (unsigned long long)total);
     }
+    return 0;
 }
 
 // The trigger file lists BeatSaver keys, one per line; each is looked up and installed.
@@ -301,8 +302,9 @@ void selftest_requests_if_requested(void)
     beatsaverdownloader_request_key_fn req_key = beatsaverdownloader_find("beatsaverdownloader_request_key");
     beatsaverdownloader_request_url_fn req_url = beatsaverdownloader_find("beatsaverdownloader_request_url");
     beatsaverdownloader_request_status_fn status = beatsaverdownloader_find("beatsaverdownloader_request_status");
-    if (!version || !req_key || !req_url || !status) {
-        LOG("request test: FAIL: exports not found (%p %p %p %p)", version, req_key, req_url, status);
+    beatsaverdownloader_request_cancel_fn cancel = beatsaverdownloader_find("beatsaverdownloader_request_cancel");
+    if (!version || !req_key || !req_url || !status || !cancel) {
+        LOG("request test: FAIL: exports not found (%p %p %p %p %p)", version, req_key, req_url, status, cancel);
         return;
     }
     LOG("request test: API version %d", version());
@@ -317,6 +319,20 @@ void selftest_requests_if_requested(void)
         int id = 0;
         if (strncmp(line, "key ", 4) == 0) {
             id = req_key(line + 4);
+        } else if (strncmp(line, "cancelnow ", 10) == 0) { // cancel at once (queued or just started)
+            id = req_key(line + 10);
+            LOG("request test: cancel #%d -> %d", id, cancel(id));
+        } else if (strncmp(line, "cancel ", 7) == 0) { // cancel once some bytes are downloaded
+            id = req_key(line + 7);
+            BeatSaverDownloaderStatus st;
+            for (int t = 0; id > 0 && t < 300; t++) {
+                st.size = sizeof(st);
+                if (status(id, &st) != 0 || st.state > BEATSAVERDOWNLOADER_DOWNLOADING ||
+                    (st.state == BEATSAVERDOWNLOADER_DOWNLOADING && st.done > 0))
+                    break;
+                sceKernelUsleep(20 * 1000);
+            }
+            LOG("request test: cancel #%d at %llu bytes -> %d", id, (unsigned long long)st.done, cancel(id));
         } else if (strncmp(line, "url ", 4) == 0) {
             char *url = line + 4, *hash = strchr(url, ' ');
             if (hash)
@@ -330,7 +346,7 @@ void selftest_requests_if_requested(void)
         line = next;
     }
     static const char *names[] = {"queued", "looking up", "downloading", "unzipping", "checking", "INSTALLED",
-                                  "ALREADY INSTALLED", "FAILED"};
+                                  "ALREADY INSTALLED", "FAILED", "CANCELLED"};
     for (int i = 0; i < count; i++) {
         BeatSaverDownloaderStatus st;
         int last = -1;
@@ -341,7 +357,7 @@ void selftest_requests_if_requested(void)
                 break;
             }
             if (st.state != last) {
-                LOG("request test: #%d %s %llu/%llu", ids[i], names[st.state & 7], (unsigned long long)st.done,
+                LOG("request test: #%d %s %llu/%llu", ids[i], names[st.state <= 8 ? st.state : 7], (unsigned long long)st.done,
                     (unsigned long long)st.total);
                 last = st.state;
             }
@@ -349,7 +365,7 @@ void selftest_requests_if_requested(void)
                 break;
             sceKernelUsleep(100 * 1000);
         }
-        LOG("request test: #%d done: %s hash=%s folder=\"%s\" error=\"%s\"", ids[i], names[st.state & 7], st.hash,
+        LOG("request test: #%d done: %s hash=%s folder=\"%s\" error=\"%s\"", ids[i], names[st.state <= 8 ? st.state : 7], st.hash,
             st.folder, st.error);
         if (st.state == BEATSAVERDOWNLOADER_INSTALLED) {
             int found = 0;

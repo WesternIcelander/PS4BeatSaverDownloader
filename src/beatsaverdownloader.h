@@ -14,8 +14,9 @@
 #include <orbis/libkernel.h>
 
 // The version of this interface the installed plugin offers (beatsaverdownloader_api_version). Version 1: everything
-// below except what is marked with a later version.
-#define BEATSAVERDOWNLOADER_API_VERSION 1
+// below except what is marked with a later version. Version 2: beatsaverdownloader_request_cancel and
+// BEATSAVERDOWNLOADER_CANCELLED.
+#define BEATSAVERDOWNLOADER_API_VERSION 2
 int beatsaverdownloader_api_version(void);
 typedef int (*beatsaverdownloader_api_version_fn)(void);
 
@@ -49,6 +50,7 @@ enum {
     BEATSAVERDOWNLOADER_INSTALLED = 5,         // done; CustomMaps has been asked to reload
     BEATSAVERDOWNLOADER_ALREADY_INSTALLED = 6, // done; a map with this hash was installed already
     BEATSAVERDOWNLOADER_FAILED = 7,            // done; error says why
+    BEATSAVERDOWNLOADER_CANCELLED = 8,         // done; cancelled (API version 2), nothing installed
 };
 
 typedef struct {
@@ -64,6 +66,13 @@ typedef struct {
 // Fills *status for a request id. Returns 0, or -1 if the id is unknown (the last 64 requests are kept).
 int beatsaverdownloader_request_status(int id, BeatSaverDownloaderStatus *status);
 typedef int (*beatsaverdownloader_request_status_fn)(int id, BeatSaverDownloaderStatus *status);
+
+// API version 2. Cancels a request that hasn't finished: a queued one at once, a running one within a moment (it ends
+// as ..._CANCELLED, unless it was already moving the map into place: then it ends as ..._INSTALLED). Returns 0, or -1
+// if the id is unknown or the request has finished. A request for the same map made by someone else is the same
+// request (same id): cancelling it cancels it for both.
+int beatsaverdownloader_request_cancel(int id);
+typedef int (*beatsaverdownloader_request_cancel_fn)(int id);
 
 // A raw 3-argument PS4 syscall: the result, or -1 if the kernel reported an error.
 static inline long beatsaverdownloader_syscall3(long number, long a, long b, long c)

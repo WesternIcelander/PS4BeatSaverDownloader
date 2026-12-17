@@ -20,6 +20,7 @@ typedef struct {
     char key[16];
     char url[1024];
     char want[41];   // expected hash for URL requests, or ""
+    int cancel;      // queue_cancel was called
     BeatSaverDownloaderStatus st;
 } Request;
 
@@ -32,7 +33,7 @@ static volatile int g_running;
 static int finished(int state)
 {
     return state == BEATSAVERDOWNLOADER_INSTALLED || state == BEATSAVERDOWNLOADER_ALREADY_INSTALLED ||
-           state == BEATSAVERDOWNLOADER_FAILED;
+           state == BEATSAVERDOWNLOADER_FAILED || state == BEATSAVERDOWNLOADER_CANCELLED;
 }
 
 static int is_hex(const char *s, size_t min, size_t max)
@@ -124,6 +125,35 @@ int queue_status(int id, BeatSaverDownloaderStatus *status)
     return rc;
 }
 
+int queue_cancel(int id)
+{
+    if (id <= 0 || !g_running)
+        return -1;
+    int rc = -1;
+    scePthreadMutexLock(&g_lock);
+    Request *r = &g_req[id % MAX_REQ];
+    if (r->id == id && !finished(r->st.state)) {
+        if (r->st.state == BEATSAVERDOWNLOADER_QUEUED) {
+            r->st.state = BEATSAVERDOWNLOADER_CANCELLED;
+            snprintf(r->st.error, sizeof(r->st.error), "cancelled");
+        }
+        r->cancel = 1; // a running one sees it at its next progress report
+        rc = 0;
+        LOG("queue: #%d cancel", id);
+    }
+    scePthreadMutexUnlock(&g_lock);
+    return rc;
+}
+
+static int cancelled(int id)
+{
+    scePthreadMutexLock(&g_lock);
+    Request *r = &g_req[id % MAX_REQ];
+    int c = r->id == id && r->cancel;
+    scePthreadMutexUnlock(&g_lock);
+    return c;
+}
+
 // --- Worker ------------------------------------------------------------------------------------------------------
 
 static void set_state(int id, int state, uint64_t done, uint64_t total)
@@ -138,12 +168,13 @@ static void set_state(int id, int state, uint64_t done, uint64_t total)
     scePthreadMutexUnlock(&g_lock);
 }
 
-static void on_progress(void *ctx, InstallPhase phase, uint64_t done, uint64_t total)
+static int on_progress(void *ctx, InstallPhase phase, uint64_t done, uint64_t total)
 {
     int id = (int)(intptr_t)ctx;
     static const int states[] = {BEATSAVERDOWNLOADER_DOWNLOADING, BEATSAVERDOWNLOADER_UNZIPPING,
                                  BEATSAVERDOWNLOADER_CHECKING, BEATSAVERDOWNLOADER_CHECKING};
     set_state(id, states[phase], phase == INSTALL_DOWNLOADING ? done : total, total);
+    return cancelled(id);
 }
 
 static void run(const Request *job)
@@ -158,12 +189,17 @@ static void run(const Request *job)
         st = install_url(job->url, job->want[0] ? job->want : NULL, on_progress, ctx, &out, err, sizeof(err));
     } else {
         set_state(job->id, BEATSAVERDOWNLOADER_LOOKING_UP, 0, 0);
-        if (bs_get_map(job->key, &map, err, sizeof(err)) == 0)
+        if (bs_get_map(job->key, &map, err, sizeof(err)) == 0 && !cancelled(job->id))
             st = install_map(&map, on_progress, ctx, &out, err, sizeof(err));
     }
     scePthreadMutexLock(&g_lock);
     Request *r = &g_req[job->id % MAX_REQ];
-    if (r->id == job->id) {
+    int was_cancelled = r->id == job->id && r->cancel && st != INSTALL_OK;
+    if (was_cancelled) {
+        snprintf(err, sizeof(err), "cancelled");
+        r->st.state = BEATSAVERDOWNLOADER_CANCELLED;
+        snprintf(r->st.error, sizeof(r->st.error), "cancelled");
+    } else if (r->id == job->id) {
         r->st.state = st == INSTALL_OK ? BEATSAVERDOWNLOADER_INSTALLED
                       : st == INSTALL_ALREADY ? BEATSAVERDOWNLOADER_ALREADY_INSTALLED
                                               : BEATSAVERDOWNLOADER_FAILED;
@@ -173,7 +209,7 @@ static void run(const Request *job)
     }
     scePthreadMutexUnlock(&g_lock);
     LOG("queue: #%d %s: %s%s", job->id, job->is_url ? job->url : job->key,
-        st == INSTALL_OK ? "installed as " : st == INSTALL_ALREADY ? "already installed" : "FAILED: ",
+        st == INSTALL_OK ? "installed as " : st == INSTALL_ALREADY ? "already installed" : was_cancelled ? "" : "FAILED: ",
         st == INSTALL_OK ? out.folder : st == INSTALL_FAILED ? err : "");
 }
 
@@ -234,7 +270,7 @@ static void *worker(void *arg)
         scePthreadMutexLock(&g_lock);
         if (g_next_run < g_next_id) {
             Request *r = &g_req[g_next_run % MAX_REQ];
-            if (r->id == g_next_run) {
+            if (r->id == g_next_run && r->st.state == BEATSAVERDOWNLOADER_QUEUED) { // not cancelled meanwhile
                 job = *r;
                 have = 1;
             }

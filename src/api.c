@@ -15,3 +15,5 @@ attr_export int beatsaverdownloader_request_status(int id, BeatSaverDownloaderSt
 {
     return queue_status(id, status);
 }
+
+attr_export int beatsaverdownloader_request_cancel(int id) { return queue_cancel(id); }

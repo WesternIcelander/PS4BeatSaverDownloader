@@ -20,7 +20,7 @@ Without CustomMaps the plugin logs that and stays idle.
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
 | HTTPS | ✅ Steps 2/2b: the console's own libSceHttp/libSceSsl reaches every BeatSaver host, certificates validated; the plugin adds its own roots for older firmware |
-| Plugin code | ✅ Steps 1–9: find (newest, search, top rated), page through and download maps in the game. Next: step 10 (robustness, Cancel) |
+| Plugin code | ✅ Steps 1–10. Later / maybe: see below |
 
 ## Environment
 
@@ -202,8 +202,25 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
    Newest (`/maps/latest` without text), Best match, Top rated (`/search/text` sortOrder Latest / Relevance /
    Rating; the text may be empty). Typing a search picks Best match unless Top rated is chosen; an empty search goes
    back to Newest. Checked on the console: top rated matches BeatSaver's, "camellia" under each sort.
-10. **Robustness.** Cancel (a queued request; a running download stops between chunks). Without CustomMaps (logs, stays idle) and without network, game quit mid-download (temp files cleaned at next start), BeatSaver rate limits, slow or dropped
-    connections, a map that already exists under another folder name, many downloads in a row, RAM use.
+10. ✅ **Robustness.** Done 2026-12-17.
+    - Cancel: `beatsaverdownloader_request_cancel` (API version 2, state CANCELLED) and the Download button, which
+      turns into Cancel while a map is queued or running (the status line says how far it got). A queued request is
+      dropped at once; a running one stops at its next progress report (every 256 KB, between steps), until the map
+      is moved into CustomLevels. Checked on the console: cancelled at 256 KB of 15 MB (stopped in 45 ms), cancelled
+      while queued, the next request ran normally, nothing left in tmp; and from the button in the game.
+    - Without CustomMaps: the game runs normally; the plugin waits 30 s for it, logs that it's required and stays
+      idle (its detours only pass calls on). Checked on the console.
+    - Dropped or stalled connections: every request has 20 s connect / send / receive timeouts (`src/https.c`), so a
+      download fails instead of hanging the queue; the error shows in the panel with Retry. BeatSaver's HTTP 429
+      shows as "BeatSaver asks to slow down". A list that failed loads again when the screen is reopened.
+    - Game quit mid-download: tmp is emptied at the next start (step 4).
+    - Already installed under another folder name: found by hash through CustomMaps (step 6).
+    - Many downloads in a row: one at a time, in order (step 5 run of 9 requests); the screen follows any number
+      of downloads (its table of requests reuses the oldest of 64 slots).
+    - Memory: the list holds at most 100 maps; covers are 256x256 textures kept on the GPU only (markNonReadable),
+      destroyed when a new list starts.
+    - Not tried on the console: no network at all, and a real HTTP 429 (the console is reached over the same
+      network; BeatSaver didn't limit us in any test).
 
 Later / maybe: curated and ranked lists, playlists (`.bplist`), updating a map to its latest version, deleting maps,
 a "more by this mapper" link, one-click from BeatSaver's site (no: needs a PC-side helper).

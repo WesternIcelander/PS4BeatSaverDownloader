@@ -124,6 +124,7 @@ typedef struct Download {
     void *ctx;
     uint64_t last_report;
     int too_big;
+    int cancelled;
 } Download;
 
 static int download_sink(void *ctx, const void *data, size_t size)
@@ -138,7 +139,10 @@ static int download_sink(void *ctx, const void *data, size_t size)
     d->done += size;
     if (d->progress && d->done - d->last_report >= 256 * 1024) {
         d->last_report = d->done;
-        d->progress(d->ctx, INSTALL_DOWNLOADING, d->done, d->http->has_length ? d->http->length : 0);
+        if (d->progress(d->ctx, INSTALL_DOWNLOADING, d->done, d->http->has_length ? d->http->length : 0)) {
+            d->cancelled = 1;
+            return 1;
+        }
     }
     return 0;
 }
@@ -187,12 +191,16 @@ static InstallStatus install_core(const char *what, const char *url, const char 
         snprintf(err, errcap, "can't write to %s", BSD_TMP_DIR);
         goto out;
     }
-    if (progress)
-        progress(ctx, INSTALL_DOWNLOADING, 0, 0);
+    if (progress && progress(ctx, INSTALL_DOWNLOADING, 0, 0)) {
+        snprintf(err, errcap, "cancelled");
+        goto out;
+    }
     https_get(url, download_sink, &d, &r);
     bfs_close(d.fd);
     if (r.rc != 0 || r.status != 200) {
-        if (r.failed && strcmp(r.failed, "sink") == 0)
+        if (d.cancelled)
+            snprintf(err, errcap, "cancelled");
+        else if (r.failed && strcmp(r.failed, "sink") == 0)
             snprintf(err, errcap, d.too_big ? "the map is too large" : "can't save the download (disk full?)");
         else if (r.status)
             snprintf(err, errcap, "download failed: HTTP %d", r.status);
@@ -208,8 +216,10 @@ static InstallStatus install_core(const char *what, const char *url, const char 
     uint64_t t_dl = sceKernelGetProcessTime();
 
     // 2. Unzip into the staging folder
-    if (progress)
-        progress(ctx, INSTALL_UNZIPPING, 0, r.received);
+    if (progress && progress(ctx, INSTALL_UNZIPPING, 0, r.received)) {
+        snprintf(err, errcap, "cancelled");
+        goto out;
+    }
     if (bfs_mkdir(stage) != 0) {
         snprintf(err, errcap, "can't create %s", stage);
         goto out;
@@ -224,8 +234,10 @@ static InstallStatus install_core(const char *what, const char *url, const char 
     uint64_t t_unzip = sceKernelGetProcessTime();
 
     // 3. The folder's SongCore hash (BeatSaver's version hash, the level id on PC)
-    if (progress)
-        progress(ctx, INSTALL_CHECKING, 0, 0);
+    if (progress && progress(ctx, INSTALL_CHECKING, 0, 0)) {
+        snprintf(err, errcap, "cancelled");
+        goto out;
+    }
     char got[41] = "", hash[41];
     if (g_cm.map_hash(stage, got) != 0) {
         snprintf(err, errcap, "the map can't be read (no Info.dat?)");
@@ -285,7 +297,7 @@ static InstallStatus install_core(const char *what, const char *url, const char 
         (unsigned long long)u.bytes, (unsigned long long)((t_unzip - t_dl) / 1000),
         (unsigned long long)((sceKernelGetProcessTime() - t0) / 1000));
     if (progress)
-        progress(ctx, INSTALL_DONE, 0, 0);
+        (void)progress(ctx, INSTALL_DONE, 0, 0); // too late to cancel
     status = INSTALL_OK;
 out:
     if (status == INSTALL_FAILED)

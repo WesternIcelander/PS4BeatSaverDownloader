@@ -11,3 +11,4 @@ void queue_start(void);
 int queue_request_key(const char *key);
 int queue_request_url(const char *url, const char *hash);
 int queue_status(int id, BeatSaverDownloaderStatus *status);
+int queue_cancel(int id);
