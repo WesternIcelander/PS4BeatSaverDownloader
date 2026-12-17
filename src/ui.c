@@ -89,17 +89,48 @@
 #define RVA_KEYBOARD_MANAGER_CLOSE    0x01D3BDE0
 #define RVA_DI_INJECT_GAME_OBJECT     0x0324D200 // Zenject.DiContainer.InjectGameObject(GameObject)
 #define RVA_KEYBOARD_ADD_OK           0x019BB1D0 // HMUI.UIKeyboard.add_okButtonWasPressedEvent
+#define RVA_TABLE_SELECT              0x019E0AB0 // TableView.SelectCellWithIdx(int, bool)
+#define RVA_TABLE_SCROLL_TO           0x019DD010 // TableView.ScrollToCellWithIdx(int, ScrollPositionType, bool)
 
-// --- Data from the plugin thread ---------------------------------------------------------------------------------
+// --- The list (loaded by the plugin's loader thread) -------------------------------------------------------------
+//
+// The loader thread fetches pages (latest, or a text search) and then covers, one request at a time; a page always
+// goes before covers. It only appends to g_items past g_count and bumps g_count under the lock; the main thread
+// starts a new list (g_count = 0, g_list_gen++) and turns cover bytes into sprites. Old results arriving for an older
+// list (another generation) are dropped.
+
+#define LIST_MAX 100 // 5 pages; covers are 256x256, ~0.3 MB of texture each
+
+enum { COVER_NONE, COVER_FETCHING, COVER_BYTES, COVER_DONE };
 
 typedef struct {
-    unsigned char *data;
-    size_t len;
-} Bytes;
+    BsMap map;
+    int cover_state;
+    unsigned char *cover; // COVER_BYTES: from the loader, freed once made into a sprite
+    size_t cover_len;
+    void *sprite;         // main thread
+    uint32_t sprite_handle;
+} Item;
 
-static BsPage g_page;
-static Bytes g_cover_bytes[20];
-static volatile int g_page_ready;
+static Item g_items[LIST_MAX];
+static int g_count;          // filled items (written under the lock; read atomically)
+static int g_list_gen;
+static int g_list_search;    // 0: latest, 1: text search for g_list_query
+static char g_list_query[128];
+static int g_list_next_page; // search page index of the next page
+static int g_list_more;      // another page exists
+static int g_list_loading;   // a page is wanted or being fetched
+static int g_job_pending;
+static char g_list_err[160];
+static int g_rows_dirty, g_covers_dirty, g_scroll_top;
+static OrbisPthreadMutex g_list_lock;
+static int g_list_lock_ok;
+static BsPage g_stage; // the loader's page
+
+#define LIST_LOCK() scePthreadMutexLock(&g_list_lock)
+#define LIST_UNLOCK() scePthreadMutexUnlock(&g_list_lock)
+
+static int list_count(void) { return __atomic_load_n(&g_count, __ATOMIC_ACQUIRE); }
 
 // --- Managed helpers ---------------------------------------------------------------------------------------------
 
@@ -286,26 +317,123 @@ static void *sprite_from_image(const unsigned char *bytes, size_t len)
 
 static void *g_flow, *g_view, *g_table, *g_input, *g_keyboard_manager;
 static uint32_t g_flow_handle, g_view_handle;
-static void *g_sprites[20];
-static uint32_t g_sprite_handles[20];
 static int g_ok_listener_added;
+
+// The map's mapper, or its uploader when the map's metadata leaves it empty.
+static const char *mapper_of(const BsMap *m) { return m->mapper[0] ? m->mapper : m->uploader; }
 
 static int is_ours(void *table) { return table && table == g_table; }
 
+// A sprite for item i's cover once its bytes are here (main thread).
 static void *cover_sprite(int i)
 {
-    if (i < 0 || i >= 20)
+    if (i < 0 || i >= list_count())
         return NULL;
-    if (!g_sprites[i] && g_cover_bytes[i].data) {
-        g_sprites[i] = sprite_from_image(g_cover_bytes[i].data, g_cover_bytes[i].len);
-        if (g_sprites[i])
-            g_sprite_handles[i] = il2cpp.gchandle_new(g_sprites[i], false);
-        else
-            LOG("ui: cover %d: not an image the game can read", i);
-        free(g_cover_bytes[i].data); // tried once
-        g_cover_bytes[i].data = NULL;
+    Item *it = &g_items[i];
+    if (it->sprite)
+        return it->sprite;
+    unsigned char *bytes = NULL;
+    size_t len = 0;
+    LIST_LOCK();
+    if (it->cover_state == COVER_BYTES) {
+        bytes = it->cover;
+        len = it->cover_len;
+        it->cover = NULL;
+        it->cover_state = COVER_DONE; // tried once
     }
-    return g_sprites[i];
+    LIST_UNLOCK();
+    if (!bytes)
+        return NULL;
+    it->sprite = sprite_from_image(bytes, len);
+    free(bytes);
+    if (it->sprite)
+        it->sprite_handle = il2cpp.gchandle_new(it->sprite, false);
+    else
+        LOG("ui: cover of %s: not an image the game can read", it->map.key);
+    return it->sprite;
+}
+
+static void destroy_object(void *obj)
+{
+    if (!obj)
+        return;
+    void *args[1] = {obj};
+    call("Object.Destroy", N("UnityEngine", "Object", "Destroy", 1), NULL, args);
+}
+
+static void detail_clear(void);
+
+// Starts a new list: the latest maps, or a text search (main thread, or the plugin thread before any sprite exists).
+static void list_start(int search, const char *query)
+{
+    if (!g_list_lock_ok)
+        return;
+    LIST_LOCK();
+    int n = g_count;
+    __atomic_store_n(&g_count, 0, __ATOMIC_RELEASE);
+    g_list_gen++;
+    g_list_search = search;
+    snprintf(g_list_query, sizeof(g_list_query), "%s", query ? query : "");
+    g_list_next_page = 0;
+    g_list_more = 0;
+    g_list_err[0] = 0;
+    g_job_pending = 1;
+    g_list_loading = 1;
+    g_rows_dirty = 1;
+    g_scroll_top = 1;
+    for (int i = 0; i < n; i++) {
+        free(g_items[i].cover);
+        g_items[i].cover = NULL;
+        g_items[i].cover_state = COVER_NONE;
+    }
+    LIST_UNLOCK();
+    for (int i = 0; i < n; i++) {
+        Item *it = &g_items[i];
+        if (it->sprite) {
+            void *tex = call("Sprite.texture", N("UnityEngine", "Sprite", "get_texture", 0), it->sprite, NULL);
+            destroy_object(it->sprite);
+            destroy_object(tex);
+            il2cpp.gchandle_free(it->sprite_handle);
+            it->sprite = NULL;
+            it->sprite_handle = 0;
+        }
+    }
+    detail_clear();
+    LOG("ui: list: %s%s%s", search ? "search \"" : "latest", search ? g_list_query : "", search ? "\"" : "");
+}
+
+// The table shows the last rows: fetch the next page if there is one.
+static void list_want_more(void)
+{
+    LIST_LOCK();
+    if (g_list_more && !g_list_loading && !g_job_pending) {
+        g_job_pending = 1;
+        g_list_loading = 1;
+        LOGD("ui: list: next page");
+    }
+    LIST_UNLOCK();
+}
+
+static void list_title(char *out, size_t cap)
+{
+    LIST_LOCK();
+    int n = g_count, loading = g_list_loading;
+    char err[160], query[128];
+    snprintf(err, sizeof(err), "%s", g_list_err);
+    snprintf(query, sizeof(query), "%s", g_list_query);
+    int search = g_list_search;
+    LIST_UNLOCK();
+    if (search)
+        snprintf(out, cap, "Search: %s", query);
+    else
+        snprintf(out, cap, "BeatSaver: latest");
+    size_t len = strlen(out);
+    if (err[0] && n == 0)
+        snprintf(out + len, cap - len, " (%s)", err);
+    else if (loading && n == 0)
+        snprintf(out + len, cap - len, " (loading)");
+    else if (search && n == 0)
+        snprintf(out + len, cap - len, " (nothing found)");
 }
 
 static void set_title(const char *title)
@@ -320,7 +448,10 @@ static void set_title(const char *title)
 static void *g_detail;  // its ViewController
 static uint32_t g_detail_handle;
 static void *g_d_cover, *g_d_title, *g_d_info, *g_d_status, *g_d_button, *g_d_button_text;
-static int g_selected = -1; // index in g_page
+static int g_selected = -1; // row in the list, -1: none
+static BsMap g_sel_map;      // the map shown (a copy: the list may be replaced)
+static int g_have_sel;
+static char g_last_status[200], g_last_label[32];
 
 typedef struct {
     char key[16];
@@ -433,9 +564,9 @@ static void on_download(void *context, const MethodInfo *method)
 {
     (void)context;
     (void)method;
-    if (g_selected < 0 || g_selected >= g_page.count)
+    if (!g_have_sel)
         return;
-    const BsMap *m = &g_page.maps[g_selected];
+    const BsMap *m = &g_sel_map;
     int id = queue_request_key(m->key);
     LOG("ui: download %s -> request %d", m->key, id);
     UiRequest *r = request_for(m->key);
@@ -488,7 +619,7 @@ static int build_detail(void *options, void *level_table)
             set_active(game_object(child), 0);
     }
     g_d_cover = get_component(cover_go, type_of("UnityEngine.UI", "Image"));
-    set_active(cover_go, 1);
+    set_active(cover_go, 0); // shown once a map is selected
     g_d_title = make_text(t, text_template, "Title", 4.6f, TMP_ALIGN_CENTER, 0.02f, 0.555f, 0.98f, 0.665f);
     if (g_d_title)
         set_bool_prop(g_d_title, "TMPro", "TMP_Text", "set_enableWordWrapping", 0); // one line, cut with "..."
@@ -543,10 +674,14 @@ static const char *char_name(const char *c)
 
 static void show_details(int idx)
 {
-    if (!g_detail || idx < 0 || idx >= g_page.count)
+    if (!g_detail || idx < 0 || idx >= list_count())
         return;
     g_selected = idx;
-    const BsMap *m = &g_page.maps[idx];
+    g_sel_map = g_items[idx].map;
+    g_have_sel = 1;
+    const BsMap *m = &g_sel_map;
+    if (g_d_cover)
+        set_active(game_object(g_d_cover), 1);
     set_text(g_d_title, m->song_name);
     void *sprite = cover_sprite(idx);
     if (sprite && g_d_cover) {
@@ -558,7 +693,7 @@ static void show_details(int idx)
 #define ADD(...) n += (size_t)snprintf(info + n, n < sizeof(info) ? sizeof(info) - n : 0, __VA_ARGS__)
     if (m->song_sub_name[0])
         ADD("%s\n", m->song_sub_name);
-    ADD("by %s\nmapped by <color=#89ff89>%s</color>   <color=#aaaaaa>!bsr %s</color>\n", m->song_author, m->mapper, m->key);
+    ADD("by %s\nmapped by <color=#89ff89>%s</color>   <color=#aaaaaa>!bsr %s</color>\n", m->song_author, mapper_of(m), m->key);
     ADD("%d:%02d   %.0f BPM   ", m->duration / 60, m->duration % 60, m->bpm);
     if (m->upvotes + m->downvotes)
         ADD("%d%% (%d up, %d down)", (int)(m->score * 100 + 0.5), m->upvotes, m->downvotes);
@@ -593,15 +728,31 @@ static void show_details(int idx)
     update_status();
 }
 
+// Nothing selected (a new list): the panel's cover would otherwise show a destroyed sprite.
+static void detail_clear(void)
+{
+    g_selected = -1;
+    g_have_sel = 0;
+    if (!g_detail)
+        return;
+    if (g_d_cover)
+        set_active(game_object(g_d_cover), 0);
+    set_text(g_d_title, "Select a map");
+    set_text(g_d_info, "");
+    set_text(g_d_status, "");
+    g_last_status[0] = 0;
+    if (g_d_button)
+        set_active(game_object(g_d_button), 0);
+}
+
 // Button and status line for the selected map (main thread; also from the frame hook).
-static char g_last_status[200], g_last_label[32];
 static int g_last_interactable = -1;
 
 static void update_status(void)
 {
-    if (g_selected < 0 || g_selected >= g_page.count || !g_d_button)
+    if (!g_have_sel || !g_d_button)
         return;
-    const BsMap *m = &g_page.maps[g_selected];
+    const BsMap *m = &g_sel_map;
     char status[200] = "", label[32] = "Download";
     int interactable = 1;
     UiRequest *r = request_for(m->key);
@@ -652,6 +803,8 @@ static void update_status(void)
 
 // Every frame while the menu's pointers are active (VRInputModule.Process): progress, and the list's installed marks
 // once a download finished. Cheap unless our screen is up.
+static char g_last_title[300];
+
 static void ui_tick(void)
 {
     if (!g_flow || !AT(g_flow, FLOW_IS_ACTIVATED, uint8_t))
@@ -662,6 +815,36 @@ static void ui_tick(void)
         return;
     last = now;
     update_status();
+    void *table_view = g_table ? AT(g_table, LCTV_TABLE_VIEW, void *) : NULL;
+    LIST_LOCK();
+    int rows = g_rows_dirty, covers = g_covers_dirty, top = g_scroll_top && g_count > 0;
+    g_rows_dirty = g_covers_dirty = 0;
+    if (top)
+        g_scroll_top = 0;
+    LIST_UNLOCK();
+    char title[300];
+    list_title(title, sizeof(title));
+    if (strcmp(title, g_last_title) != 0) {
+        set_title(title);
+        snprintf(g_last_title, sizeof(g_last_title), "%s", title);
+    }
+    if (table_view && (rows || covers)) {
+        if (rows && top) {
+            call("TableView.ReloadData", M("HMUI", "TableView", RVA_TABLE_RELOAD), table_view, NULL);
+            int32_t zero = 0;
+            uint8_t no = 0;
+            void *sargs[3] = {&zero, &zero, &no}; // ScrollPositionType.Beginning
+            call("TableView.ScrollToCellWithIdx", M("HMUI", "TableView", RVA_TABLE_SCROLL_TO), table_view, sargs);
+        } else {
+            call("TableView.ReloadDataKeepingPosition", M("HMUI", "TableView", RVA_TABLE_RELOAD_KEEP), table_view, NULL);
+            if (g_selected >= 0 && g_selected < list_count()) {
+                int32_t idx = g_selected;
+                uint8_t no = 0;
+                void *sargs[2] = {&idx, &no};
+                call("TableView.SelectCellWithIdx", M("HMUI", "TableView", RVA_TABLE_SELECT), table_view, sargs);
+            }
+        }
+    }
     int finished_one = 0;
     for (int i = 0; i < g_ui_req_count; i++) {
         BeatSaverDownloaderStatus st;
@@ -688,10 +871,13 @@ static void on_keyboard_ok(void *context, const MethodInfo *method)
     Il2CppString *s = (Il2CppString *)call("InputFieldView.text", M("HMUI", "InputFieldView", RVA_INPUT_GET_TEXT), g_input, NULL);
     char text[256];
     bridge_string_utf8(s, text, sizeof(text));
-    LOG("ui: keyboard OK, search text \"%s\"", text);
-    char title[300];
-    snprintf(title, sizeof(title), "Search: %s", text);
-    set_title(title);
+    char *t = text;
+    while (*t == ' ')
+        t++;
+    for (size_t n = strlen(t); n && t[n - 1] == ' ';)
+        t[--n] = 0;
+    LOG("ui: keyboard OK, search text \"%s\"", t);
+    list_start(*t != 0, t); // an empty search goes back to the latest maps
 }
 
 // Builds the flow coordinator and its view once (they live as long as the menu scene; rooted with GC handles).
@@ -860,7 +1046,13 @@ static void open_screen(void *context)
         return;
     }
     LOGD("ui: SetTitle");
-    set_title(g_page_ready ? "BeatSaver: latest" : "BeatSaver: loading");
+    LIST_LOCK();
+    int retry = g_count == 0 && !g_list_loading; // the last load failed
+    LIST_UNLOCK();
+    if (retry)
+        list_start(g_list_search, g_list_query);
+    list_title(g_last_title, sizeof(g_last_title));
+    set_title(g_last_title);
     int32_t direction = 0; // Horizontal
     uint8_t no = 0;
     LOGD("ui: PresentFlowCoordinator");
@@ -868,7 +1060,7 @@ static void open_screen(void *context)
     Il2CppObject *done = bridge_new_delegate(bridge_find_class(NULL, "System", "Action"), (void *)on_presented, NULL);
     void *args[5] = {g_flow, done, &direction, &no, &no};
     call("FlowCoordinator.PresentFlowCoordinator", M("HMUI", "FlowCoordinator", RVA_FLOW_PRESENT), main_flow, args);
-    LOG("ui: opened (%d maps)", g_page_ready ? g_page.count : 0);
+    LOG("ui: opened (%d maps)", list_count());
 }
 
 // --- Detours -----------------------------------------------------------------------------------------------------
@@ -899,7 +1091,7 @@ static int32_t hook_number_of_cells(void *self, const MethodInfo *mi)
     if (!is_ours(self))
         return orig_number_of_cells(self, mi);
     LOGD("ui: NumberOfCells");
-    return g_page_ready ? g_page.count : 0;
+    return list_count();
 }
 
 static float hook_cell_size(void *self, int32_t idx, const MethodInfo *mi)
@@ -923,11 +1115,14 @@ static void *hook_cell_for_idx(void *self, void *table_view, int32_t idx, const 
             return NULL;
         call("TableCell.reuseIdentifier", M("HMUI", "TableCell", RVA_CELL_SET_REUSE_ID), cell, dargs);
     }
-    if (idx < 0 || idx >= g_page.count)
+    int count = list_count();
+    if (idx < 0 || idx >= count)
         return cell;
-    const BsMap *m = &g_page.maps[idx];
+    if (idx >= count - 4)
+        list_want_more();
+    const BsMap *m = &g_items[idx].map;
     char author[400], duration[16], bpm[16];
-    snprintf(author, sizeof(author), "%s [%s]", m->song_author, m->mapper); // the cell's text has rich text off
+    snprintf(author, sizeof(author), "%s [%s]", m->song_author, mapper_of(m)); // the cell's text has rich text off
     snprintf(duration, sizeof(duration), "%d:%02d", m->duration / 60, m->duration % 60);
     snprintf(bpm, sizeof(bpm), "%.0f", m->bpm);
     set_text(AT(cell, CELL_NAME, void *), m->song_name);
@@ -955,8 +1150,8 @@ static void hook_did_select(void *self, void *table_view, int32_t idx, const Met
         orig_did_select(self, table_view, idx, mi);
         return;
     }
-    if (idx >= 0 && idx < g_page.count) {
-        LOG("ui: selected %d: %s (%s)", idx, g_page.maps[idx].key, g_page.maps[idx].name);
+    if (idx >= 0 && idx < list_count()) {
+        LOG("ui: selected %d: %s (%s)", idx, g_items[idx].map.key, g_items[idx].map.name);
         show_details(idx);
     }
 }
@@ -1006,57 +1201,141 @@ int ui_install_hooks(void)
            hook_rva("VRInputModule::Process", RVA_VRINPUT_PROCESS, (void *)hook_process, (void **)&orig_process);
 }
 
-// --- Plugin thread -----------------------------------------------------------------------------------------------
+// --- Plugin threads ----------------------------------------------------------------------------------------------
 
 typedef struct {
-    Bytes *b;
-    size_t cap;
-} BytesSink;
+    unsigned char *data;
+    size_t len, cap;
+} Buf;
 
-static int bytes_sink(void *ctx, const void *data, size_t size)
+static int buf_sink(void *ctx, const void *data, size_t size)
 {
-    BytesSink *s = ctx;
-    if (s->b->len + size > 1024 * 1024)
+    Buf *b = ctx;
+    if (b->len + size > 1024 * 1024)
         return 1;
-    if (s->b->len + size > s->cap) {
-        size_t cap = s->cap ? s->cap * 2 : 64 * 1024;
-        while (cap < s->b->len + size)
+    if (b->len + size > b->cap) {
+        size_t cap = b->cap ? b->cap * 2 : 64 * 1024;
+        while (cap < b->len + size)
             cap *= 2;
-        unsigned char *p = realloc(s->b->data, cap);
+        unsigned char *p = realloc(b->data, cap);
         if (!p)
             return 1;
-        s->b->data = p;
-        s->cap = cap;
+        b->data = p;
+        b->cap = cap;
     }
-    memcpy(s->b->data + s->b->len, data, size);
-    s->b->len += size;
+    memcpy(b->data + b->len, data, size);
+    b->len += size;
     return 0;
+}
+
+static void load_page(void)
+{
+    LIST_LOCK();
+    int gen = g_list_gen, search = g_list_search, page = g_list_next_page;
+    char query[128], before[32] = "";
+    snprintf(query, sizeof(query), "%s", g_list_query);
+    if (!search && g_count > 0)
+        snprintf(before, sizeof(before), "%s", g_items[g_count - 1].map.uploaded);
+    g_job_pending = 0;
+    LIST_UNLOCK();
+
+    char err[160] = "";
+    int rc = search ? bs_search(query, page, &g_stage, err, sizeof(err))
+                    : bs_get_latest(before[0] ? before : NULL, &g_stage, err, sizeof(err));
+    LIST_LOCK();
+    if (gen == g_list_gen) {
+        if (rc != 0) {
+            snprintf(g_list_err, sizeof(g_list_err), "%s", err[0] ? err : "can't reach BeatSaver");
+            g_list_more = 0;
+            LOG("ui: list: page %d: %s", page, g_list_err);
+        } else {
+            int n = g_stage.count;
+            if (n > LIST_MAX - g_count)
+                n = LIST_MAX - g_count;
+            for (int k = 0; k < n; k++) {
+                Item *it = &g_items[g_count + k];
+                it->map = g_stage.maps[k];
+                it->cover_state = it->map.cover_url[0] ? COVER_NONE : COVER_DONE;
+                it->cover = NULL;
+                it->sprite = NULL;
+                it->sprite_handle = 0;
+            }
+            __atomic_store_n(&g_count, g_count + n, __ATOMIC_RELEASE);
+            g_list_next_page = page + 1;
+            int more = search ? (g_stage.pages >= 0 ? page + 1 < g_stage.pages : g_stage.count == BS_PAGE_SIZE)
+                              : g_stage.count == BS_PAGE_SIZE;
+            g_list_more = more && g_count < LIST_MAX;
+            LOG("ui: list: page %d: %d maps (now %d%s)", page, n, g_count, g_list_more ? ", more" : "");
+        }
+        g_list_loading = g_job_pending;
+        g_rows_dirty = 1;
+    }
+    LIST_UNLOCK();
+}
+
+// Fetches one missing cover of the current list; 0 if there is none.
+static int load_cover(void)
+{
+    LIST_LOCK();
+    int gen = g_list_gen, i;
+    char url[192] = "";
+    for (i = 0; i < g_count; i++)
+        if (g_items[i].cover_state == COVER_NONE)
+            break;
+    if (i < g_count) {
+        g_items[i].cover_state = COVER_FETCHING;
+        snprintf(url, sizeof(url), "%s", g_items[i].map.cover_url);
+    }
+    LIST_UNLOCK();
+    if (!url[0])
+        return 0;
+    Buf b = {0};
+    HttpsResult r;
+    https_get(url, buf_sink, &b, &r);
+    int ok = r.rc == 0 && r.status == 200 && b.len > 0;
+    LIST_LOCK();
+    if (gen == g_list_gen && i < g_count && g_items[i].cover_state == COVER_FETCHING) {
+        g_items[i].cover_state = ok ? COVER_BYTES : COVER_DONE;
+        g_items[i].cover = ok ? b.data : NULL;
+        g_items[i].cover_len = ok ? b.len : 0;
+        if (ok)
+            b.data = NULL;
+        g_covers_dirty = 1;
+    }
+    LIST_UNLOCK();
+    free(b.data);
+    return 1;
+}
+
+static void *loader(void *arg)
+{
+    (void)arg;
+    for (;;) {
+        LIST_LOCK();
+        int pending = g_job_pending;
+        LIST_UNLOCK();
+        if (pending)
+            load_page();
+        else if (!load_cover())
+            sceKernelUsleep(50 * 1000);
+    }
+    return NULL;
 }
 
 void ui_start(void)
 {
-    if (g_cm.add_menu_button("BeatSaver", open_screen, NULL) != 0)
-        LOG("ui: can't add the mod-menu button");
-    char err[200];
-    if (bs_get_latest(NULL, &g_page, err, sizeof(err)) != 0) {
-        LOG("ui: latest: %s", err);
+    if (scePthreadMutexInit(&g_list_lock, NULL, "bsd_list") != 0) {
+        LOG("ui: mutex init failed");
         return;
     }
-    int covers = 0;
-    for (int i = 0; i < g_page.count && i < 20; i++) {
-        if (!g_page.maps[i].cover_url[0])
-            continue;
-        BytesSink s = {&g_cover_bytes[i], 0};
-        HttpsResult r;
-        https_get(g_page.maps[i].cover_url, bytes_sink, &s, &r);
-        if (r.rc != 0 || r.status != 200) {
-            free(g_cover_bytes[i].data);
-            g_cover_bytes[i].data = NULL;
-            g_cover_bytes[i].len = 0;
-        } else {
-            covers++;
-        }
+    g_list_lock_ok = 1;
+    OrbisPthread thread;
+    int rc = scePthreadCreate(&thread, NULL, loader, NULL, "bsd_list");
+    if (rc != 0) {
+        LOG("ui: scePthreadCreate failed: 0x%x", rc);
+        return;
     }
-    __atomic_store_n(&g_page_ready, 1, __ATOMIC_RELEASE);
-    LOG("ui: latest page ready: %d maps, %d covers", g_page.count, covers);
+    list_start(0, NULL);
+    if (g_cm.add_menu_button("BeatSaver", open_screen, NULL) != 0)
+        LOG("ui: can't add the mod-menu button");
 }

@@ -20,7 +20,7 @@ Without CustomMaps the plugin logs that and stays idle.
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
 | HTTPS | ✅ Steps 2/2b: the console's own libSceHttp/libSceSsl reaches every BeatSaver host, certificates validated; the plugin adds its own roots for older firmware |
-| Plugin code | ✅ Steps 1–6 and 8 (details panel and Download in the game); step 7 list works, paging left. Next: step 9 (search) |
+| Plugin code | ✅ Steps 1–8 and text search (step 9): find, page through and download maps in the game. Next: sort (step 9), then step 10 |
 
 ## Environment
 
@@ -179,10 +179,12 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
 6. ✅ **"Already have it" index.** Done 2026-12-17: `install_is_installed` asks CustomMaps (`has_hash`, API version 2;
    no hash-cache file needed) and remembers what this plugin installed since the game started. The list marks
    installed maps with the row's heart badge and reloads when a download finishes; Download is skipped for them.
-7. **In-game UI: list.** Trial version works on the console (2026-12-17, `src/ui.c`; see docs/recon.md): screen,
-   back button, latest maps with covers, selection, the game's keyboard. Still to do: paging,
-   loading state, layout polish. A "BeatSaver" entry in CustomMaps' mod menu opens a screen with the latest maps: cover, name, mapper, BPM, rating,
-   difficulties, installed mark. Paging. Built from the game's own view controllers and cells.
+7. ✅ **In-game UI: list.** Done 2026-12-17 (`src/ui.c`; see docs/recon.md). A "BeatSaver" entry in CustomMaps' mod
+   menu opens a screen built from the game's own view controllers and cells: the latest maps with cover, name,
+   artist, mapper (the uploader when the map leaves it empty), length, BPM and the installed mark. A loader thread
+   fetches pages and then covers (a page first); the next page loads when the last rows come into view, up to 100
+   maps (5 pages; textures freed when a new list starts). The title says "loading", "nothing found" or the error, and
+   reopening the screen retries a list that failed. Checked on the console: 3 pages of the latest maps.
 8. ✅ **In-game UI: detail and download.** Done 2026-12-17. The right screen (a copy of the Options view, texts and
    cover copied from a list row, the Download button from the Practice button, all injected) shows cover, title,
    artist, mapper, !bsr key, length, BPM, votes, difficulties by characteristic, and warnings for Noodle / Mapping
@@ -191,8 +193,11 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
    thread from VRInputModule.Process (5 times a second, only while our screen is up). Checked on the console: two
    downloads (10 MB, 15 MB) with progress, installed mark, closing the screen mid-download and reopening.
    Moved to step 10: Cancel. Optional, later: preview audio from `previewURL`.
-9. **In-game UI: search.** Text search with the game's `UIKeyboard` (it is in the PS4 game: the level selection's
-   search tab uses it; Siggi, 2026-12-17); sort (relevance, latest, rating).
+9. **In-game UI: search.** Text search ✅ (2026-12-17): the search field above the list opens the game's keyboard
+   (`UIKeyboard`, as the level selection's search tab); OK starts a BeatSaver text search (relevance order, paged
+   like the latest list), an empty search goes back to the latest maps. Only OK while our screen is up counts: a
+   search in Solo's own search tab is left alone. Checked on the console ("camellia", a search with no results,
+   empty search, Solo's search). Still to do: sort (relevance, latest, rating).
 10. **Robustness.** Cancel (a queued request; a running download stops between chunks). Without CustomMaps (logs, stays idle) and without network, game quit mid-download (temp files cleaned at next start), BeatSaver rate limits, slow or dropped
     connections, a map that already exists under another folder name, many downloads in a row, RAM use.
 
