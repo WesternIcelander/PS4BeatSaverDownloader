@@ -65,4 +65,5 @@ int bs_get_map(const char *key, BsMap *map, char *err, size_t errcap);
 // The map that has a version with this hash (40 hex digits), e.g. to name a zip that came from elsewhere.
 int bs_get_map_by_hash(const char *hash, BsMap *map, char *err, size_t errcap);
 int bs_get_latest(const char *before, BsPage *page, char *err, size_t errcap); // before: NULL or an `uploaded`
-int bs_search(const char *query, int page_index, BsPage *page, char *err, size_t errcap);
+// sort_order: BeatSaver's sortOrder (Relevance, Latest, Rating); the query may be empty.
+int bs_search(const char *query, const char *sort_order, int page_index, BsPage *page, char *err, size_t errcap);

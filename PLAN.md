@@ -20,7 +20,7 @@ Without CustomMaps the plugin logs that and stays idle.
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
 | HTTPS | ✅ Steps 2/2b: the console's own libSceHttp/libSceSsl reaches every BeatSaver host, certificates validated; the plugin adds its own roots for older firmware |
-| Plugin code | ✅ Steps 1–8 and text search (step 9): find, page through and download maps in the game. Next: sort (step 9), then step 10 |
+| Plugin code | ✅ Steps 1–9: find (newest, search, top rated), page through and download maps in the game. Next: step 10 (robustness, Cancel) |
 
 ## Environment
 
@@ -193,11 +193,15 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
    thread from VRInputModule.Process (5 times a second, only while our screen is up). Checked on the console: two
    downloads (10 MB, 15 MB) with progress, installed mark, closing the screen mid-download and reopening.
    Moved to step 10: Cancel. Optional, later: preview audio from `previewURL`.
-9. **In-game UI: search.** Text search ✅ (2026-12-17): the search field above the list opens the game's keyboard
+9. ✅ **In-game UI: search.** Done 2026-12-17. Text search: the search field above the list opens the game's keyboard
    (`UIKeyboard`, as the level selection's search tab); OK starts a BeatSaver text search (relevance order, paged
    like the latest list), an empty search goes back to the latest maps. Only OK while our screen is up counts: a
    search in Solo's own search tab is left alone. Checked on the console ("camellia", a search with no results,
-   empty search, Solo's search). Still to do: sort (relevance, latest, rating).
+   empty search, Solo's search). Sort: tabs below the search field (a copy of the gameplay setup's
+   TextSegmentedControl, its stray cells removed, texts set after injection; the choice is polled in the frame tick):
+   Newest (`/maps/latest` without text), Best match, Top rated (`/search/text` sortOrder Latest / Relevance /
+   Rating; the text may be empty). Typing a search picks Best match unless Top rated is chosen; an empty search goes
+   back to Newest. Checked on the console: top rated matches BeatSaver's, "camellia" under each sort.
 10. **Robustness.** Cancel (a queued request; a running download stops between chunks). Without CustomMaps (logs, stays idle) and without network, game quit mid-download (temp files cleaned at next start), BeatSaver rate limits, slow or dropped
     connections, a map that already exists under another folder name, many downloads in a row, RAM use.
 

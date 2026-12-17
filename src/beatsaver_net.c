@@ -131,11 +131,11 @@ int bs_get_latest(const char *before, BsPage *page, char *err, size_t errcap)
     return get_page(url, page, err, errcap);
 }
 
-int bs_search(const char *query, int page_index, BsPage *page, char *err, size_t errcap)
+int bs_search(const char *query, const char *sort_order, int page_index, BsPage *page, char *err, size_t errcap)
 {
     char enc[512], url[700];
     url_encode(query, enc, sizeof(enc));
-    snprintf(url, sizeof(url), API_BASE "/search/text/%d?q=%s&sortOrder=Relevance&pageSize=%d", page_index, enc,
+    snprintf(url, sizeof(url), API_BASE "/search/text/%d?q=%s&sortOrder=%s&pageSize=%d", page_index, enc, sort_order,
              BS_PAGE_SIZE);
     return get_page(url, page, err, errcap);
 }

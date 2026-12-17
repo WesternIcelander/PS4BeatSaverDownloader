@@ -219,7 +219,7 @@ void selftest_api_if_requested(void)
         char what[96];
         snprintf(what, sizeof(what), "search \"%s\"", queries[i]);
         t = sceKernelGetProcessTime();
-        rc = bs_search(queries[i], 0, &page, err, sizeof(err));
+        rc = bs_search(queries[i], "Relevance", 0, &page, err, sizeof(err));
         log_page(what, rc, &page, err, (sceKernelGetProcessTime() - t) / 1000);
     }
     LOG("api test: done");

@@ -49,6 +49,8 @@
 #define CELL_UPDATED_GO         0xF8  // LevelListTableCell._updatedBadgeGo
 #define CELL_DEFAULT_COVER      0x100 // LevelListTableCell._defaultCoverImage
 #define SEARCH_INPUT            0x98  // LevelSearchViewController._searchTextInputFieldView
+#define GSVC_SELECTION          0x78  // GameplaySetupViewController._selectionSegmentedControl (the sort's template)
+#define SEGMENTED_SELECTED      0x60  // SegmentedControl._selectedCellNumber
 #define LCVC_CONTAINER          0x90  // LevelCollectionViewController._container ([Inject] DiContainer)
 
 // Methods with same-arity overloads, by 2.04 dump address.
@@ -89,6 +91,8 @@
 #define RVA_KEYBOARD_MANAGER_CLOSE    0x01D3BDE0
 #define RVA_DI_INJECT_GAME_OBJECT     0x0324D200 // Zenject.DiContainer.InjectGameObject(GameObject)
 #define RVA_KEYBOARD_ADD_OK           0x019BB1D0 // HMUI.UIKeyboard.add_okButtonWasPressedEvent
+#define RVA_SEGMENTED_SET_TEXTS       0x021FFDE0 // TextSegmentedControl.SetTexts(IReadOnlyList<string>, HashSet<int>)
+#define RVA_SEGMENTED_SELECT          0x021FFC90 // SegmentedControl.SelectCellWithNumber(int)
 #define RVA_TABLE_SELECT              0x019E0AB0 // TableView.SelectCellWithIdx(int, bool)
 #define RVA_TABLE_SCROLL_TO           0x019DD010 // TableView.ScrollToCellWithIdx(int, ScrollPositionType, bool)
 
@@ -115,7 +119,11 @@ typedef struct {
 static Item g_items[LIST_MAX];
 static int g_count;          // filled items (written under the lock; read atomically)
 static int g_list_gen;
-static int g_list_search;    // 0: latest, 1: text search for g_list_query
+enum { SORT_NEWEST, SORT_RELEVANCE, SORT_RATING, SORT_COUNT };
+static const char *const k_sort_label[SORT_COUNT] = {"Newest", "Best match", "Top rated"};
+static const char *const k_sort_api[SORT_COUNT] = {"Latest", "Relevance", "Rating"};
+static int g_list_sort;      // SORT_*
+static int g_list_search;    // 0: /maps/latest (newest, no text), 1: /search/text with g_list_query and g_list_sort
 static char g_list_query[128];
 static int g_list_next_page; // search page index of the next page
 static int g_list_more;      // another page exists
@@ -315,7 +323,7 @@ static void *sprite_from_image(const unsigned char *bytes, size_t len)
 
 // --- The screen --------------------------------------------------------------------------------------------------
 
-static void *g_flow, *g_view, *g_table, *g_input, *g_keyboard_manager;
+static void *g_flow, *g_view, *g_table, *g_input, *g_keyboard_manager, *g_sort_ctl;
 static uint32_t g_flow_handle, g_view_handle;
 static int g_ok_listener_added;
 
@@ -363,9 +371,14 @@ static void destroy_object(void *obj)
 
 static void detail_clear(void);
 
-// Starts a new list: the latest maps, or a text search (main thread, or the plugin thread before any sprite exists).
-static void list_start(int search, const char *query)
+// Starts a new list: the latest maps, or a search (text and/or sort) (main thread, or the plugin thread before any
+// sprite exists).
+static void list_start(const char *query, int sort)
 {
+    char q[sizeof(g_list_query)]; // query may be g_list_query itself
+    snprintf(q, sizeof(q), "%s", query ? query : "");
+    query = q;
+    int search = query[0] || sort != SORT_NEWEST;
     if (!g_list_lock_ok)
         return;
     LIST_LOCK();
@@ -373,7 +386,8 @@ static void list_start(int search, const char *query)
     __atomic_store_n(&g_count, 0, __ATOMIC_RELEASE);
     g_list_gen++;
     g_list_search = search;
-    snprintf(g_list_query, sizeof(g_list_query), "%s", query ? query : "");
+    g_list_sort = sort;
+    snprintf(g_list_query, sizeof(g_list_query), "%s", query);
     g_list_next_page = 0;
     g_list_more = 0;
     g_list_err[0] = 0;
@@ -399,7 +413,7 @@ static void list_start(int search, const char *query)
         }
     }
     detail_clear();
-    LOG("ui: list: %s%s%s", search ? "search \"" : "latest", search ? g_list_query : "", search ? "\"" : "");
+    LOG("ui: list: \"%s\", %s", g_list_query, k_sort_label[sort]);
 }
 
 // The table shows the last rows: fetch the next page if there is one.
@@ -421,12 +435,12 @@ static void list_title(char *out, size_t cap)
     char err[160], query[128];
     snprintf(err, sizeof(err), "%s", g_list_err);
     snprintf(query, sizeof(query), "%s", g_list_query);
-    int search = g_list_search;
+    int search = g_list_search, sort = g_list_sort;
     LIST_UNLOCK();
-    if (search)
+    if (query[0])
         snprintf(out, cap, "Search: %s", query);
     else
-        snprintf(out, cap, "BeatSaver: latest");
+        snprintf(out, cap, "BeatSaver: %s", sort == SORT_RATING ? "top rated" : "newest");
     size_t len = strlen(out);
     if (err[0] && n == 0)
         snprintf(out + len, cap - len, " (%s)", err);
@@ -815,6 +829,13 @@ static void ui_tick(void)
         return;
     last = now;
     update_status();
+    if (g_sort_ctl) {
+        int sort = AT(g_sort_ctl, SEGMENTED_SELECTED, int32_t);
+        if (sort >= 0 && sort < SORT_COUNT && sort != g_list_sort) {
+            LOG("ui: sort: %s", k_sort_label[sort]);
+            list_start(g_list_query, sort);
+        }
+    }
     void *table_view = g_table ? AT(g_table, LCTV_TABLE_VIEW, void *) : NULL;
     LIST_LOCK();
     int rows = g_rows_dirty, covers = g_covers_dirty, top = g_scroll_top && g_count > 0;
@@ -862,6 +883,66 @@ static void ui_tick(void)
     }
 }
 
+// Shows sort as chosen in the sort control (SelectCellWithNumber doesn't report a change: polled in ui_tick).
+static void sort_select(int sort)
+{
+    if (!g_sort_ctl)
+        return;
+    int32_t n = sort;
+    void *args[1] = {&n};
+    call("SegmentedControl.SelectCellWithNumber", M("HMUI", "SegmentedControl", RVA_SEGMENTED_SELECT), g_sort_ctl, args);
+}
+
+// Builds the sort control: a copy of the gameplay setup's tabs, with our texts.
+static void build_sort(void *view_t)
+{
+    void *setup = find_first("", "GameplaySetupViewController", NULL);
+    void *tmpl = setup ? AT(setup, GSVC_SELECTION, void *) : NULL;
+    if (!tmpl) {
+        LOG("ui: no segmented control to copy for the sort");
+        return;
+    }
+    void *go = instantiate(game_object(tmpl), view_t);
+    if (!go)
+        return;
+    set_name(go, "BeatSaverSort");
+    // The copy brings the template's cells along as plain children; the control makes its own.
+    void *t = transform_of(go);
+    Il2CppObject *nchild = call("Transform.childCount", N("UnityEngine", "Transform", "get_childCount", 0), t, NULL);
+    for (int32_t i = (nchild ? *(int32_t *)il2cpp.object_unbox(nchild) : 0) - 1; i >= 0; i--) {
+        void *cargs[1] = {&i};
+        void *child = call("Transform.GetChild", N("UnityEngine", "Transform", "GetChild", 1), t, cargs);
+        if (child) {
+            void *dargs[1] = {game_object(child)};
+            call("Object.DestroyImmediate", M("UnityEngine", "Object", RVA_OBJECT_DESTROY_IMMEDIATE), NULL, dargs);
+        }
+    }
+    g_sort_ctl = get_component(go, type_of("HMUI", "TextSegmentedControl"));
+    set_vec2(t, "set_anchorMin", 0.5f, 1);
+    set_vec2(t, "set_anchorMax", 0.5f, 1);
+    set_vec2(t, "set_pivot", 0.5f, 1);
+    set_vec2(t, "set_sizeDelta", 60, 5.5f);
+    set_vec2(t, "set_anchoredPosition", 0, -6.5f);
+    set_active(go, 1);
+}
+
+// After injection: the texts (they make the cells) and the current sort.
+static void fill_sort(void)
+{
+    if (!g_sort_ctl)
+        return;
+    Il2CppArray *texts = il2cpp.array_new(bridge_find_class(NULL, "System", "String"), SORT_COUNT);
+    for (int i = 0; i < SORT_COUNT; i++)
+        bridge_array_data(texts)[i] = il2cpp.string_new(k_sort_label[i]);
+    void *args[2] = {texts, NULL};
+    call("TextSegmentedControl.SetTexts", M("HMUI", "TextSegmentedControl", RVA_SEGMENTED_SET_TEXTS), g_sort_ctl, args);
+    if (g_err[0]) {
+        g_sort_ctl = NULL;
+        return;
+    }
+    sort_select(g_list_sort);
+}
+
 static void on_keyboard_ok(void *context, const MethodInfo *method)
 {
     (void)context;
@@ -877,7 +958,10 @@ static void on_keyboard_ok(void *context, const MethodInfo *method)
     for (size_t n = strlen(t); n && t[n - 1] == ' ';)
         t[--n] = 0;
     LOG("ui: keyboard OK, search text \"%s\"", t);
-    list_start(*t != 0, t); // an empty search goes back to the latest maps
+    // Text: best match first, unless "Top rated" is chosen; no text: back to the newest maps (or top rated).
+    int sort = g_list_sort == SORT_RATING ? SORT_RATING : *t ? SORT_RELEVANCE : SORT_NEWEST;
+    sort_select(sort);
+    list_start(t, sort);
 }
 
 // Builds the flow coordinator and its view once (they live as long as the menu scene; rooted with GC handles).
@@ -929,8 +1013,8 @@ static int build(void *main_flow)
     set_vec2(table_rt, "set_anchorMin", 0, 0);
     set_vec2(table_rt, "set_anchorMax", 1, 1);
     set_vec2(table_rt, "set_pivot", 0.5f, 0.5f);
-    set_vec2(table_rt, "set_sizeDelta", -20, -12);
-    set_vec2(table_rt, "set_anchoredPosition", 0, -6);
+    set_vec2(table_rt, "set_sizeDelta", -20, -13.5f); // below the search field and the sort
+    set_vec2(table_rt, "set_anchoredPosition", 0, -6.75f);
     set_active(table_go, 1);
 
     // The search field: a copy of the search tab's.
@@ -947,9 +1031,12 @@ static int build(void *main_flow)
         set_active(input_go, 1);
     }
 
+    build_sort(view_t);
+
     // Everything in the view gets what Zenject would have given it, before it is first enabled.
     if (!inject(view_go))
         return 0;
+    fill_sort();
 
     // The flow coordinator.
     LOGD("ui: build: flow coordinator");
@@ -1011,7 +1098,7 @@ static void forget_screen(void)
     g_selected = -1;
     g_last_status[0] = g_last_label[0] = 0;
     g_last_interactable = -1;
-    g_flow = g_view = g_table = g_input = NULL;
+    g_flow = g_view = g_table = g_input = g_sort_ctl = NULL;
     g_flow_handle = g_view_handle = 0;
     g_ok_listener_added = 0;
 }
@@ -1050,7 +1137,7 @@ static void open_screen(void *context)
     int retry = g_count == 0 && !g_list_loading; // the last load failed
     LIST_UNLOCK();
     if (retry)
-        list_start(g_list_search, g_list_query);
+        list_start(g_list_query, g_list_sort);
     list_title(g_last_title, sizeof(g_last_title));
     set_title(g_last_title);
     int32_t direction = 0; // Horizontal
@@ -1231,7 +1318,7 @@ static int buf_sink(void *ctx, const void *data, size_t size)
 static void load_page(void)
 {
     LIST_LOCK();
-    int gen = g_list_gen, search = g_list_search, page = g_list_next_page;
+    int gen = g_list_gen, search = g_list_search, page = g_list_next_page, sort = g_list_sort;
     char query[128], before[32] = "";
     snprintf(query, sizeof(query), "%s", g_list_query);
     if (!search && g_count > 0)
@@ -1240,7 +1327,7 @@ static void load_page(void)
     LIST_UNLOCK();
 
     char err[160] = "";
-    int rc = search ? bs_search(query, page, &g_stage, err, sizeof(err))
+    int rc = search ? bs_search(query, k_sort_api[sort], page, &g_stage, err, sizeof(err))
                     : bs_get_latest(before[0] ? before : NULL, &g_stage, err, sizeof(err));
     LIST_LOCK();
     if (gen == g_list_gen) {
@@ -1335,7 +1422,7 @@ void ui_start(void)
         LOG("ui: scePthreadCreate failed: 0x%x", rc);
         return;
     }
-    list_start(0, NULL);
+    list_start(NULL, SORT_NEWEST);
     if (g_cm.add_menu_button("BeatSaver", open_screen, NULL) != 0)
         LOG("ui: can't add the mod-menu button");
 }
