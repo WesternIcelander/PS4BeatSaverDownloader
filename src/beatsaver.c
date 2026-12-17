@@ -1,6 +1,7 @@
 #include "beatsaver.h"
 
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 #include "cmapi.h"
@@ -136,6 +137,120 @@ int bs_parse_page_json(const char *text, size_t len, BsPage *page, char *err, si
         if (info) {
             page->total = (int)get_num(info, "total");
             page->pages = (int)get_num(info, "pages");
+        }
+    }
+    g_cm.json_free(json);
+    return rc;
+}
+
+int bs_parse_playlist(const CmJsonNode *obj, BsPlaylist *pl)
+{
+    memset(pl, 0, sizeof(*pl));
+    if (!obj || obj->type != CM_JSON_OBJECT)
+        return -1;
+    pl->id = (int)get_num(obj, "playlistId");
+    get_str(obj, "name", pl->name, sizeof(pl->name));
+    get_str(obj, "description", pl->description, sizeof(pl->description));
+    get_str(obj, "playlistImage", pl->image_url, sizeof(pl->image_url));
+    get_str(obj, "downloadURL", pl->download_url, sizeof(pl->download_url));
+    get_str(get(obj, "owner"), "name", pl->owner, sizeof(pl->owner));
+    const CmJsonNode *stats = get(obj, "stats");
+    pl->maps = (int)get_num(stats, "totalMaps");
+    pl->mappers = (int)get_num(stats, "mapperCount");
+    pl->duration = (int)get_num(stats, "totalDuration");
+    pl->upvotes = (int)get_num(stats, "upVotes");
+    pl->downvotes = (int)get_num(stats, "downVotes");
+    pl->score = get_num(stats, "avgScore");
+    const CmJsonNode *curated = get(obj, "curatedAt");
+    pl->curated = curated && curated->type == CM_JSON_STRING;
+    return pl->id > 0 && pl->download_url[0] ? 0 : -1;
+}
+
+int bs_parse_playlist_page_json(const char *text, size_t len, BsPlaylistPage *page, char *err, size_t errcap)
+{
+    page->count = 0;
+    page->total = page->pages = -1;
+    CmJson *json = parse(text, len, err, errcap);
+    if (!json)
+        return -1;
+    const CmJsonNode *root = g_cm.json_root(json);
+    const CmJsonNode *docs = get(root, "docs");
+    int rc = 0;
+    if (!docs || docs->type != CM_JSON_ARRAY) {
+        snprintf(err, errcap, "no docs in the response");
+        rc = -1;
+    } else {
+        for (const CmJsonNode *d = docs->child; d && page->count < BS_PAGE_SIZE; d = d->next)
+            if (bs_parse_playlist(d, &page->lists[page->count]) == 0)
+                page->count++;
+        const CmJsonNode *info = get(root, "info");
+        if (info) {
+            page->total = (int)get_num(info, "total");
+            page->pages = (int)get_num(info, "pages");
+        }
+    }
+    g_cm.json_free(json);
+    return rc;
+}
+
+static int hex40(const char *s)
+{
+    if (strlen(s) != 40)
+        return 0;
+    for (int i = 0; i < 40; i++)
+        if (!((s[i] >= '0' && s[i] <= '9') || (s[i] >= 'a' && s[i] <= 'f') || (s[i] >= 'A' && s[i] <= 'F')))
+            return 0;
+    return 1;
+}
+
+static void lower(char *s)
+{
+    for (; *s; s++)
+        if (*s >= 'A' && *s <= 'Z')
+            *s = (char)(*s + 32);
+}
+
+int bs_parse_bplist(const char *text, size_t len, char *title, size_t title_cap, BsPlaylistSong **songs, int *count,
+                    char *err, size_t errcap)
+{
+    *songs = NULL;
+    *count = 0;
+    if (len >= 3 && (unsigned char)text[0] == 0xEF && (unsigned char)text[1] == 0xBB && (unsigned char)text[2] == 0xBF) {
+        text += 3; // a UTF-8 BOM (Windows tools write one)
+        len -= 3;
+    }
+    CmJson *json = parse(text, len, err, errcap);
+    if (!json)
+        return -1;
+    const CmJsonNode *root = g_cm.json_root(json);
+    const CmJsonNode *list = get(root, "songs");
+    get_str(root, "playlistTitle", title, title_cap);
+    int rc = -1;
+    if (!list || list->type != CM_JSON_ARRAY) {
+        snprintf(err, errcap, "not a playlist (no songs)");
+    } else {
+        int n = 0;
+        for (const CmJsonNode *s = list->child; s; s = s->next)
+            n++;
+        *songs = calloc(n ? (size_t)n : 1, sizeof(BsPlaylistSong));
+        if (!*songs) {
+            snprintf(err, errcap, "out of memory");
+        } else {
+            for (const CmJsonNode *s = list->child; s; s = s->next) {
+                BsPlaylistSong *o = &(*songs)[*count];
+                char levelid[128];
+                get_str(s, "hash", o->hash, sizeof(o->hash));
+                get_str(s, "levelid", levelid, sizeof(levelid));
+                if (!hex40(o->hash))
+                    snprintf(o->hash, sizeof(o->hash), "%s",
+                             strncmp(levelid, "custom_level_", 13) == 0 && hex40(levelid + 13) ? levelid + 13 : "");
+                get_str(s, "key", o->key, sizeof(o->key));
+                get_str(s, "songName", o->name, sizeof(o->name));
+                lower(o->hash);
+                lower(o->key);
+                (*count)++;
+            }
+            rc = 0;
         }
     }
     g_cm.json_free(json);

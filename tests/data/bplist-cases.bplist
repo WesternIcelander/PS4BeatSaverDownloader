@@ -1,0 +1,30 @@
+﻿{
+ "playlistTitle": "Format cases",
+ "playlistAuthor": "test",
+ "image": "base64,iVBORw0KGgo=",
+ "songs": [
+  {
+   "songName": "hash upper + levelid",
+   "hash": "CB3AD14218C3B0389460399B892A0C5319572BF4",
+   "levelid": "custom_level_CB3AD14218C3B0389460399B892A0C5319572BF4"
+  },
+  {
+   "levelid": "custom_level_AFC3E3D243EDE31B7B5019C9716A254C21D360BC"
+  },
+  {
+   "songName": "built-in",
+   "levelid": "CrabRave"
+  },
+  {
+   "key": "1A322",
+   "songName": "key only"
+  },
+  {
+   "key": "2144",
+   "hash": "not-a-hash",
+   "levelid": "custom_level_b3574125c2c8d6e187d4b7c5d59b5bb625fd2217",
+   "songName": "bad hash field"
+  },
+  {}
+ ]
+}

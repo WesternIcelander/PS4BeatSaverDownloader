@@ -15,8 +15,8 @@
 
 // The version of this interface the installed plugin offers (beatsaverdownloader_api_version). Version 1: everything
 // below except what is marked with a later version. Version 2: beatsaverdownloader_request_cancel and
-// BEATSAVERDOWNLOADER_CANCELLED.
-#define BEATSAVERDOWNLOADER_API_VERSION 2
+// BEATSAVERDOWNLOADER_CANCELLED. Version 3: playlists (beatsaverdownloader_request_playlist and the two after it).
+#define BEATSAVERDOWNLOADER_API_VERSION 3
 int beatsaverdownloader_api_version(void);
 typedef int (*beatsaverdownloader_api_version_fn)(void);
 
@@ -73,6 +73,43 @@ typedef int (*beatsaverdownloader_request_status_fn)(int id, BeatSaverDownloader
 // request (same id): cancelling it cancels it for both.
 int beatsaverdownloader_request_cancel(int id);
 typedef int (*beatsaverdownloader_request_cancel_fn)(int id);
+
+// API version 3. Playlists: downloads a .bplist from an http:// or https:// URL (e.g. BeatSaver's
+// https://api.beatsaver.com/playlists/id/<id>/download), saves it into /data/beatsaber/Playlists (BeatSaver's as
+// "BeatSaver/BeatSaver - <title>.bplist", as PC mods name them; others as "<title>.bplist"), where CustomMaps shows it
+// as a pack, then installs the playlist's maps that aren't installed, by their exact hash, one at a time. Single maps
+// requested meanwhile go first. A playlist with thousands of maps is allowed: ask the player first. Returns a playlist
+// request id (> 0, its own numbering) or an error above; asking again for a URL whose request hasn't finished returns
+// the same id. At most 8 playlist requests are kept.
+int beatsaverdownloader_request_playlist(const char *url);
+typedef int (*beatsaverdownloader_request_playlist_fn)(const char *url);
+
+typedef struct {
+    uint32_t size;      // set to sizeof(BeatSaverDownloaderPlaylistStatus) before calling
+    int32_t state;      // QUEUED, LOOKING_UP (fetching the .bplist), DOWNLOADING (its maps), INSTALLED (done: see
+                        // failed), FAILED (the playlist itself couldn't be fetched or saved), CANCELLED
+    int32_t maps;       // songs in the playlist, once fetched
+    int32_t done;       // songs handled so far (installed, already there, failed or skipped)
+    int32_t installed;  // maps installed by this request
+    int32_t already;    // maps that were installed already
+    int32_t failed;     // maps that couldn't be installed (e.g. deleted from BeatSaver)
+    int32_t skipped;    // songs that aren't custom maps (the game's own levels)
+    uint64_t map_done;  // the current map's download: bytes so far
+    uint64_t map_total; //   and its size (0 if not known yet)
+    char title[128];    // playlistTitle, once fetched
+    char file[256];     // the saved .bplist's path, once saved
+    char current[96];   // the song being installed, or ""
+    char error[160];    // FAILED: why; INSTALLED with failed > 0: the last map's error
+} BeatSaverDownloaderPlaylistStatus;
+
+// Fills *status for a playlist request id. Returns 0, or -1 if the id is unknown.
+int beatsaverdownloader_playlist_status(int id, BeatSaverDownloaderPlaylistStatus *status);
+typedef int (*beatsaverdownloader_playlist_status_fn)(int id, BeatSaverDownloaderPlaylistStatus *status);
+
+// Cancels a playlist request that hasn't finished: no more of its maps are installed (the saved .bplist and the maps
+// installed so far stay). Returns 0, or -1 if the id is unknown or it has finished.
+int beatsaverdownloader_playlist_cancel(int id);
+typedef int (*beatsaverdownloader_playlist_cancel_fn)(int id);
 
 // A raw 3-argument PS4 syscall: the result, or -1 if the kernel reported an error.
 static inline long beatsaverdownloader_syscall3(long number, long a, long b, long c)

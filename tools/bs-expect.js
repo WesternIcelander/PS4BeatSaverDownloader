@@ -44,9 +44,36 @@ function line(m) {
     return f.join('\t');
 }
 
+function playlistLine(p) {
+    if (!p || typeof p !== 'object') return null;
+    const st = p.stats || {};
+    const id = int(p.playlistId), dl = str(p.downloadURL, 192);
+    if (id <= 0 || !dl) return null;
+    return [id, str(p.name, 256), str((p.owner || {}).name, 64), str(p.description, 1024), str(p.playlistImage, 192), dl,
+        int(st.totalMaps), int(st.mapperCount), int(st.totalDuration), int(st.upVotes), int(st.downVotes),
+        num(st.avgScore).toFixed(4), typeof p.curatedAt === 'string' ? 1 : 0].map((x) => clean(String(x))).join('\t');
+}
+
+const hex40 = (s) => /^[0-9a-fA-F]{40}$/.test(s);
+function songLine(s) {
+    let hash = str(s.hash, 41);
+    const levelid = str(s.levelid, 128);
+    if (!hex40(hash)) hash = levelid.startsWith('custom_level_') && hex40(levelid.slice(13)) ? levelid.slice(13) : '';
+    return [hash.toLowerCase(), str(s.key, 16).toLowerCase(), clean(str(s.songName, 96))].join('\t');
+}
+
 const [mode, ...files] = process.argv.slice(2);
 for (const file of files) {
     const j = JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+    if (mode === 'playlists') {
+        for (const p of (j.docs || []).slice(0, 20)) { const l = playlistLine(p); if (l !== null) console.log(l); }
+        continue;
+    }
+    if (mode === 'bplist') {
+        console.log('# ' + clean(str(j.playlistTitle, 128)) + '\t' + j.songs.length);
+        for (const s of j.songs) console.log(songLine(s));
+        continue;
+    }
     const maps = mode === 'map' ? [j] : mode === 'page' ? (j.docs || []).slice(0, 20) : Object.values(j);
     for (const m of maps) {
         const l = line(m);

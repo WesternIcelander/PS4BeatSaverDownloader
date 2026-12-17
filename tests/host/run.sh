@@ -21,13 +21,14 @@ run_c() { # mode files... (paths relative to the project)
 
 cd "$project"
 fail=0
-for mode in map page; do
+for mode in map page playlists bplist; do
   files=$(ls tests/data/$mode-*.json 2>/dev/null || true)
   [ "$mode" = page ] && files="tests/data/latest.json $(ls tests/data/search-*.json)"
+  [ "$mode" = bplist ] && files="$(ls tests/data/bplist-*.bplist) ${BPLISTS:-}"
   run_c $mode $files > "$out/$mode-c.txt"
   node tools/bs-expect.js $mode $files > "$out/$mode-js.txt"
   if diff "$out/$mode-js.txt" "$out/$mode-c.txt" > "$out/$mode-diff.txt"; then
-    echo "PASS $mode: $(wc -l < "$out/$mode-c.txt") maps identical"
+    echo "PASS $mode: $(wc -l < "$out/$mode-c.txt") lines identical"
   else
     echo "FAIL $mode:"; head -6 "$out/$mode-diff.txt"; fail=1
   fi

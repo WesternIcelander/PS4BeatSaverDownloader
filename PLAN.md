@@ -235,6 +235,19 @@ After the plan (Siggi, 2026-12-17):
 - **Delete button** in the level detail view: CustomMaps adds it (08bd86c), as BetterSongList on PC. A map counts as
   installed for this plugin only as long as CustomMaps lists it, once it has.
 
+
+## Playlists (Siggi, 2026-12-17)
+
+Siggi decided: each playlist shows as its own pack in Custom Levels (CustomMaps' part, asked for 2026-12-17), and a
+download of more than 50 maps asks first (the button's first press says how many; the second starts it).
+
+| # | Step | Status |
+|---|------|--------|
+| P1 | Parser: BeatSaver's playlist search pages and .bplist files (hash, or levelid custom_level_<hash>; key; built-in levels have neither). Host test against Node, also on Siggi's 28 PC playlists (2389 songs) | ✅ |
+| P2 | Playlist requests (`src/playlist.c`, API version 3: request/status/cancel, queue file `playlist <url>`): fetch the .bplist, save it into `/data/beatsaber/Playlists/BeatSaver/BeatSaver - <title>.bplist` (as on PC; other hosts `Playlists/<title>.bplist`), reload, then install the missing maps by exact hash (`r2cdn.beatsaver.com/<hash>.zip`), one per worker turn so single maps go first. 429: wait 10 s, retry once | ✅ (console: a 10-map curated playlist saved and downloaded; 4 maps failed the hash check because CustomMaps' map hash isn't thread-safe (static buffers) while its rescan runs: reported, fix in CustomMaps) |
+| P3 | Screen: a "Playlists" tab (curated playlists; with search text, playlist search), playlist rows (maps, owner, total time, heart = on the console), details (owner, curated, maps/mappers, time, votes, description), Download / Update / Cancel with "map 3 of 20" progress, the >50 question | ✅ (console: curated list, details, the 102-map question, progress, Update) |
+| P4 | CustomMaps shows the packs (built by its agent, pack id `custom_levelpack_Playlist_<path under Playlists>`; console test pending), then a Play button for a playlist that opens its pack | next |
+
 Later / maybe: curated and ranked lists, playlists (`.bplist`), updating a map to its latest version, deleting maps,
 a "more by this mapper" link, one-click from BeatSaver's site (no: needs a PC-side helper).
 

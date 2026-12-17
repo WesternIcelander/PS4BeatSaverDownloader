@@ -1,0 +1,644 @@
+{
+    "docs": [
+        {
+            "playlistId": 740488,
+            "name": "Camellia",
+            "description": "",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/740488.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/740488.jpg",
+            "owner": {
+                "id": 243452,
+                "name": "Hughug",
+                "avatar": "https://www.gravatar.com/avatar/228e3497e8e91e07ba58e72de5baa8f783cc22aaf01d7cb6192370544c6ef08c?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/243452/playlist"
+            },
+            "stats": {
+                "totalMaps": 20,
+                "mapperCount": 13,
+                "totalDuration": 5201,
+                "minNps": 0.0,
+                "maxNps": 12.344,
+                "upVotes": 22066,
+                "downVotes": 847,
+                "avgScore": 0.945
+            },
+            "createdAt": "2024-11-28T18:18:47.226413Z",
+            "updatedAt": "2024-11-28T18:18:47.226413Z",
+            "songsChangedAt": "2026-09-10T03:51:48.828456Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/740488/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 1258216,
+            "name": "camellia",
+            "description": "",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/1258216.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/1258216.jpg",
+            "owner": {
+                "id": 355635,
+                "name": "lordtobin.",
+                "avatar": "https://cdn.beatsaver.com/avatar/81f4ec974b071de5ebd61dc98b52126b8321c68e.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/355635/playlist"
+            },
+            "stats": {
+                "totalMaps": 244,
+                "mapperCount": 134,
+                "totalDuration": 68072,
+                "minNps": 0.0,
+                "maxNps": 33.91,
+                "upVotes": 71254,
+                "downVotes": 6744,
+                "avgScore": 0.8279
+            },
+            "createdAt": "2026-08-26T16:55:49.681375Z",
+            "updatedAt": "2026-08-26T17:10:10.512128Z",
+            "songsChangedAt": "2026-08-29T18:30:12.230295Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/1258216/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 679663,
+            "name": "Camellia",
+            "description": "Camellia Music",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/679663.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/679663.jpg",
+            "owner": {
+                "id": 236719,
+                "name": "Yagoy",
+                "avatar": "https://cdn.beatsaver.com/avatar/b8e46e8e3c8c9a433a8715242638ee70b910303e.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/236719/playlist"
+            },
+            "stats": {
+                "totalMaps": 21,
+                "mapperCount": 14,
+                "totalDuration": 5523,
+                "minNps": 0.0,
+                "maxNps": 11.601,
+                "upVotes": 36489,
+                "downVotes": 991,
+                "avgScore": 0.9605
+            },
+            "createdAt": "2024-09-15T18:16:35.860676Z",
+            "updatedAt": "2024-09-15T18:16:35.860676Z",
+            "songsChangedAt": "2024-09-15T20:21:38.929217Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/679663/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 6654,
+            "name": "Camellia",
+            "description": "my Camellia map playlist",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/6654.jpg",
+            "owner": {
+                "id": 4347572,
+                "name": "Akira-Xeon",
+                "avatar": "https://cdn.beatsaver.com/avatar/5234286180ae842ce05c2189b95374fc3ab38158.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4347572/playlist"
+            },
+            "stats": {
+                "totalMaps": 10,
+                "mapperCount": 9,
+                "totalDuration": 2896,
+                "minNps": 0.0,
+                "maxNps": 12.358,
+                "upVotes": 10482,
+                "downVotes": 871,
+                "avgScore": 0.862
+            },
+            "createdAt": "2022-06-29T15:51:53.137264Z",
+            "updatedAt": "2022-06-29T15:51:53.137264Z",
+            "songsChangedAt": "2022-08-20T17:54:08.975596Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/6654/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 459,
+            "name": "camellia",
+            "description": "camellia",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/459.jpg",
+            "owner": {
+                "id": 4302835,
+                "name": "zackforbing",
+                "avatar": "https://www.gravatar.com/avatar/3417c2624e9a3c1dc36e5c0485ec729aa641522d8a1a73f0e72aab962fc05144?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4302835/playlist"
+            },
+            "stats": {
+                "totalMaps": 3,
+                "mapperCount": 3,
+                "totalDuration": 560,
+                "minNps": 0.0,
+                "maxNps": 11.687,
+                "upVotes": 867,
+                "downVotes": 74,
+                "avgScore": 0.9017
+            },
+            "createdAt": "2021-12-08T21:09:11.314458Z",
+            "updatedAt": "2021-12-08T21:09:11.314458Z",
+            "songsChangedAt": "2021-12-08T21:18:52.737515Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/459/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 98509,
+            "name": "Camellia",
+            "description": "",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/98509.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/98509.jpg",
+            "owner": {
+                "id": 143095,
+                "name": "Darmach",
+                "avatar": "https://www.gravatar.com/avatar/d7a5c77d72959d3c8ff164d8540b5bd3bebb66f238321cb4ad8752eb716915c2?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/143095/playlist"
+            },
+            "stats": {
+                "totalMaps": 44,
+                "mapperCount": 30,
+                "totalDuration": 10289,
+                "minNps": 0.0,
+                "maxNps": 12.313,
+                "upVotes": 60751,
+                "downVotes": 3591,
+                "avgScore": 0.9323
+            },
+            "createdAt": "2023-05-11T10:50:23.485375Z",
+            "updatedAt": "2023-05-11T10:50:23.485375Z",
+            "songsChangedAt": "2023-05-11T11:01:17.000232Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/98509/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 809995,
+            "name": "Camellia - paroxysm",
+            "description": "Camellia's instrumental solo 1st album, \"paroxysm\", it includes 8 instrumental tracks, mapped by know mappers such as, ob1cb, Jabob, Klondike, oddloop, Astellic, ForsenCDPogU, & gemboyong!",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/809995.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/809995.jpg",
+            "owner": {
+                "id": 4338585,
+                "name": "Xigog",
+                "avatar": "https://cdn.beatsaver.com/avatar/4515a608af31bad52eac5ebeff561ff32bec1333.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4338585/playlist"
+            },
+            "stats": {
+                "totalMaps": 8,
+                "mapperCount": 7,
+                "totalDuration": 2249,
+                "minNps": 1.055,
+                "maxNps": 10.811,
+                "upVotes": 213,
+                "downVotes": 26,
+                "avgScore": 0.7822
+            },
+            "createdAt": "2025-02-08T01:06:21.300163Z",
+            "updatedAt": "2025-02-08T01:28:06.765092Z",
+            "songsChangedAt": "2025-02-08T01:07:00.428516Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/809995/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 810000,
+            "name": "Camellia - crystalized",
+            "description": "Melody crystals, for you. \"Camellia\"s instrumental solo album 6th work, \"crystallized\", his sound changed from the previous work \"PLANET // SHAPER\" into condensed beautiful, fantasy tracks which emphasized melody & chord. Including Trance, Future Bass, Pumpcore, etc., challenging genres not usually produced, also there are Dubstep, UK Hardcore, etc. Add subtlety to familiar extremism and record 9 emotional tracks. Sounds with irritability and transparency are crystallized in one piece. \r\n\r\nI commissioned yesterday and amorphous to complete the album you're welcome.\r\n\r\nAlso added lustre as a bonus song!!!",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/810000.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/810000.jpg",
+            "owner": {
+                "id": 4338585,
+                "name": "Xigog",
+                "avatar": "https://cdn.beatsaver.com/avatar/4515a608af31bad52eac5ebeff561ff32bec1333.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4338585/playlist"
+            },
+            "stats": {
+                "totalMaps": 10,
+                "mapperCount": 10,
+                "totalDuration": 3036,
+                "minNps": 0.0,
+                "maxNps": 9.785,
+                "upVotes": 6586,
+                "downVotes": 669,
+                "avgScore": 0.8801
+            },
+            "createdAt": "2025-02-08T01:34:00.015347Z",
+            "updatedAt": "2025-02-08T01:34:58.629844Z",
+            "songsChangedAt": "2025-02-08T01:36:53.951887Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/810000/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 810009,
+            "name": "Camellia - U.U.F.O.",
+            "description": "When was the last time you saw a UFO?\r\nWhen was the last time you saw a UMA?\r\nWhat about crop circles?\r\nDo you like \"urban legends\"?\r\n\r\nWith the end of the 00's and 10's, they have returned -- people's forgotten folklore: urban legends. But now they are back as Ultra Urban Legends, led by U.U.F.O. / Ultra UFO.\r\nCreepy, weird, strange and mysterious. It's full of songs that are even fun, light-hearted, and funny.\r\nAll the songs are composed by composer, Camellia, mainly focused on hardcore and bass music, and many tracks (some are not) on the theme of urban legends from Japan, and abroad.\r\nIn addition, there are many guest musicians, even featuring streamer BTMC (ex-BeasttrollMC). New fire tracks featured RichaadEB as a guitarist, The8BitDrummer as a drummer, and a featuring track with Toby Fox, creator of \"Undertale\" and \"Deltarune\".\r\nBonus tracks include \"THE MUZZLE FACING (Long muzzled version)\" from WACCA and five tracks from Arcaea, including \"#1f1e33 (#00102g version)\".\r\n\r\nThe U.U.F.O. invades the earth with ultra monstrous sound waves!\r\ncredits\r\nreleased July 11, 2021\r\n\r\nAdded GHOST VS. GHOUL as a bonus song!",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/810009.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/810009.jpg",
+            "owner": {
+                "id": 4338585,
+                "name": "Xigog",
+                "avatar": "https://cdn.beatsaver.com/avatar/4515a608af31bad52eac5ebeff561ff32bec1333.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4338585/playlist"
+            },
+            "stats": {
+                "totalMaps": 28,
+                "mapperCount": 23,
+                "totalDuration": 8076,
+                "minNps": 0.0,
+                "maxNps": 14.311,
+                "upVotes": 27310,
+                "downVotes": 1822,
+                "avgScore": 0.8877
+            },
+            "createdAt": "2025-02-08T02:16:46.019492Z",
+            "updatedAt": "2025-02-08T02:16:46.019492Z",
+            "songsChangedAt": "2025-02-08T02:17:03.924808Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/810009/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 195622,
+            "name": "Camellia - U.U.F.O",
+            "description": "Full Camellia U.U.F.O Album",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/195622.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/195622.jpg",
+            "owner": {
+                "id": 139101,
+                "name": "Pink_F",
+                "avatar": "https://cdn.beatsaver.com/avatar/37dec2a664548886ba195d3364e6c7f6cb997305.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/139101/playlist"
+            },
+            "stats": {
+                "totalMaps": 26,
+                "mapperCount": 23,
+                "totalDuration": 7370,
+                "minNps": 0.0,
+                "maxNps": 13.223,
+                "upVotes": 27141,
+                "downVotes": 1716,
+                "avgScore": 0.9113
+            },
+            "createdAt": "2023-10-15T21:31:06.844479Z",
+            "updatedAt": "2023-10-15T21:31:06.844479Z",
+            "songsChangedAt": "2023-10-15T21:35:43.035892Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/195622/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 7516,
+            "name": "Camellia Ranked",
+            "description": "All Ranked song from Camellia",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/7516.jpg",
+            "owner": {
+                "id": 4347399,
+                "name": "HunterKhaiArt",
+                "avatar": "https://cdn.beatsaver.com/avatar/262187972645a63aac322b63065f1d424f411157.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4347399/playlist"
+            },
+            "stats": {
+                "totalMaps": 27,
+                "mapperCount": 22,
+                "totalDuration": 7311,
+                "minNps": 0.0,
+                "maxNps": 11.058,
+                "upVotes": 44633,
+                "downVotes": 2131,
+                "avgScore": 0.9378
+            },
+            "createdAt": "2022-08-04T03:20:42.302650Z",
+            "updatedAt": "2022-08-04T03:20:42.302650Z",
+            "songsChangedAt": "2022-08-04T03:26:09.811929Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/7516/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 3718,
+            "name": "Camellia Jammers",
+            "description": "My personal favorites by Camellia",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/3718.jpg",
+            "owner": {
+                "id": 4328150,
+                "name": "M4K0",
+                "avatar": "https://cdn.beatsaver.com/avatar/4328150.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4328150/playlist"
+            },
+            "stats": {
+                "totalMaps": 7,
+                "mapperCount": 7,
+                "totalDuration": 2004,
+                "minNps": 3.827,
+                "maxNps": 10.97,
+                "upVotes": 12066,
+                "downVotes": 1461,
+                "avgScore": 0.8676
+            },
+            "createdAt": "2022-03-13T17:24:56.240189Z",
+            "updatedAt": "2022-03-13T17:25:37.191632Z",
+            "songsChangedAt": "2022-04-04T21:48:28.562666Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/3718/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 1009103,
+            "name": "Stervyo Camellia",
+            "description": "",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/1009103.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/1009103.jpg",
+            "owner": {
+                "id": 311457,
+                "name": "Stervyo",
+                "avatar": "https://www.gravatar.com/avatar/2997b5324b13973de810305c8e15202f3775212dfe05159dfc1204ad507494e7?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/311457/playlist"
+            },
+            "stats": {
+                "totalMaps": 38,
+                "mapperCount": 23,
+                "totalDuration": 9955,
+                "minNps": 0.0,
+                "maxNps": 11.687,
+                "upVotes": 46946,
+                "downVotes": 1672,
+                "avgScore": 0.9535
+            },
+            "createdAt": "2025-09-06T14:13:13.399696Z",
+            "updatedAt": "2025-09-06T14:13:13.399696Z",
+            "songsChangedAt": "2025-09-06T14:22:08.496035Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/1009103/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 864529,
+            "name": "Camellia Playlist",
+            "description": "Just a playlist i made, no songs over 3.5 minutes allowed XD",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/864529.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/864529.jpg",
+            "owner": {
+                "id": 217292,
+                "name": "LaoPowKid",
+                "avatar": "https://www.gravatar.com/avatar/c6eb2aa71a8b15400e01da3d735fe1eb5daa9b838eb87cb18ba6ab5539479003?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/217292/playlist"
+            },
+            "stats": {
+                "totalMaps": 9,
+                "mapperCount": 7,
+                "totalDuration": 1470,
+                "minNps": 0.864,
+                "maxNps": 12.72,
+                "upVotes": 994,
+                "downVotes": 366,
+                "avgScore": 0.8259
+            },
+            "createdAt": "2025-04-08T06:15:47.286104Z",
+            "updatedAt": "2025-04-08T06:15:47.286104Z",
+            "songsChangedAt": "2025-04-08T06:19:02.691358Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/864529/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 963622,
+            "name": "Camellia Ranked",
+            "description": "Camellia Ranked maps",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/963622.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/963622.jpg",
+            "owner": {
+                "id": 302065,
+                "name": "xelnagah_arg",
+                "avatar": "https://cdn.beatsaver.com/avatar/0847ed931c88afe39e761f6f8c6b6083ac873eaf.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/302065/playlist"
+            },
+            "createdAt": "2025-07-23T01:28:50.322885Z",
+            "updatedAt": "2025-10-30T04:02:06.912437Z",
+            "songsChangedAt": null,
+            "downloadURL": "https://api.beatsaver.com/playlists/id/963622/download",
+            "config": {
+                "type": "Search",
+                "searchParams": {
+                    "search": "Camellia",
+                    "sortOrder": "Rating",
+                    "ascending": false,
+                    "ranked": "Ranked"
+                },
+                "mapCount": 1000
+            },
+            "type": "Search"
+        },
+        {
+            "playlistId": 456194,
+            "name": "Camellia USAO",
+            "description": "",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/456194.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/456194.jpg",
+            "owner": {
+                "id": 126044,
+                "name": "gobbalys",
+                "avatar": "https://www.gravatar.com/avatar/f1f75b4b19311ada0a11b4d2a26785a88dcc9add5587be7ac54dd0c7813e1b12?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/126044/playlist"
+            },
+            "stats": {
+                "totalMaps": 56,
+                "mapperCount": 30,
+                "totalDuration": 14465,
+                "minNps": 0.0,
+                "maxNps": 10.164,
+                "upVotes": 35051,
+                "downVotes": 2186,
+                "avgScore": 0.9161
+            },
+            "createdAt": "2024-04-04T09:00:52.024518Z",
+            "updatedAt": "2024-04-04T09:00:52.024518Z",
+            "songsChangedAt": "2024-04-04T09:33:39.327892Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/456194/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 289797,
+            "name": "camellia songs",
+            "description": "",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/289797.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/289797.jpg",
+            "owner": {
+                "id": 165511,
+                "name": "ao_same",
+                "avatar": "https://cdn.beatsaver.com/avatar/1a9d6c41d84cec780c706e8435367ab34830152a.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/165511/playlist"
+            },
+            "stats": {
+                "totalMaps": 8,
+                "mapperCount": 8,
+                "totalDuration": 1961,
+                "minNps": 1.794,
+                "maxNps": 10.484,
+                "upVotes": 6340,
+                "downVotes": 343,
+                "avgScore": 0.9325
+            },
+            "createdAt": "2024-01-22T19:06:24.801144Z",
+            "updatedAt": "2024-01-22T19:06:24.801144Z",
+            "songsChangedAt": "2024-01-22T19:09:34.619064Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/289797/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 2718,
+            "name": "Camellia Songs",
+            "description": "by me :)",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/2718.jpg",
+            "owner": {
+                "id": 4295158,
+                "name": "TimDucksNL",
+                "avatar": "https://cdn.beatsaver.com/avatar/7abb55c1718914225d3f8a604cb0033815fddc50.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4295158/playlist"
+            },
+            "stats": {
+                "totalMaps": 25,
+                "mapperCount": 18,
+                "totalDuration": 6164,
+                "minNps": 0.0,
+                "maxNps": 15.33,
+                "upVotes": 33593,
+                "downVotes": 1748,
+                "avgScore": 0.9172
+            },
+            "createdAt": "2022-02-11T18:47:54.470565Z",
+            "updatedAt": "2022-02-11T18:47:54.470565Z",
+            "songsChangedAt": "2022-07-13T21:15:31.490193Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/2718/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 1284493,
+            "name": "Camellia Pack Remastered",
+            "description": "Ranked:\r\nCamellia - Crystalized\r\nCamellia - Light It Up\r\nKasai Hardcores (Feat. DJ Genki, C-Show, Camellia) - Cycle Hit\r\nCamellia - GHOST\r\nCamellia - GHOST VS. GHOUL Mashup\r\nBonus:\r\nCamellia - GHOST Halloween VIP\r\nCamellia - GHOST VS. GHOUL Mashup\r\n",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/1284493.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/1284493.jpg",
+            "owner": {
+                "id": 403416,
+                "name": "ZeBeanVR",
+                "avatar": "https://cdn.beatsaver.com/avatar/403416.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/403416/playlist"
+            },
+            "stats": {
+                "totalMaps": 8,
+                "mapperCount": 8,
+                "totalDuration": 2477,
+                "minNps": 0.0,
+                "maxNps": 10.059,
+                "upVotes": 6277,
+                "downVotes": 658,
+                "avgScore": 0.8832
+            },
+            "createdAt": "2026-10-08T19:28:28.980920Z",
+            "updatedAt": "2026-10-08T20:29:03.116189Z",
+            "songsChangedAt": "2026-10-08T20:27:28.940747Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/1284493/download",
+            "type": "Public"
+        },
+        {
+            "playlistId": 1270875,
+            "name": "Camellia 360 Maps",
+            "description": "A collection of all the Camellia 360 Maps I could find",
+            "playlistImage": "https://cfcdn.beatsaver.com/playlist/1270875.jpg",
+            "playlistImage512": "https://cfcdn.beatsaver.com/playlist/512/1270875.jpg",
+            "owner": {
+                "id": 397875,
+                "name": "ChickenSMACKSCopper777",
+                "avatar": "https://www.gravatar.com/avatar/8df11ae372a5258bf6d63ccdd742fb25cf4dfb086b790c06d0b36099b1420671?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/397875/playlist"
+            },
+            "stats": {
+                "totalMaps": 2,
+                "mapperCount": 2,
+                "totalDuration": 508,
+                "minNps": 6.306,
+                "maxNps": 11.579,
+                "upVotes": 95,
+                "downVotes": 16,
+                "avgScore": 0.8195
+            },
+            "createdAt": "2026-09-18T15:55:55.136406Z",
+            "updatedAt": "2026-09-18T15:55:55.136406Z",
+            "songsChangedAt": "2026-09-18T15:59:55.151168Z",
+            "downloadURL": "https://api.beatsaver.com/playlists/id/1270875/download",
+            "type": "Public"
+        }
+    ],
+    "info": {
+        "total": 62,
+        "pages": 4,
+        "duration": 0.059
+    }
+}

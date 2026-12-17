@@ -48,11 +48,45 @@ typedef struct BsPage {
     BsMap maps[BS_PAGE_SIZE];
 } BsPage;
 
+// A playlist on BeatSaver (/playlists/search).
+typedef struct BsPlaylist {
+    int id;
+    char name[256];
+    char owner[64];
+    char description[1024];
+    char image_url[192];
+    char download_url[192]; // the .bplist
+    int maps, mappers;
+    int duration;           // seconds, all maps together
+    int upvotes, downvotes;
+    double score;           // 0..1 (avgScore)
+    uint8_t curated;
+} BsPlaylist;
+
+typedef struct BsPlaylistPage {
+    int count;
+    int total, pages; // -1 if not sent
+    BsPlaylist lists[BS_PAGE_SIZE];
+} BsPlaylistPage;
+
+// A song of a .bplist: a custom level has a hash (from "hash" or "levelid": custom_level_<hash>) and maybe a key;
+// a built-in level has neither.
+typedef struct BsPlaylistSong {
+    char hash[41]; // lower case, or ""
+    char key[16];  // lower case, or ""
+    char name[96]; // songName, for progress
+} BsPlaylistSong;
+
 // Fills *map from one map object of the API. Returns 0, or -1 if it lacks an id or a version with a hash.
 int bs_parse_map(const CmJsonNode *obj, BsMap *map);
 // A response from /maps/id (one map) or a page (docs[] + optional info). Returns 0 on success.
 int bs_parse_map_json(const char *text, size_t len, BsMap *map, char *err, size_t errcap);
 int bs_parse_page_json(const char *text, size_t len, BsPage *page, char *err, size_t errcap);
+int bs_parse_playlist(const CmJsonNode *obj, BsPlaylist *pl);
+int bs_parse_playlist_page_json(const char *text, size_t len, BsPlaylistPage *page, char *err, size_t errcap);
+// A .bplist: its title and songs (malloc'd array in *songs, the caller frees it). 0 on success.
+int bs_parse_bplist(const char *text, size_t len, char *title, size_t title_cap, BsPlaylistSong **songs, int *count,
+                    char *err, size_t errcap);
 
 // The folder name BeatSaverDownloader on PC uses: "<key> (<songName> - <levelAuthorName>)" with the characters
 // Windows forbids in file names removed. Returns the length (truncated to fit `cap`, on a UTF-8 boundary).
@@ -67,3 +101,7 @@ int bs_get_map_by_hash(const char *hash, BsMap *map, char *err, size_t errcap);
 int bs_get_latest(const char *before, BsPage *page, char *err, size_t errcap); // before: NULL or an `uploaded`
 // sort_order: BeatSaver's sortOrder (Relevance, Latest, Rating); the query may be empty.
 int bs_search(const char *query, const char *sort_order, int page_index, BsPage *page, char *err, size_t errcap);
+// Playlists: with a query, best match first; without one, the curated playlists, newest first.
+int bs_search_playlists(const char *query, int page_index, BsPlaylistPage *page, char *err, size_t errcap);
+// GET any http(s) URL into a malloc'd, NUL-terminated buffer (at most 2 MB). 0 on success; the caller frees *data.
+int bs_get_raw(const char *url, char **data, size_t *len, char *err, size_t errcap);

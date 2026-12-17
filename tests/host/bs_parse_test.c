@@ -96,6 +96,18 @@ static void print_map(const BsMap *m)
     putchar('\n');
 }
 
+static void print_playlist(const BsPlaylist *p)
+{
+    printf("%d", p->id);
+    field(p->name);
+    field(p->owner);
+    field(p->description);
+    field(p->image_url);
+    field(p->download_url);
+    printf("\t%d\t%d\t%d\t%d\t%d\t%.4f\t%d\n", p->maps, p->mappers, p->duration, p->upvotes, p->downvotes, p->score,
+           p->curated);
+}
+
 int main(int argc, char **argv)
 {
     g_cm = (CmApi){.version = 1, .json_parse = shim_parse, .json_free = shim_free, .json_root = shim_root,
@@ -116,7 +128,31 @@ int main(int argc, char **argv)
             failed++;
             continue;
         }
-        if (strcmp(argv[1], "map") == 0) {
+        if (strcmp(argv[1], "playlists") == 0) {
+            static BsPlaylistPage pp;
+            if (bs_parse_playlist_page_json(text, len, &pp, err, sizeof(err)) == 0)
+                for (int i = 0; i < pp.count; i++)
+                    print_playlist(&pp.lists[i]);
+            else
+                failed++, fprintf(stderr, "%s: %s\n", argv[a], err);
+        } else if (strcmp(argv[1], "bplist") == 0) {
+            char title[128];
+            BsPlaylistSong *songs;
+            int count;
+            if (bs_parse_bplist(text, len, title, sizeof(title), &songs, &count, err, sizeof(err)) == 0) {
+                printf("# ");
+                fputs(title, stdout); // field() starts with a tab
+                printf("\t%d\n", count);
+                for (int i = 0; i < count; i++) {
+                    printf("%s\t%s", songs[i].hash, songs[i].key);
+                    field(songs[i].name);
+                    putchar('\n');
+                }
+                free(songs);
+            } else {
+                failed++, fprintf(stderr, "%s: %s\n", argv[a], err);
+            }
+        } else if (strcmp(argv[1], "map") == 0) {
             if (bs_parse_map_json(text, len, &map, err, sizeof(err)) == 0)
                 print_map(&map);
             else

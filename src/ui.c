@@ -24,7 +24,9 @@
 #include "cmapi.h"
 #include "https.h"
 #include "install.h"
+#include "bfs.h"
 #include "log.h"
+#include "playlist.h"
 #include "queue.h"
 
 #define AT(obj, off, type) (*(type *)((uint8_t *)(obj) + (off)))
@@ -120,7 +122,10 @@
 enum { COVER_NONE, COVER_FETCHING, COVER_BYTES, COVER_DONE };
 
 typedef struct {
-    BsMap map;
+    BsMap map;         // a playlist row: only key ("pl<id>"), name and cover_url are set
+    int is_pl;
+    BsPlaylist pl;     // is_pl
+    int saved;         // is_pl: its .bplist is on the console
     int cover_state;
     unsigned char *cover; // COVER_BYTES: from the loader, freed once made into a sprite
     size_t cover_len;
@@ -131,9 +136,9 @@ typedef struct {
 static Item g_items[LIST_MAX];
 static int g_count;          // filled items (written under the lock; read atomically)
 static int g_list_gen;
-enum { SORT_NEWEST, SORT_RELEVANCE, SORT_RATING, SORT_COUNT };
-static const char *const k_sort_label[SORT_COUNT] = {"Newest", "Best match", "Top rated"};
-static const char *const k_sort_api[SORT_COUNT] = {"Latest", "Relevance", "Rating"};
+enum { SORT_NEWEST, SORT_RELEVANCE, SORT_RATING, SORT_PLAYLISTS, SORT_COUNT };
+static const char *const k_sort_label[SORT_COUNT] = {"Newest", "Best match", "Top rated", "Playlists"};
+static const char *const k_sort_api[SORT_COUNT] = {"Latest", "Relevance", "Rating", ""};
 static int g_list_sort;      // SORT_*
 static int g_list_search;    // 0: /maps/latest (newest, no text), 1: /search/text with g_list_query and g_list_sort
 static char g_list_query[128];
@@ -146,6 +151,7 @@ static int g_rows_dirty, g_covers_dirty, g_scroll_top;
 static OrbisPthreadMutex g_list_lock;
 static int g_list_lock_ok;
 static BsPage g_stage; // the loader's page
+static BsPlaylistPage g_stage_pl;
 
 #define LIST_LOCK() scePthreadMutexLock(&g_list_lock)
 #define LIST_UNLOCK() scePthreadMutexUnlock(&g_list_lock)
@@ -450,7 +456,11 @@ static void list_title(char *out, size_t cap)
     snprintf(query, sizeof(query), "%s", g_list_query);
     int search = g_list_search, sort = g_list_sort;
     LIST_UNLOCK();
-    if (query[0])
+    if (sort == SORT_PLAYLISTS && query[0])
+        snprintf(out, cap, "Playlists: %s", query);
+    else if (sort == SORT_PLAYLISTS)
+        snprintf(out, cap, "BeatSaver: curated playlists");
+    else if (query[0])
         snprintf(out, cap, "Search: %s", query);
     else
         snprintf(out, cap, "BeatSaver: %s", sort == SORT_RATING ? "top rated" : "newest");
@@ -478,6 +488,11 @@ static void *g_d_cover, *g_d_title, *g_d_info, *g_d_status, *g_d_button, *g_d_bu
 static int g_selected = -1; // row in the list, -1: none
 static BsMap g_sel_map;      // the map shown (a copy: the list may be replaced)
 static int g_have_sel;
+static int g_sel_is_pl;      // a playlist is shown (g_sel_pl)
+static BsPlaylist g_sel_pl;
+static int g_sel_pl_saved;
+static int g_pl_armed;       // the playlist whose big download was asked about (press again), or 0
+#define PL_ASK_ABOVE 50      // more maps than this: the first press asks (Siggi, 2026-12-17)
 static char g_last_status[200], g_last_label[32];
 
 typedef struct {
@@ -487,6 +502,22 @@ typedef struct {
 } UiRequest;
 static UiRequest g_ui_req[64];
 static int g_ui_req_count, g_ui_req_next;
+
+typedef struct {
+    int pl_id; // BeatSaver playlist id
+    int id;    // playlist request
+    int last_state;
+} UiPlRequest;
+static UiPlRequest g_ui_pl[8];
+static int g_ui_pl_count, g_ui_pl_next;
+
+static UiPlRequest *pl_request_for(int pl_id)
+{
+    for (int i = 0; i < g_ui_pl_count; i++)
+        if (g_ui_pl[i].pl_id == pl_id)
+            return &g_ui_pl[i];
+    return NULL;
+}
 
 static UiRequest *request_for(const char *key)
 {
@@ -655,12 +686,45 @@ static void play_selected(void)
     call("FlowCoordinator.DismissFlowCoordinator", M("HMUI", "FlowCoordinator", RVA_FLOW_DISMISS), main_flow, dargs);
 }
 
+static void pl_button(void)
+{
+    const BsPlaylist *p = &g_sel_pl;
+    UiPlRequest *r = pl_request_for(p->id);
+    BeatSaverDownloaderPlaylistStatus st;
+    st.size = sizeof(st);
+    if (r && playlist_status(r->id, &st) == 0 && st.state < BEATSAVERDOWNLOADER_INSTALLED) {
+        LOG("ui: cancel playlist %d (request %d) -> %d", p->id, r->id, playlist_cancel(r->id));
+        update_status();
+        return;
+    }
+    if (!g_sel_pl_saved && p->maps > PL_ASK_ABOVE && g_pl_armed != p->id) {
+        g_pl_armed = p->id; // a big one: the status line asks, the next press starts it
+        update_status();
+        return;
+    }
+    g_pl_armed = 0;
+    int id = playlist_request(p->download_url);
+    LOG("ui: download playlist %d (%s) -> request %d", p->id, p->name, id);
+    if (id > 0) {
+        if (!r)
+            r = g_ui_pl_count < 8 ? &g_ui_pl[g_ui_pl_count++] : &g_ui_pl[g_ui_pl_next++ % 8];
+        r->pl_id = p->id;
+        r->id = id;
+        r->last_state = -1;
+    }
+    update_status();
+}
+
 static void on_download(void *context, const MethodInfo *method)
 {
     (void)context;
     (void)method;
     if (!g_have_sel)
         return;
+    if (g_sel_is_pl) {
+        pl_button();
+        return;
+    }
     const BsMap *m = &g_sel_map;
     if (install_is_installed(m->hash)) {
         play_selected();
@@ -784,6 +848,55 @@ static const char *char_name(const char *c)
     return c;
 }
 
+// Appends text that may hold anything (rich text shown as typed), cut to max bytes and lines.
+static size_t add_plain(char *out, size_t n, size_t cap, const char *text, size_t max, int max_lines)
+{
+    n += (size_t)snprintf(out + n, n < cap ? cap - n : 0, "<noparse>");
+    size_t used = 0;
+    int lines = 0;
+    for (const char *p = text; *p && n + 16 < cap; p++) {
+        if (*p == '\r')
+            continue;
+        if (*p == '\n' && ++lines >= max_lines)
+            break;
+        if (used >= max && ((unsigned char)*p & 0xC0) != 0x80) { // cut on a character boundary
+            n += (size_t)snprintf(out + n, cap - n, "...");
+            break;
+        }
+        out[n++] = *p;
+        used++;
+    }
+    out[n] = 0;
+    n += (size_t)snprintf(out + n, n < cap ? cap - n : 0, "</noparse>");
+    return n;
+}
+
+static void show_playlist(int idx)
+{
+    g_sel_pl = g_items[idx].pl;
+    g_sel_pl_saved = g_items[idx].saved;
+    const BsPlaylist *p = &g_sel_pl;
+    set_text(g_d_title, p->name);
+    char info[1600];
+    size_t n = 0;
+#define ADD(...) n += (size_t)snprintf(info + n, n < sizeof(info) ? sizeof(info) - n : 0, __VA_ARGS__)
+    ADD("playlist by <color=#89ff89>%s</color>%s\n", p->owner, p->curated ? "   <color=#ffd35a>Curated</color>" : "");
+    ADD("%d map%s by %d mapper%s, ", p->maps, p->maps == 1 ? "" : "s", p->mappers, p->mappers == 1 ? "" : "s");
+    if (p->duration >= 3600)
+        ADD("%dh %02dm of music\n", p->duration / 3600, p->duration / 60 % 60);
+    else
+        ADD("%d:%02d of music\n", p->duration / 60, p->duration % 60);
+    if (p->upvotes + p->downvotes)
+        ADD("%d%% (%d up, %d down)\n", (int)(p->score * 100 + 0.5), p->upvotes, p->downvotes);
+    if (p->description[0]) {
+        ADD("\n<color=#cccccc>");
+        n = add_plain(info, n, sizeof(info), p->description, 420, 7);
+        ADD("</color>");
+    }
+#undef ADD
+    set_text(g_d_info, info);
+}
+
 static void show_details(int idx)
 {
     if (!g_detail || idx < 0 || idx >= list_count())
@@ -791,6 +904,24 @@ static void show_details(int idx)
     g_selected = idx;
     g_sel_map = g_items[idx].map;
     g_have_sel = 1;
+    g_sel_is_pl = g_items[idx].is_pl;
+    if (g_pl_armed && (!g_sel_is_pl || g_items[idx].pl.id != g_pl_armed))
+        g_pl_armed = 0;
+    if (g_sel_is_pl) {
+        if (g_d_cover)
+            set_active(game_object(g_d_cover), 1);
+        void *sprite = cover_sprite(idx);
+        if (g_d_cover) {
+            void *sargs[1] = {sprite ? sprite : NULL};
+            if (sprite)
+                call("Image.sprite", N("UnityEngine.UI", "Image", "set_sprite", 1), g_d_cover, sargs);
+        }
+        show_playlist(idx);
+        if (g_d_button)
+            set_active(game_object(g_d_button), 1);
+        update_status();
+        return;
+    }
     const BsMap *m = &g_sel_map;
     if (g_d_cover)
         set_active(game_object(g_d_cover), 1);
@@ -845,6 +976,8 @@ static void detail_clear(void)
 {
     g_selected = -1;
     g_have_sel = 0;
+    g_sel_is_pl = 0;
+    g_pl_armed = 0;
     if (!g_detail)
         return;
     if (g_d_cover)
@@ -860,6 +993,49 @@ static void detail_clear(void)
 // Button and status line for the selected map (main thread; also from the frame hook).
 static int g_last_interactable = -1;
 
+static void pl_status(char *status, size_t scap, char *label, size_t lcap)
+{
+    const BsPlaylist *p = &g_sel_pl;
+    UiPlRequest *r = pl_request_for(p->id);
+    BeatSaverDownloaderPlaylistStatus st;
+    st.size = sizeof(st);
+    int have = r && playlist_status(r->id, &st) == 0;
+    snprintf(label, lcap, "%s", g_sel_pl_saved ? "Update" : "Download");
+    if (have && st.state < BEATSAVERDOWNLOADER_INSTALLED) {
+        snprintf(label, lcap, "Cancel");
+        if (st.state == BEATSAVERDOWNLOADER_QUEUED)
+            snprintf(status, scap, "Waiting for the downloads before it");
+        else if (st.state == BEATSAVERDOWNLOADER_LOOKING_UP)
+            snprintf(status, scap, "Asking BeatSaver");
+        else if (st.map_total && st.current[0])
+            snprintf(status, scap, "Map %d of %d: %.60s (%d%%)", st.done + 1, st.maps, st.current,
+                     (int)(st.map_done * 100 / st.map_total));
+        else
+            snprintf(status, scap, "Map %d of %d%s%.60s", st.done + 1 > st.maps ? st.maps : st.done + 1, st.maps,
+                     st.current[0] ? ": " : "", st.current);
+    } else if (have && st.state == BEATSAVERDOWNLOADER_INSTALLED) {
+        size_t n = (size_t)snprintf(status, scap, "Done: %d new, %d already here", st.installed, st.already);
+        if (st.failed && n < scap)
+            n += (size_t)snprintf(status + n, scap - n, ", <color=#ff8a5a>%d failed</color>", st.failed);
+        if (st.skipped && n < scap)
+            snprintf(status + n, scap - n, ", %d not custom maps", st.skipped);
+    } else if (have && st.state == BEATSAVERDOWNLOADER_FAILED) {
+        snprintf(status, scap, "<color=#ff8a5a>%s</color>", st.error);
+        snprintf(label, lcap, "Retry");
+    } else if (have && st.state == BEATSAVERDOWNLOADER_CANCELLED) {
+        snprintf(status, scap, "Cancelled after %d of %d maps", st.done, st.maps);
+    } else if (g_pl_armed == p->id) {
+        snprintf(label, lcap, "Download all");
+        if (p->duration >= 3600)
+            snprintf(status, scap, "%d maps, %dh %02dm of music: press again to get them all", p->maps,
+                     p->duration / 3600, p->duration / 60 % 60);
+        else
+            snprintf(status, scap, "%d maps: press again to get them all", p->maps);
+    } else if (g_sel_pl_saved) {
+        snprintf(status, scap, "On this console: a pack in Custom Levels");
+    }
+}
+
 static void update_status(void)
 {
     if (!g_have_sel || !g_d_button)
@@ -867,41 +1043,45 @@ static void update_status(void)
     const BsMap *m = &g_sel_map;
     char status[200] = "", label[32] = "Download";
     int interactable = 1;
-    UiRequest *r = request_for(m->key);
-    BeatSaverDownloaderStatus st;
-    st.size = sizeof(st);
-    int have = r && queue_status(r->id, &st) == 0;
-    // Installed: whatever a request said, CustomMaps decides (a map deleted since is not installed).
-    if (install_is_installed(m->hash)) {
-        snprintf(label, sizeof(label), "Play");
-        snprintf(status, sizeof(status), "Installed");
-    } else if (have && st.state == BEATSAVERDOWNLOADER_FAILED) {
-        snprintf(status, sizeof(status), "<color=#ff8a5a>%s</color>", st.error);
-        snprintf(label, sizeof(label), "Retry");
-    } else if (have && (st.state == BEATSAVERDOWNLOADER_INSTALLED || st.state == BEATSAVERDOWNLOADER_ALREADY_INSTALLED)) {
-        // Finished but not installed any more (deleted since): offer it again.
-    } else if (have && st.state == BEATSAVERDOWNLOADER_CANCELLED) {
-        snprintf(status, sizeof(status), "Cancelled");
-    } else if (have) {
-        // Running: the button cancels; the status line says how far it got.
-        snprintf(label, sizeof(label), "Cancel");
-        switch (st.state) {
-        case BEATSAVERDOWNLOADER_QUEUED:
-            snprintf(status, sizeof(status), "Waiting for the downloads before it");
-            break;
-        case BEATSAVERDOWNLOADER_DOWNLOADING:
-            if (st.total)
-                snprintf(status, sizeof(status), "Downloading: %d%% of %.1f MB", (int)(st.done * 100 / st.total),
-                         st.total / 1048576.0);
-            else
-                snprintf(status, sizeof(status), "Downloading: %.1f MB", st.done / 1048576.0);
-            break;
-        case BEATSAVERDOWNLOADER_UNZIPPING:
-        case BEATSAVERDOWNLOADER_CHECKING:
-            snprintf(status, sizeof(status), "Installing");
-            break;
-        default:
-            snprintf(status, sizeof(status), "Asking BeatSaver");
+    if (g_sel_is_pl) {
+        pl_status(status, sizeof(status), label, sizeof(label));
+    } else {
+        UiRequest *r = request_for(m->key);
+        BeatSaverDownloaderStatus st;
+        st.size = sizeof(st);
+        int have = r && queue_status(r->id, &st) == 0;
+        // Installed: whatever a request said, CustomMaps decides (a map deleted since is not installed).
+        if (install_is_installed(m->hash)) {
+            snprintf(label, sizeof(label), "Play");
+            snprintf(status, sizeof(status), "Installed");
+        } else if (have && st.state == BEATSAVERDOWNLOADER_FAILED) {
+            snprintf(status, sizeof(status), "<color=#ff8a5a>%s</color>", st.error);
+            snprintf(label, sizeof(label), "Retry");
+        } else if (have && (st.state == BEATSAVERDOWNLOADER_INSTALLED || st.state == BEATSAVERDOWNLOADER_ALREADY_INSTALLED)) {
+            // Finished but not installed any more (deleted since): offer it again.
+        } else if (have && st.state == BEATSAVERDOWNLOADER_CANCELLED) {
+            snprintf(status, sizeof(status), "Cancelled");
+        } else if (have) {
+            // Running: the button cancels; the status line says how far it got.
+            snprintf(label, sizeof(label), "Cancel");
+            switch (st.state) {
+            case BEATSAVERDOWNLOADER_QUEUED:
+                snprintf(status, sizeof(status), "Waiting for the downloads before it");
+                break;
+            case BEATSAVERDOWNLOADER_DOWNLOADING:
+                if (st.total)
+                    snprintf(status, sizeof(status), "Downloading: %d%% of %.1f MB", (int)(st.done * 100 / st.total),
+                             st.total / 1048576.0);
+                else
+                    snprintf(status, sizeof(status), "Downloading: %.1f MB", st.done / 1048576.0);
+                break;
+            case BEATSAVERDOWNLOADER_UNZIPPING:
+            case BEATSAVERDOWNLOADER_CHECKING:
+                snprintf(status, sizeof(status), "Installing");
+                break;
+            default:
+                snprintf(status, sizeof(status), "Asking BeatSaver");
+            }
         }
     }
     if (strcmp(status, g_last_status) != 0) {
@@ -979,6 +1159,23 @@ static void ui_tick(void)
             finished_one = 1;
         g_ui_req[i].last_state = st.state;
     }
+    for (int i = 0; i < g_ui_pl_count; i++) {
+        BeatSaverDownloaderPlaylistStatus st;
+        st.size = sizeof(st);
+        if (playlist_status(g_ui_pl[i].id, &st) != 0 || st.state == g_ui_pl[i].last_state)
+            continue;
+        g_ui_pl[i].last_state = st.state;
+        if (!st.file[0])
+            continue;
+        // Saved (it is once maps download): the row's heart, and "Update" from now on.
+        for (int k = 0; k < list_count(); k++)
+            if (g_items[k].is_pl && g_items[k].pl.id == g_ui_pl[i].pl_id && !g_items[k].saved) {
+                g_items[k].saved = 1;
+                finished_one = 1;
+            }
+        if (g_sel_is_pl && g_sel_pl.id == g_ui_pl[i].pl_id)
+            g_sel_pl_saved = 1;
+    }
     if (finished_one && g_table) {
         void *table_view = AT(g_table, LCTV_TABLE_VIEW, void *);
         if (table_view)
@@ -1024,7 +1221,7 @@ static void build_sort(void *view_t)
     set_vec2(t, "set_anchorMin", 0.5f, 1);
     set_vec2(t, "set_anchorMax", 0.5f, 1);
     set_vec2(t, "set_pivot", 0.5f, 1);
-    set_vec2(t, "set_sizeDelta", 60, 5.5f);
+    set_vec2(t, "set_sizeDelta", 80, 5.5f);
     set_vec2(t, "set_anchoredPosition", 0, -6.5f);
     set_active(go, 1);
 }
@@ -1062,7 +1259,10 @@ static void on_keyboard_ok(void *context, const MethodInfo *method)
         t[--n] = 0;
     LOG("ui: keyboard OK, search text \"%s\"", t);
     // Text: best match first, unless "Top rated" is chosen; no text: back to the newest maps (or top rated).
-    int sort = g_list_sort == SORT_RATING ? SORT_RATING : *t ? SORT_RELEVANCE : SORT_NEWEST;
+    // Playlists: the text searches playlists.
+    int sort = g_list_sort == SORT_RATING || g_list_sort == SORT_PLAYLISTS ? g_list_sort
+               : *t                                                       ? SORT_RELEVANCE
+                                                                          : SORT_NEWEST;
     sort_select(sort);
     list_start(t, sort);
 }
@@ -1310,6 +1510,29 @@ static void *hook_cell_for_idx(void *self, void *table_view, int32_t idx, const 
         return cell;
     if (idx >= count - 4)
         list_want_more();
+    if (g_items[idx].is_pl) {
+        const BsPlaylist *p = &g_items[idx].pl;
+        char author[200], duration[16];
+        snprintf(author, sizeof(author), "%d maps, by %s", p->maps, p->owner);
+        if (p->duration >= 3600)
+            snprintf(duration, sizeof(duration), "%dh %02dm", p->duration / 3600, p->duration / 60 % 60);
+        else
+            snprintf(duration, sizeof(duration), "%d:%02d", p->duration / 60, p->duration % 60);
+        set_text(AT(cell, CELL_NAME, void *), p->name);
+        set_text(AT(cell, CELL_AUTHOR, void *), author);
+        set_text(AT(cell, CELL_DURATION, void *), duration);
+        set_text(AT(cell, CELL_BPM, void *), "");
+        void *sprite = cover_sprite(idx);
+        void *sargs[1] = {sprite ? sprite : AT(cell, CELL_DEFAULT_COVER, void *)};
+        if (AT(cell, CELL_COVER, void *))
+            call("Image.sprite", N("UnityEngine.UI", "Image", "set_sprite", 1), AT(cell, CELL_COVER, void *), sargs);
+        set_enabled(AT(cell, CELL_FAVORITE, void *), g_items[idx].saved); // on the console
+        if (AT(cell, CELL_PROMO_GO, void *))
+            set_active(AT(cell, CELL_PROMO_GO, void *), 0);
+        if (AT(cell, CELL_UPDATED_GO, void *))
+            set_active(AT(cell, CELL_UPDATED_GO, void *), 0);
+        return cell;
+    }
     const BsMap *m = &g_items[idx].map;
     char author[400], duration[16], bpm[16];
     snprintf(author, sizeof(author), "%s [%s]", m->song_author, mapper_of(m)); // the cell's text has rich text off
@@ -1430,8 +1653,16 @@ static void load_page(void)
     LIST_UNLOCK();
 
     char err[160] = "";
-    int rc = search ? bs_search(query, k_sort_api[sort], page, &g_stage, err, sizeof(err))
-                    : bs_get_latest(before[0] ? before : NULL, &g_stage, err, sizeof(err));
+    int pl = sort == SORT_PLAYLISTS;
+    int rc = pl       ? bs_search_playlists(query, page, &g_stage_pl, err, sizeof(err))
+             : search ? bs_search(query, k_sort_api[sort], page, &g_stage, err, sizeof(err))
+                      : bs_get_latest(before[0] ? before : NULL, &g_stage, err, sizeof(err));
+    static int saved[BS_PAGE_SIZE]; // which playlists are on the console (file checks outside the lock)
+    for (int k = 0; pl && rc == 0 && k < g_stage_pl.count; k++) {
+        char path[300];
+        playlist_path(g_stage_pl.lists[k].download_url, g_stage_pl.lists[k].name, path, sizeof(path));
+        saved[k] = bfs_exists(path);
+    }
     LIST_LOCK();
     if (gen == g_list_gen) {
         if (rc != 0) {
@@ -1439,12 +1670,22 @@ static void load_page(void)
             g_list_more = 0;
             LOG("ui: list: page %d: %s", page, g_list_err);
         } else {
-            int n = g_stage.count;
+            int n = pl ? g_stage_pl.count : g_stage.count;
             if (n > LIST_MAX - g_count)
                 n = LIST_MAX - g_count;
             for (int k = 0; k < n; k++) {
                 Item *it = &g_items[g_count + k];
-                it->map = g_stage.maps[k];
+                it->is_pl = pl;
+                if (pl) {
+                    memset(&it->map, 0, sizeof(it->map));
+                    it->pl = g_stage_pl.lists[k];
+                    it->saved = saved[k];
+                    snprintf(it->map.key, sizeof(it->map.key), "pl%d", it->pl.id);
+                    snprintf(it->map.name, sizeof(it->map.name), "%s", it->pl.name);
+                    snprintf(it->map.cover_url, sizeof(it->map.cover_url), "%s", it->pl.image_url);
+                } else {
+                    it->map = g_stage.maps[k];
+                }
                 it->cover_state = it->map.cover_url[0] ? COVER_NONE : COVER_DONE;
                 it->cover = NULL;
                 it->sprite = NULL;
@@ -1452,10 +1693,11 @@ static void load_page(void)
             }
             __atomic_store_n(&g_count, g_count + n, __ATOMIC_RELEASE);
             g_list_next_page = page + 1;
-            int more = search ? (g_stage.pages >= 0 ? page + 1 < g_stage.pages : g_stage.count == BS_PAGE_SIZE)
-                              : g_stage.count == BS_PAGE_SIZE;
+            int pages = pl ? g_stage_pl.pages : g_stage.pages, got = pl ? g_stage_pl.count : g_stage.count;
+            int more = search ? (pages >= 0 ? page + 1 < pages : got == BS_PAGE_SIZE) : got == BS_PAGE_SIZE;
             g_list_more = more && g_count < LIST_MAX;
-            LOG("ui: list: page %d: %d maps (now %d%s)", page, n, g_count, g_list_more ? ", more" : "");
+            LOG("ui: list: page %d: %d %s (now %d%s)", page, n, pl ? "playlists" : "maps", g_count,
+                g_list_more ? ", more" : "");
         }
         g_list_loading = g_job_pending;
         g_rows_dirty = 1;

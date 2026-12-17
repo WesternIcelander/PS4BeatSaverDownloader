@@ -10,6 +10,7 @@
 #include "bfs.h"
 #include "install.h"
 #include "log.h"
+#include "playlist.h"
 
 #define QUEUE_FILE BSD_DATA_DIR "/queue"
 #define MAX_REQ    64 // requests kept (waiting, running or finished); slot = id % MAX_REQ
@@ -213,7 +214,8 @@ static void run(const Request *job)
         st == INSTALL_OK ? out.folder : st == INSTALL_FAILED ? err : "");
 }
 
-// The queue file: one request per line ("<key>", or "<http(s) URL> [hash]"); read once, then deleted.
+// The queue file: one request per line ("<key>", "<http(s) URL> [hash]" or "playlist <http(s) URL of a .bplist>");
+// read once, then deleted.
 static void read_queue_file(void)
 {
     int fd = bfs_open_read(QUEUE_FILE);
@@ -235,7 +237,12 @@ static void read_queue_file(void)
             line++;
         if (*line && *line != '#') {
             int id;
-            if (strncmp(line, "https://", 8) == 0 || strncmp(line, "http://", 7) == 0) {
+            if (strncmp(line, "playlist ", 9) == 0) {
+                const char *url = line + 9;
+                while (*url == ' ')
+                    url++;
+                id = playlist_request(url);
+            } else if (strncmp(line, "https://", 8) == 0 || strncmp(line, "http://", 7) == 0) {
                 char *space = strchr(line, ' ');
                 const char *hash = NULL;
                 if (space) {
@@ -279,7 +286,7 @@ static void *worker(void *arg)
         scePthreadMutexUnlock(&g_lock);
         if (have)
             run(&job);
-        else
+        else if (!playlist_step()) // a playlist's next map, when no single map waits
             sceKernelUsleep(200 * 1000);
     }
     return NULL;
@@ -293,6 +300,8 @@ void queue_start(void)
         LOG("queue: mutex init failed");
         return;
     }
+    if (playlist_init() != 0)
+        return;
     __atomic_store_n(&g_running, 1, __ATOMIC_RELEASE);
     OrbisPthread thread;
     int rc = scePthreadCreate(&thread, NULL, worker, NULL, "bsd_queue");

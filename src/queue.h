@@ -1,7 +1,8 @@
 #pragma once
 // The download queue (PLAN.md step 5): one thread installs requested maps one at a time, in order. Requests come from
 // other plugins (src/beatsaverdownloader.h, exported by api.c), the BeatSaver screen, and the queue file
-// /data/beatsaber/beatsaverdownloader/queue (one BeatSaver key or http(s):// URL [hash] per line; read and deleted).
+// /data/beatsaber/beatsaverdownloader/queue (one BeatSaver key, http(s):// URL [hash], or "playlist <http(s):// URL>"
+// per line; read and deleted).
 
 #include "beatsaverdownloader.h"
 

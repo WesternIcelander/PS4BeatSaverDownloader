@@ -125,6 +125,40 @@ static int get_page(const char *url, BsPage *page, char *err, size_t errcap)
     return rc;
 }
 
+int bs_search_playlists(const char *query, int page_index, BsPlaylistPage *page, char *err, size_t errcap)
+{
+    char enc[512], url[700];
+    url_encode(query, enc, sizeof(enc));
+    if (query[0])
+        snprintf(url, sizeof(url), API_BASE "/playlists/search/%d?q=%s&sortOrder=Relevance&includeEmpty=false&pageSize=%d",
+                 page_index, enc, BS_PAGE_SIZE);
+    else // the newest playlists are mostly spam: the curated ones
+        snprintf(url, sizeof(url), API_BASE "/playlists/search/%d?curated=true&sortOrder=Curated&pageSize=%d", page_index,
+                 BS_PAGE_SIZE);
+    Buffer b;
+    if (api_get(url, &b, err, errcap) != 0)
+        return -1;
+    int rc = bs_parse_playlist_page_json(b.data, b.len, page, err, errcap);
+    if (rc != 0) {
+        LOG("BeatSaver playlist page unreadable: %s", err);
+        snprintf(err, errcap, "BeatSaver sent an unreadable answer: try again later");
+    }
+    free(b.data);
+    return rc;
+}
+
+int bs_get_raw(const char *url, char **data, size_t *len, char *err, size_t errcap)
+{
+    Buffer b;
+    *data = NULL;
+    *len = 0;
+    if (api_get(url, &b, err, errcap) != 0)
+        return -1;
+    *data = b.data;
+    *len = b.len;
+    return 0;
+}
+
 int bs_get_latest(const char *before, BsPage *page, char *err, size_t errcap)
 {
     char enc[96] = "", url[256];
