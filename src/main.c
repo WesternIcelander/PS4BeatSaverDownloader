@@ -7,7 +7,8 @@
 #include <GoldHEN.h>
 #include <orbis/libkernel.h>
 
-#include "custommaps.h"
+#include "cmapi.h"
+#include "https.h"
 #include "log.h"
 #include "selftest.h"
 
@@ -27,18 +28,16 @@ attr_public uint32_t g_pluginVersion = BSD_VERSION;
 static void *attr_entry main_thread(void *arg)
 {
     // Plugins load in plugins.ini order: give CustomMaps time to load before looking for it.
-    void *found = NULL;
-    for (int i = 0; i < 30 && !found; i++) {
-        found = custommaps_find("custommaps_register_capability");
-        if (!found)
-            sceKernelUsleep(1000 * 1000);
-    }
-    LOG("CustomMaps: %s", found ? "found" : "not loaded");
+    int have_cm = cmapi_load(30 * 1000);
+    if (https_init(BSD_USER_AGENT) != 0)
+        LOG("HTTPS unavailable");
 
     selftest_run_if_requested(); // step 2: the HTTPS check, only on request; runs with or without CustomMaps
+    if (have_cm)
+        selftest_api_if_requested(); // step 3: the API client, only on request
 
-    if (!found)
-        LOG("CustomMaps is required: staying idle");
+    if (!have_cm)
+        LOG("CustomMaps (API version 1 or later) is required: staying idle");
     LOG("main thread done");
     scePthreadExit(NULL);
     return NULL;

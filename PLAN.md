@@ -20,7 +20,7 @@ Without CustomMaps the plugin logs that and stays idle.
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
 | HTTPS | ✅ Steps 2/2b: the console's own libSceHttp/libSceSsl reaches every BeatSaver host, certificates validated; the plugin adds its own roots for older firmware |
-| Plugin code | Skeleton + `src/https.c`. Step 1 partly done (`docs/recon.md`; UI recon waits for CustomMaps' mod menu). Next: step 3 |
+| Plugin code | ✅ Step 3: BeatSaver API client (map by key, latest, search) on the console, parser host-tested. Step 1 partly done (UI recon still open). Next: step 4 |
 
 ## Environment
 
@@ -118,8 +118,23 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
     load, RSA and ECDSA (P-384 root → P-256 leaf, shaped like Let's Encrypt's), and amazon.com still loads; all
     BeatSaver hosts and the "must fail" checks as in step 2 (13 of 13). The first run found a bug: the PEM splitter
     only read the first certificate of a file; each certificate is now copied on its own.
-3. **API client.** JSON parsing from CustomMaps' exports (see Decisions 9), map-by-key, search and latest into C structs, with a host test against saved BeatSaver responses.
-4. **Download, unzip, install.** Download to a temp file; native inflate; reject absolute paths, `..`, and files outside
+3. ✅ **API client.** Done 2026-12-17. `src/cmapi.c` loads CustomMaps' API v1 (`custommaps_find`, waits up to 30 s,
+   checks every function). `src/beatsaver.c` parses maps and pages through CustomMaps' JSON into `BsMap` / `BsPage`
+   (published version; strings cut on UTF-8 boundaries) and builds the PC folder name; `src/beatsaver_net.c` does
+   `/maps/id/{key}`, `/maps/latest` (paging with `before` = last `uploaded`) and `/search/text/{page}` (20 per
+   page, query percent-encoded), with readable errors (not found, HTTP 429, TLS failure with its check).
+   - **Host test** (`tests/host/run.sh`): 83 maps from saved responses (`tests/data/`: latest, searches incl.
+     Japanese, a colon and no results) parse field for field as `tools/bs-expect.js` reads them. `--folders`
+     compares `bs_folder_name` with the PC library: of 1,352 maps still on BeatSaver, 1,256 match exactly; the rest
+     are all explained: 67 cut to 50 characters and 13 with mangled UTF-8 (both by another download tool),
+     15 `(1)` duplicates (BeatSaverDownloader's own), 2 renamed on BeatSaver since.
+   - **On the console** (`api-test` trigger file): map by key 350 ms, unknown key "not found", latest + next
+     page, searches (plain, Japanese, `re:zero`, none) 0.4–0.9 s each. `custommaps_has_hash` says 1 for an
+     installed map (1021b; 459d5 showed up installed in a search too) and 0 for others, **but only once CustomMaps
+     has built its level pack** (~15 s after start; reported to the CustomMaps agent). Fine for the UI, which opens
+     from the main menu later.
+4. **Download, unzip, install.** Folder names over 255 bytes (the file system's limit) must be cut, on a UTF-8
+   boundary, keeping the closing `)`. Download to a temp file; native inflate; reject absolute paths, `..`, and files outside
    the map folder; cap total size; unzip into a hidden `.partial` folder and rename to the PC name when complete, so
    CustomMaps never sees half a map. Verify the SongCore hash (CustomMaps' export)
    against BeatSaver's. Then write the reload request. Host test: unzip and hash a set of real BeatSaver zips and

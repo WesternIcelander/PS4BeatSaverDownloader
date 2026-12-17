@@ -10,6 +10,8 @@
 
 #include <orbis/libkernel.h>
 
+#include "beatsaver.h"
+#include "cmapi.h"
 #include "https.h"
 #include "log.h"
 
@@ -98,10 +100,6 @@ void selftest_run_if_requested(void)
     text[n > 0 ? n : 0] = 0;
     int count = load_tests(tests, text);
     LOG("https test: %s found, running %d requests", TRIGGER_PATH, count);
-    if (https_init("BeatSaverDownloader-PS4/0.1") != 0) {
-        LOG("https test: init failed, stopping");
-        return;
-    }
     int good = 0, total = 0;
     for (int i = 0; i < count; i++) {
         const Test *t = &tests[i];
@@ -135,4 +133,92 @@ void selftest_run_if_requested(void)
     }
     LOG("https test: %d of %d as expected", good, total);
     notify("BeatSaverDownloader HTTPS test: %d/%d", good, total);
+}
+
+// ---- Step 3: the API client ------------------------------------------------------------------------------------
+
+#define API_TRIGGER_PATH DATA_DIR "/api-test"
+
+static void log_map(const char *prefix, const BsMap *m)
+{
+    char folder[300];
+    bs_folder_name(m, folder, sizeof(folder));
+    LOG("%s%s \"%s\" by %s, %.1f BPM, %d s, %d up / %d down, %d diffs, hash %s, installed %d", prefix, m->key,
+        m->song_name, m->mapper, m->bpm, m->duration, m->upvotes, m->downvotes, m->diff_count, m->hash,
+        g_cm.has_hash(m->hash));
+    LOG("%s    folder \"%s\", zip %s", prefix, folder, m->download_url);
+}
+
+static void log_page(const char *what, int rc, const BsPage *p, const char *err, uint64_t ms)
+{
+    if (rc != 0) {
+        LOG("FAIL %s: %s (%llu ms)", what, err, (unsigned long long)ms);
+        return;
+    }
+    LOG("PASS %s: %d maps (total %d, pages %d) in %llu ms", what, p->count, p->total, p->pages, (unsigned long long)ms);
+    for (int i = 0; i < p->count && i < 3; i++)
+        log_map("    ", &p->maps[i]);
+}
+
+void selftest_api_if_requested(void)
+{
+    OrbisKernelStat st;
+    if (sceKernelStat(API_TRIGGER_PATH, &st) != 0)
+        return;
+    LOG("api test: %s found", API_TRIGGER_PATH);
+    static BsMap map;
+    static BsPage page;
+    char err[160] = "", cursor[32] = "";
+    uint64_t t = sceKernelGetProcessTime();
+    int rc = bs_get_map("2144", &map, err, sizeof(err));
+    uint64_t ms = (sceKernelGetProcessTime() - t) / 1000;
+    if (rc == 0) {
+        LOG("PASS map 2144 in %llu ms", (unsigned long long)ms);
+        log_map("    ", &map);
+    } else {
+        LOG("FAIL map 2144: %s", err);
+    }
+
+    // 1021b is in the test library on the console with the same hash as on BeatSaver: has_hash must say 1 once
+    // CustomMaps has built its level pack (it fills the hash set then, ~15 s after start; 0 before that).
+    rc = bs_get_map("1021b", &map, err, sizeof(err));
+    if (rc == 0) {
+        int waited = 0, found = 0;
+        while (!(found = g_cm.has_hash(map.hash)) && waited < 60) {
+            sceKernelUsleep(1000 * 1000);
+            waited++;
+        }
+        LOG("%s installed map 1021b: has_hash(%s) = %d after %d s", found ? "PASS" : "FAIL", map.hash, found, waited);
+        LOG("%s not installed map 2144: has_hash = %d", g_cm.has_hash("89cf8bb07afb3c59ae7b5ac00337d62261c36fb4") ?
+            "FAIL" : "PASS", g_cm.has_hash("89cf8bb07afb3c59ae7b5ac00337d62261c36fb4"));
+    } else {
+        LOG("FAIL map 1021b: %s", err);
+    }
+
+    rc = bs_get_map("zzzzzz", &map, err, sizeof(err));
+    LOG("%s unknown key: %s", rc != 0 ? "PASS" : "FAIL", rc != 0 ? err : "parsed something");
+
+    t = sceKernelGetProcessTime();
+    rc = bs_get_latest(NULL, &page, err, sizeof(err));
+    log_page("latest", rc, &page, err, (sceKernelGetProcessTime() - t) / 1000);
+    if (rc == 0 && page.count > 0) {
+        snprintf(cursor, sizeof(cursor), "%s", page.maps[page.count - 1].uploaded);
+        t = sceKernelGetProcessTime();
+        rc = bs_get_latest(cursor, &page, err, sizeof(err));
+        log_page("latest, next page", rc, &page, err, (sceKernelGetProcessTime() - t) / 1000);
+        if (rc == 0 && page.count > 0)
+            LOG("    %s: first of page 2 uploaded %s, cursor was %s", strcmp(page.maps[0].uploaded, cursor) < 0 ?
+                "PASS" : "FAIL", page.maps[0].uploaded, cursor);
+    }
+
+    static const char *const queries[] = {"shut up and dance", "\xE5\x88\x9D\xE9\x9F\xB3\xE3\x83\x9F\xE3\x82\xAF", "re:zero",
+                                          "zzqqxxnotamap"};
+    for (size_t i = 0; i < sizeof(queries) / sizeof(queries[0]); i++) {
+        char what[96];
+        snprintf(what, sizeof(what), "search \"%s\"", queries[i]);
+        t = sceKernelGetProcessTime();
+        rc = bs_search(queries[i], 0, &page, err, sizeof(err));
+        log_page(what, rc, &page, err, (sceKernelGetProcessTime() - t) / 1000);
+    }
+    LOG("api test: done");
 }

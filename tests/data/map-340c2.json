@@ -1,0 +1,250 @@
+{
+    "id": "340c2",
+    "name": "[Chroma+] Teminite / Skybreak - Accelerate",
+    "description": "Map 4 / 4 Launching my GitHub public domain chroma environment library! Check it out here! https://github.com/Phoenix-BS/BSCEL\n\nBeen sitting on this banger of a song for a long while and have had the most fun working on this out of all of my recent projects. I really hope you enjoy!\n\nRe-Uploaded to fix accidentally smashing players into squares of concrete :D\nAlso tweaked the E+ diff (ty Avexus and EerieWolf for the reviews / feedback <33)\n\nTY @GalaxyMaster and @Spinvvy for both making guest diffs!\n\nThis is a V3 Map! If you are playing on a Beat Saber version earlier then 1.20, this map will not work for you!\n\nLength: 4:12\nStandard: Normal = 3.3, Hard = 4.5, Expert = 5.7, Expert+ = 7.2\nLawless: @Spinvvy Diff = 6.3, @GalaxyMaster Diff = 9.0\nAccelerate Environment (BTS)\n\nIf you have any feedback about this map (Positive / Negative) then feel free to reach out to me on discord!\nphoenix5_",
+    "uploader": {
+        "id": 4284947,
+        "name": "Phoenix",
+        "hash": "5fa08b5281e1d70006f1b322",
+        "avatar": "https://cdn.beatsaver.com/avatar/4284947.jpg",
+        "type": "SIMPLE",
+        "admin": false,
+        "curator": false,
+        "seniorCurator": false,
+        "curatorTab": true,
+        "verifiedMapper": true,
+        "playlistUrl": "https://api.beatsaver.com/users/id/4284947/playlist"
+    },
+    "metadata": {
+        "bpm": 150.0,
+        "duration": 252,
+        "songName": "Accelerate",
+        "songSubName": "",
+        "songAuthorName": "Teminite, Skybreak",
+        "levelAuthorName": "Phøenix"
+    },
+    "stats": {
+        "plays": 0,
+        "downloads": 0,
+        "upvotes": 1164,
+        "downvotes": 41,
+        "score": 0.9578,
+        "reviews": 5,
+        "sentiment": "VERY_POSITIVE"
+    },
+    "uploaded": "2023-07-15T06:32:27.160097Z",
+    "automapper": false,
+    "ranked": false,
+    "qualified": false,
+    "versions": [
+        {
+            "hash": "8985a1ab42eb33f4bbb5422c12e6ec864feed6c4",
+            "state": "Published",
+            "createdAt": "2023-07-17T21:36:40.700053Z",
+            "sageScore": 1,
+            "diffs": [
+                {
+                    "njs": 12.0,
+                    "offset": 0.0,
+                    "notes": 679,
+                    "bombs": 14,
+                    "obstacles": 293,
+                    "nps": 2.867,
+                    "length": 592.0,
+                    "characteristic": "Standard",
+                    "difficulty": "Normal",
+                    "events": 79742,
+                    "chroma": true,
+                    "me": false,
+                    "ne": false,
+                    "cinema": false,
+                    "seconds": 236.8,
+                    "paritySummary": {
+                        "errors": 0,
+                        "warns": 0,
+                        "resets": 0
+                    },
+                    "maxScore": 623115,
+                    "environment": "BTSEnvironment"
+                },
+                {
+                    "njs": 14.0,
+                    "offset": -0.25,
+                    "notes": 896,
+                    "bombs": 19,
+                    "obstacles": 244,
+                    "nps": 3.784,
+                    "length": 592.0,
+                    "characteristic": "Standard",
+                    "difficulty": "Hard",
+                    "events": 79742,
+                    "chroma": true,
+                    "me": false,
+                    "ne": false,
+                    "cinema": false,
+                    "seconds": 236.8,
+                    "paritySummary": {
+                        "errors": 0,
+                        "warns": 0,
+                        "resets": 0
+                    },
+                    "maxScore": 847955,
+                    "environment": "BTSEnvironment"
+                },
+                {
+                    "njs": 16.5,
+                    "offset": -0.6,
+                    "notes": 1193,
+                    "bombs": 46,
+                    "obstacles": 244,
+                    "nps": 5.038,
+                    "length": 592.0,
+                    "characteristic": "Standard",
+                    "difficulty": "Expert",
+                    "events": 79742,
+                    "chroma": true,
+                    "me": false,
+                    "ne": false,
+                    "cinema": false,
+                    "seconds": 236.8,
+                    "paritySummary": {
+                        "errors": 0,
+                        "warns": 0,
+                        "resets": 0
+                    },
+                    "maxScore": 1128075,
+                    "environment": "BTSEnvironment"
+                },
+                {
+                    "njs": 18.0,
+                    "offset": -0.7,
+                    "notes": 1568,
+                    "bombs": 66,
+                    "obstacles": 233,
+                    "nps": 6.622,
+                    "length": 592.0,
+                    "characteristic": "Standard",
+                    "difficulty": "ExpertPlus",
+                    "events": 79742,
+                    "chroma": true,
+                    "me": false,
+                    "ne": false,
+                    "cinema": false,
+                    "seconds": 236.8,
+                    "paritySummary": {
+                        "errors": 0,
+                        "warns": 0,
+                        "resets": 0
+                    },
+                    "maxScore": 1459315,
+                    "environment": "BTSEnvironment"
+                },
+                {
+                    "njs": 18.0,
+                    "offset": -0.5,
+                    "notes": 1462,
+                    "bombs": 0,
+                    "obstacles": 468,
+                    "nps": 6.051,
+                    "length": 604.0,
+                    "characteristic": "Lawless",
+                    "difficulty": "Expert",
+                    "events": 79742,
+                    "chroma": true,
+                    "me": false,
+                    "ne": false,
+                    "cinema": false,
+                    "seconds": 241.6,
+                    "paritySummary": {
+                        "errors": 0,
+                        "warns": 0,
+                        "resets": 0
+                    },
+                    "maxScore": 1354275,
+                    "label": "Spinvvy's Nitrous",
+                    "environment": "BTSEnvironment"
+                },
+                {
+                    "njs": 18.0,
+                    "offset": -0.76,
+                    "notes": 2127,
+                    "bombs": 195,
+                    "obstacles": 361,
+                    "nps": 8.804,
+                    "length": 604.0,
+                    "characteristic": "Lawless",
+                    "difficulty": "ExpertPlus",
+                    "events": 79742,
+                    "chroma": true,
+                    "me": false,
+                    "ne": false,
+                    "cinema": false,
+                    "seconds": 241.6,
+                    "paritySummary": {
+                        "errors": 0,
+                        "warns": 0,
+                        "resets": 0
+                    },
+                    "maxScore": 1949595,
+                    "label": "Galaxy's m/s^2",
+                    "environment": "BTSEnvironment"
+                }
+            ],
+            "downloadURL": "https://r2cdn.beatsaver.com/8985a1ab42eb33f4bbb5422c12e6ec864feed6c4.zip",
+            "coverURL": "https://cfcdn.beatsaver.com/8985a1ab42eb33f4bbb5422c12e6ec864feed6c4.jpg",
+            "previewURL": "https://cfcdn.beatsaver.com/8985a1ab42eb33f4bbb5422c12e6ec864feed6c4.mp3"
+        }
+    ],
+    "curator": {
+        "id": 4284201,
+        "name": "nitronik.exe",
+        "hash": "5cff0b7798cc5a672c855d84",
+        "avatar": "https://cdn.beatsaver.com/avatar/ab054640a94777ed7e92d91a505a85f8c5047be5.png",
+        "type": "DISCORD",
+        "admin": false,
+        "curator": false,
+        "seniorCurator": false,
+        "curatorTab": true,
+        "verifiedMapper": true,
+        "playlistUrl": "https://api.beatsaver.com/users/id/4284201/playlist"
+    },
+    "curatedAt": "2023-07-15T07:25:41.414146Z",
+    "createdAt": "2023-07-14T20:57:32.385593Z",
+    "updatedAt": "2023-08-23T13:16:39.079408Z",
+    "lastPublishedAt": "2023-07-17T21:36:56.233796Z",
+    "tags": [
+        "dance-style",
+        "balanced",
+        "electronic",
+        "dubstep"
+    ],
+    "bookmarked": false,
+    "collaborators": [
+        {
+            "id": 68198,
+            "name": "GalaxyMaster",
+            "hash": "5ea71e5216c9680006342e56",
+            "avatar": "https://cdn.beatsaver.com/avatar/5c9344072b8916d8b1cce1769c398600a68404fc.png",
+            "type": "DISCORD",
+            "admin": false,
+            "curator": false,
+            "seniorCurator": false,
+            "verifiedMapper": true,
+            "playlistUrl": "https://api.beatsaver.com/users/id/68198/playlist"
+        },
+        {
+            "id": 4294118,
+            "name": "Spinvvy",
+            "avatar": "https://cdn.beatsaver.com/avatar/8dea697b4dc0ef17ce78f38ccced86a257440f25.png",
+            "type": "DISCORD",
+            "admin": false,
+            "curator": false,
+            "seniorCurator": false,
+            "verifiedMapper": true,
+            "playlistUrl": "https://api.beatsaver.com/users/id/4294118/playlist"
+        }
+    ],
+    "declaredAi": "None",
+    "blRanked": false,
+    "blQualified": false
+}

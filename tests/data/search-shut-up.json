@@ -1,0 +1,2790 @@
+{
+    "docs": [
+        {
+            "id": "2144",
+            "name": "Shut Up and Dance - WALK THE MOON",
+            "description": "Difficulties: Expert+ (Added 11/15), Expert, Hard, Normal\r\nYouTube Preview: https://youtu.be/x9hJbTlPQUY",
+            "uploader": {
+                "id": 30311,
+                "name": "bennydabeast",
+                "hash": "5cff0b7298cc5a672c84e98d",
+                "avatar": "https://cdn.beatsaver.com/avatar/30311.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/30311/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 200,
+                "songName": "Shut Up and Dance",
+                "songSubName": "",
+                "songAuthorName": "WALK THE MOON",
+                "levelAuthorName": "BennyDaBeast"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 25289,
+                "downvotes": 530,
+                "score": 0.9783,
+                "reviews": 24,
+                "sentiment": "VERY_POSITIVE"
+            },
+            "uploaded": "2018-11-21T01:27:00Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "89cf8bb07afb3c59ae7b5ac00337d62261c36fb4",
+                    "key": "2144",
+                    "state": "Published",
+                    "createdAt": "2018-11-21T01:27:00Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 10.0,
+                            "offset": 0.0,
+                            "notes": 301,
+                            "bombs": 4,
+                            "obstacles": 24,
+                            "nps": 1.578,
+                            "length": 407.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 380,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 190.781,
+                            "paritySummary": {
+                                "errors": 64,
+                                "warns": 19,
+                                "resets": 0
+                            },
+                            "maxScore": 269675,
+                            "environment": "BigMirrorEnvironment"
+                        },
+                        {
+                            "njs": 10.0,
+                            "offset": 0.0,
+                            "notes": 486,
+                            "bombs": 4,
+                            "obstacles": 24,
+                            "nps": 2.547,
+                            "length": 407.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 380,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 190.781,
+                            "paritySummary": {
+                                "errors": 76,
+                                "warns": 34,
+                                "resets": 0
+                            },
+                            "maxScore": 439875,
+                            "environment": "BigMirrorEnvironment"
+                        },
+                        {
+                            "njs": 10.0,
+                            "offset": 0.0,
+                            "notes": 620,
+                            "bombs": 4,
+                            "obstacles": 24,
+                            "nps": 3.246,
+                            "length": 407.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 380,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.016,
+                            "paritySummary": {
+                                "errors": 88,
+                                "warns": 68,
+                                "resets": 0
+                            },
+                            "maxScore": 563155,
+                            "environment": "BigMirrorEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 0.0,
+                            "notes": 894,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 4.68,
+                            "length": 407.5,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 380,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.016,
+                            "paritySummary": {
+                                "errors": 99,
+                                "warns": 120,
+                                "resets": 0
+                            },
+                            "maxScore": 815235,
+                            "environment": "BigMirrorEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/89cf8bb07afb3c59ae7b5ac00337d62261c36fb4.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/89cf8bb07afb3c59ae7b5ac00337d62261c36fb4.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/89cf8bb07afb3c59ae7b5ac00337d62261c36fb4.mp3"
+                }
+            ],
+            "curator": {
+                "id": 53428,
+                "name": "elliotttate",
+                "hash": "5cff0b7298cc5a672c84e8a8",
+                "avatar": "https://www.gravatar.com/avatar/df1cbf59f7a89cb0152c34ecd8cb3dd12fdd29eeaf599fa2650181c2930eac74?d=retro",
+                "type": "SIMPLE",
+                "admin": true,
+                "curator": false,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/53428/playlist"
+            },
+            "curatedAt": "2018-11-21T01:27:00Z",
+            "createdAt": "2018-11-21T01:27:00Z",
+            "updatedAt": "2018-11-21T01:27:00Z",
+            "lastPublishedAt": "2018-11-21T01:27:00Z",
+            "tags": [
+                "pop",
+                "dance"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "459d5",
+            "name": "Shut Up and Dance - Kitten & The Hip",
+            "description": "Vanity reminded me that I hadn't mapped any electro swing in awhile, so I made a thing.  \n\nCollab playthrough by @vanitygirl & Sinful1966: https://www.youtube.com/watch?v=1FVxnu_HmaI\n\nThanks as always to my testers:\n@vanitygirl\nSinful1966\nSmarmyweeble",
+            "uploader": {
+                "id": 4334308,
+                "name": "Andynak",
+                "avatar": "https://cdn.beatsaver.com/avatar/9d1fd4e2498086c60c2455c7a9b5ab1770d1a04d.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4334308/playlist"
+            },
+            "metadata": {
+                "bpm": 126.0,
+                "duration": 208,
+                "songName": "Shut Up and Dance (Radio Edit)",
+                "songSubName": "",
+                "songAuthorName": "Kitten & The Hip",
+                "levelAuthorName": "Andynak"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 113,
+                "downvotes": 4,
+                "score": 0.9304,
+                "reviews": 2
+            },
+            "uploaded": "2025-03-27T23:51:28.253659Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "d8c6f9612904148f7ea73da3ac3fe2ffe12ff89a",
+                    "state": "Published",
+                    "createdAt": "2025-03-27T23:49:00.537192Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 15.0,
+                            "offset": -0.53,
+                            "notes": 622,
+                            "bombs": 0,
+                            "obstacles": 320,
+                            "nps": 3.11,
+                            "length": 420.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 2219,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 200.0,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 564995,
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.74,
+                            "notes": 778,
+                            "bombs": 0,
+                            "obstacles": 351,
+                            "nps": 3.89,
+                            "length": 420.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 2219,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 200.0,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 711715,
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 17.0,
+                            "offset": -0.877,
+                            "notes": 926,
+                            "bombs": 0,
+                            "obstacles": 370,
+                            "nps": 4.63,
+                            "length": 420.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 2219,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 200.0,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 854195,
+                            "environment": "PanicEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/d8c6f9612904148f7ea73da3ac3fe2ffe12ff89a.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/d8c6f9612904148f7ea73da3ac3fe2ffe12ff89a.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/d8c6f9612904148f7ea73da3ac3fe2ffe12ff89a.mp3"
+                }
+            ],
+            "curator": {
+                "id": 4292041,
+                "name": "symphonic",
+                "avatar": "https://cdn.beatsaver.com/avatar/2dc906ee5b78c2cb723f0eae964c2c203babf3f4.png",
+                "type": "DISCORD",
+                "admin": true,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4292041/playlist"
+            },
+            "curatedAt": "2025-03-29T07:41:02.499973Z",
+            "createdAt": "2025-03-27T23:49:00.537192Z",
+            "updatedAt": "2025-03-29T07:41:02.499973Z",
+            "lastPublishedAt": "2025-03-27T23:51:28.253659Z",
+            "tags": [
+                "balanced",
+                "dance-style",
+                "electronic",
+                "swing"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "285e8",
+            "name": "Shut Up And Dance - Walk The Moon",
+            "description": "Best Dance Map Runner Up/Community Choice Winner in the 2022 Beast Saber Mapping Awards!\n\nAlways have loved this track, so why not map it?\n\nHuge shoutout to @onespookyboi for the killer lights, and TheCzar1994 for mapping Normal!\n\nExpert+ has some tech elements, and the rest of the spread is fairly balanced.\n\nhttps://www.youtube.com/watch?v=fK9LHGUjgME\n\nReuploaded for BL rank, sorry about your scores :P\n\n",
+            "uploader": {
+                "id": 4302897,
+                "name": "Syndicate",
+                "avatar": "https://cdn.beatsaver.com/avatar/4bd680e94b08b922b407175ed92af5f007a29c9c.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4302897/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 201,
+                "songName": "Shut Up And Dance",
+                "songSubName": "",
+                "songAuthorName": "Walk The Moon",
+                "levelAuthorName": "Syndicate, OneSpookyBoi, TheCzar1994"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 974,
+                "downvotes": 65,
+                "score": 0.929,
+                "reviews": 2
+            },
+            "uploaded": "2022-08-02T02:12:55.709237Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "d12a468ba97792113bb42515ab919c6aa5c79019",
+                    "state": "Published",
+                    "createdAt": "2022-10-24T02:30:19.303400Z",
+                    "sageScore": 5,
+                    "diffs": [
+                        {
+                            "njs": 15.0,
+                            "offset": -0.15,
+                            "notes": 464,
+                            "bombs": 0,
+                            "obstacles": 4,
+                            "nps": 2.429,
+                            "length": 407.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Easy",
+                            "events": 25,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.016,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 419635,
+                            "blStars": 2.9,
+                            "environment": "EDMEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.3,
+                            "notes": 626,
+                            "bombs": 0,
+                            "obstacles": 70,
+                            "nps": 3.214,
+                            "length": 415.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 25,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 194.766,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 568675,
+                            "blStars": 3.1,
+                            "environment": "EDMEnvironment"
+                        },
+                        {
+                            "njs": 17.0,
+                            "offset": -0.35,
+                            "notes": 762,
+                            "bombs": 0,
+                            "obstacles": 100,
+                            "nps": 3.912,
+                            "length": 415.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 25,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 194.766,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 693795,
+                            "blStars": 5.13,
+                            "environment": "EDMEnvironment"
+                        },
+                        {
+                            "njs": 18.0,
+                            "offset": -0.5,
+                            "notes": 908,
+                            "bombs": 0,
+                            "obstacles": 93,
+                            "nps": 4.662,
+                            "length": 415.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 25,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 194.766,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 828115,
+                            "blStars": 6.12,
+                            "environment": "EDMEnvironment"
+                        },
+                        {
+                            "njs": 18.0,
+                            "offset": -0.88,
+                            "notes": 959,
+                            "bombs": 0,
+                            "obstacles": 91,
+                            "nps": 4.924,
+                            "length": 415.5,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 25,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 194.766,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 875035,
+                            "blStars": 8.0,
+                            "environment": "EDMEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/d12a468ba97792113bb42515ab919c6aa5c79019.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/d12a468ba97792113bb42515ab919c6aa5c79019.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/d12a468ba97792113bb42515ab919c6aa5c79019.mp3"
+                }
+            ],
+            "curator": {
+                "id": 32269,
+                "name": "maybeemae",
+                "hash": "5e1123516d774b0006a953ec",
+                "avatar": "https://cdn.beatsaver.com/avatar/d2119e1ff402b2cd380caf8b074d3f7c037f0ec2.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/32269/playlist"
+            },
+            "curatedAt": "2022-08-02T03:37:13.741130Z",
+            "createdAt": "2022-08-02T02:12:46.170924Z",
+            "updatedAt": "2023-08-23T15:59:22.260971Z",
+            "lastPublishedAt": "2022-10-24T02:30:48.906259Z",
+            "tags": [
+                "tech",
+                "dance",
+                "pop"
+            ],
+            "bookmarked": false,
+            "collaborators": [
+                {
+                    "id": 4285074,
+                    "name": "OneSpookyBoi",
+                    "hash": "5eae333016c96800063b3a0e",
+                    "avatar": "https://cdn.beatsaver.com/avatar/abb147333f752b09f9fad2158c7d16004e3b7455.png",
+                    "type": "DISCORD",
+                    "admin": false,
+                    "curator": false,
+                    "seniorCurator": false,
+                    "curatorTab": true,
+                    "verifiedMapper": true,
+                    "playlistUrl": "https://api.beatsaver.com/users/id/4285074/playlist"
+                },
+                {
+                    "id": 4285984,
+                    "name": "TheCzar1994",
+                    "hash": "60a1b026686b9f0006a4ae2c",
+                    "avatar": "https://cdn.beatsaver.com/avatar/4285984.jpg",
+                    "type": "SIMPLE",
+                    "admin": true,
+                    "curator": false,
+                    "seniorCurator": false,
+                    "curatorTab": true,
+                    "verifiedMapper": true,
+                    "playlistUrl": "https://api.beatsaver.com/users/id/4285984/playlist"
+                }
+            ],
+            "declaredAi": "None",
+            "blRanked": true,
+            "blQualified": false
+        },
+        {
+            "id": "43fb5",
+            "name": "Shut Up and Dance - Walk the Moon",
+            "description": "Holy moly antiquated banger\n\ngl hf\n\nthekraccen on discord for feedback. All is welcome.",
+            "uploader": {
+                "id": 4287431,
+                "name": "TheKraccen",
+                "hash": "601e384f686b9f0006a0b52b",
+                "avatar": "https://cdn.beatsaver.com/avatar/2dea558cd2ca1c6373b898e5a90a7395e1b1b855.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4287431/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 198,
+                "songName": "Shut Up and Dance",
+                "songSubName": "",
+                "songAuthorName": "Walk the Moon",
+                "levelAuthorName": "TheKraccen"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 53,
+                "downvotes": 4,
+                "score": 0.879
+            },
+            "uploaded": "2025-02-04T07:16:48.485995Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "1b4f51f7f5570ae28cf65f366be456e8dd2cf5b2",
+                    "state": "Published",
+                    "createdAt": "2025-02-04T07:16:40.250415Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 17.0,
+                            "offset": -0.996,
+                            "notes": 1810,
+                            "bombs": 6,
+                            "obstacles": 779,
+                            "nps": 9.293,
+                            "length": 415.5,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 2363,
+                            "chroma": true,
+                            "me": false,
+                            "ne": true,
+                            "cinema": false,
+                            "seconds": 194.766,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 1657955,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/1b4f51f7f5570ae28cf65f366be456e8dd2cf5b2.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/1b4f51f7f5570ae28cf65f366be456e8dd2cf5b2.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/1b4f51f7f5570ae28cf65f366be456e8dd2cf5b2.mp3"
+                }
+            ],
+            "createdAt": "2025-02-04T07:16:40.250415Z",
+            "updatedAt": "2025-10-10T02:57:41.600109Z",
+            "lastPublishedAt": "2025-02-04T07:16:48.485995Z",
+            "tags": [
+                "poodle",
+                "alternative",
+                "rock"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "9c0f",
+            "name": "Shut Up and Mine - CubeWorks",
+            "description": "A Minecraft parody cover of Shut Up and Dance using bennydabeast's beatmap for the original song. I only slightly modified the ending as the parody ends a few seconds earlier.\r\n\r\nYouTube Preview: https://www.youtube.com/watch?v=RKXCXznI0B4\r\n\r\nUploaded with bennydabeast's permission. Check out the original beatmap too: https://beatsaver.com/beatmap/2144",
+            "uploader": {
+                "id": 29627,
+                "name": "lyneira",
+                "hash": "5e92e25d2a340900069681ec",
+                "avatar": "https://www.gravatar.com/avatar/dd1cda1102b927441df4b70ebe51713e2145ae66a04ce7c297e3d7ac4286b6ff?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/29627/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 189,
+                "songName": "Shut Up and Mine",
+                "songSubName": "",
+                "songAuthorName": "CubeWorks",
+                "levelAuthorName": "BennyDaBeast/Lyneira"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 91,
+                "downvotes": 9,
+                "score": 0.8757
+            },
+            "uploaded": "2020-04-17T19:00:10.535Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "cbef65ac8d4341c2660d7eeac4f6cd21cbac6552",
+                    "key": "9c0f",
+                    "state": "Published",
+                    "createdAt": "2020-04-17T19:00:10.535Z",
+                    "diffs": [
+                        {
+                            "njs": 10.0,
+                            "offset": 0.0,
+                            "notes": 283,
+                            "bombs": 4,
+                            "obstacles": 24,
+                            "nps": 1.554,
+                            "length": 388.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 380,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 182.109,
+                            "paritySummary": {
+                                "errors": 58,
+                                "warns": 17,
+                                "resets": 0
+                            },
+                            "maxScore": 253115,
+                            "environment": "BigMirrorEnvironment"
+                        },
+                        {
+                            "njs": 10.0,
+                            "offset": 0.0,
+                            "notes": 462,
+                            "bombs": 4,
+                            "obstacles": 24,
+                            "nps": 2.537,
+                            "length": 388.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 380,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 182.109,
+                            "paritySummary": {
+                                "errors": 74,
+                                "warns": 34,
+                                "resets": 0
+                            },
+                            "maxScore": 417795,
+                            "environment": "BigMirrorEnvironment"
+                        },
+                        {
+                            "njs": 10.0,
+                            "offset": 0.0,
+                            "notes": 581,
+                            "bombs": 4,
+                            "obstacles": 24,
+                            "nps": 3.19,
+                            "length": 388.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 380,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 182.109,
+                            "paritySummary": {
+                                "errors": 85,
+                                "warns": 65,
+                                "resets": 0
+                            },
+                            "maxScore": 527275,
+                            "environment": "BigMirrorEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 0.0,
+                            "notes": 846,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 4.646,
+                            "length": 388.5,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 380,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 182.109,
+                            "paritySummary": {
+                                "errors": 97,
+                                "warns": 112,
+                                "resets": 0
+                            },
+                            "maxScore": 771075,
+                            "environment": "BigMirrorEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/cbef65ac8d4341c2660d7eeac4f6cd21cbac6552.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/cbef65ac8d4341c2660d7eeac4f6cd21cbac6552.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/cbef65ac8d4341c2660d7eeac4f6cd21cbac6552.mp3"
+                }
+            ],
+            "createdAt": "2020-04-17T19:00:10.535Z",
+            "updatedAt": "2020-04-17T19:00:10.535Z",
+            "lastPublishedAt": "2020-04-17T19:00:10.535Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "267c",
+            "name": "Rihanna - Shut Up And Drive",
+            "description": "Expert only - Enjoy!\r\nYoutube preview:\r\nhttps://www.youtube.com/watch?v=yL0sUMvZnEI",
+            "uploader": {
+                "id": 46683,
+                "name": "kahor",
+                "hash": "5cff0b7598cc5a672c853409",
+                "avatar": "https://www.gravatar.com/avatar/38d7c3c589e36a8b653465eae86985cf0935cf1e23ef11186ebdda0dca65e5e9?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/46683/playlist"
+            },
+            "metadata": {
+                "bpm": 133.0,
+                "duration": 152,
+                "songName": "Shut Up And Drive",
+                "songSubName": "",
+                "songAuthorName": "Rihanna",
+                "levelAuthorName": "Kahor"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 381,
+                "downvotes": 27,
+                "score": 0.9187
+            },
+            "uploaded": "2018-12-17T23:58:05Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "62462c831699cd9c90d1bcb073ecf34f6ba4f334",
+                    "key": "267c",
+                    "state": "Published",
+                    "createdAt": "2018-12-17T23:58:05Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 13.0,
+                            "offset": 0.0,
+                            "notes": 431,
+                            "bombs": 0,
+                            "obstacles": 30,
+                            "nps": 3.023,
+                            "length": 316.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 759,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 142.556,
+                            "paritySummary": {
+                                "errors": 33,
+                                "warns": 37,
+                                "resets": 0
+                            },
+                            "maxScore": 389275,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/62462c831699cd9c90d1bcb073ecf34f6ba4f334.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/62462c831699cd9c90d1bcb073ecf34f6ba4f334.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/62462c831699cd9c90d1bcb073ecf34f6ba4f334.mp3"
+                }
+            ],
+            "createdAt": "2018-12-17T23:58:05Z",
+            "updatedAt": "2018-12-17T23:58:05Z",
+            "lastPublishedAt": "2018-12-17T23:58:05Z",
+            "tags": [
+                "pop",
+                "rb",
+                "house"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "4eeb7",
+            "name": "Shut Up And Listen",
+            "description": "Its a Speed Up Version from \"Shut Up And Listen\" by Nicholas Bonnin, Angelicca: https://youtu.be/XVV-5xztBv0?si=bLJJK9MoreblQzkf\r\nNormal Song: https://youtu.be/8uRtbba95CM?si=E-VfvBhbZHGIiiWp\r\nIt's my third map, so please give me feedback in the reviews. \r\nSocials: https://linktr.ee/zhHighwayRacer03",
+            "uploader": {
+                "id": 184176,
+                "name": "zhHighwayRacer03",
+                "avatar": "https://cdn.beatsaver.com/avatar/4ee165743e16e48e4e3cd5768237bf09a5afc0ca.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/184176/playlist"
+            },
+            "metadata": {
+                "bpm": 197.0,
+                "duration": 225,
+                "songName": "Shut Up And Listen",
+                "songSubName": "Speed Up Version",
+                "songAuthorName": "Nicolas Bonnin x Angelicca",
+                "levelAuthorName": "zhHighwayRacer03"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 9,
+                "downvotes": 0,
+                "score": 0.8294
+            },
+            "uploaded": "2026-02-23T18:19:00.763190Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "295555debf7028b4fe94eefc43b55c440a118c69",
+                    "state": "Published",
+                    "createdAt": "2026-02-23T18:06:20.584996Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 12.0,
+                            "offset": -1.401,
+                            "notes": 499,
+                            "bombs": 148,
+                            "obstacles": 85,
+                            "nps": 2.435,
+                            "length": 672.75,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 653,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 204.898,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 459355,
+                            "label": "Shut up and Listen",
+                            "environment": "BillieEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/295555debf7028b4fe94eefc43b55c440a118c69.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/295555debf7028b4fe94eefc43b55c440a118c69.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/295555debf7028b4fe94eefc43b55c440a118c69.mp3"
+                }
+            ],
+            "createdAt": "2026-02-23T18:06:20.584996Z",
+            "updatedAt": "2026-02-23T18:19:00.763190Z",
+            "lastPublishedAt": "2026-02-23T18:19:00.763190Z",
+            "tags": [
+                "balanced",
+                "dance-style",
+                "electronic",
+                "house"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "3a95d",
+            "name": "Rihanna - Shut Up And Drive (Sped up ver.)",
+            "description": "",
+            "uploader": {
+                "id": 119316,
+                "name": "BenjiSticks",
+                "avatar": "https://cdn.beatsaver.com/avatar/119316.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/119316/playlist"
+            },
+            "metadata": {
+                "bpm": 153.0,
+                "duration": 187,
+                "songName": "Shut up and drive",
+                "songSubName": "(Sped up ver.)",
+                "songAuthorName": "Rihanna",
+                "levelAuthorName": "BenjiSticks"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 61,
+                "downvotes": 0,
+                "score": 0.9433
+            },
+            "uploaded": "2024-03-03T20:14:50.977658Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "5641d9ae823a8870be4d52eeb7207d15954a0c70",
+                    "state": "Published",
+                    "createdAt": "2024-03-03T20:13:40.459353Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 14.0,
+                            "offset": -0.2,
+                            "notes": 444,
+                            "bombs": 0,
+                            "obstacles": 242,
+                            "nps": 2.529,
+                            "length": 448.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 3121,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 175.882,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 401235,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.5,
+                            "notes": 690,
+                            "bombs": 0,
+                            "obstacles": 240,
+                            "nps": 3.935,
+                            "length": 448.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 3121,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 175.882,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 627555,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 20.0,
+                            "offset": -0.75,
+                            "notes": 823,
+                            "bombs": 12,
+                            "obstacles": 267,
+                            "nps": 4.688,
+                            "length": 448.75,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 3121,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 175.98,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 749915,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/5641d9ae823a8870be4d52eeb7207d15954a0c70.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/5641d9ae823a8870be4d52eeb7207d15954a0c70.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/5641d9ae823a8870be4d52eeb7207d15954a0c70.mp3"
+                }
+            ],
+            "createdAt": "2024-03-03T20:13:40.459353Z",
+            "updatedAt": "2025-07-06T04:29:08.849493Z",
+            "lastPublishedAt": "2024-03-03T20:14:50.977658Z",
+            "tags": [
+                "pop",
+                "dance-style"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "39ffe",
+            "name": "Shut up and let me go - Ting Tings [chroma]",
+            "description": "\"Shut Up and Let Me Go\" is the fifth single from English musical duo the Ting Tings' debut studio album, We Started Nothing (2008). The song was released in the United Kingdom on 21 July 2008, and was the follow-up to the number one hit single \"That's Not My Name\". The song was added to the coveted A-list of BBC Radio 1's playlist,[citation needed] and has received a substantial amount of airplay during the day on the station. The single peaked at number six in both the UK Singles Chart and the UK Download Chart.",
+            "uploader": {
+                "id": 4303354,
+                "name": "Dtribe",
+                "avatar": "https://www.gravatar.com/avatar/d593cda238996edf485904ba3b62452e9abf87475433352eb8da966e6889638c?d=retro",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4303354/playlist"
+            },
+            "metadata": {
+                "bpm": 108.0,
+                "duration": 173,
+                "songName": "shut up and let me go",
+                "songSubName": "",
+                "songAuthorName": "Ting Tings",
+                "levelAuthorName": "Dtribe"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 25,
+                "downvotes": 3,
+                "score": 0.8217
+            },
+            "uploaded": "2024-02-15T20:02:52.558710Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "bfe9f756b477bb2b42220be82f7b4770c7afb220",
+                    "state": "Published",
+                    "createdAt": "2024-02-15T20:02:30.500383Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 16.0,
+                            "offset": 0.0,
+                            "notes": 669,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 3.975,
+                            "length": 302.976,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 10285,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 168.32,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 608235,
+                            "environment": "SkrillexEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/bfe9f756b477bb2b42220be82f7b4770c7afb220.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/bfe9f756b477bb2b42220be82f7b4770c7afb220.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/bfe9f756b477bb2b42220be82f7b4770c7afb220.mp3"
+                }
+            ],
+            "createdAt": "2024-02-15T20:02:30.500383Z",
+            "updatedAt": "2024-02-15T20:02:52.558710Z",
+            "lastPublishedAt": "2024-02-15T20:02:52.558710Z",
+            "tags": [
+                "accuracy",
+                "dance-style",
+                "dance",
+                "indie"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "51f21",
+            "name": "Shut Up and Dance_MidlineCrossing",
+            "description": "These maps are part of an ongoing research project studying the use of Beat Saber as a tool for rehabilitation and better quantification of movement capabilities. This map examines ability to hit bilateral targets using both arms. Hosting the maps online allows other Beat Saber, rehabilitation, and biomechanics researchers to give the same research tests to new groups.",
+            "uploader": {
+                "id": 255463,
+                "name": "EmpowerLab",
+                "avatar": "https://cdn.beatsaver.com/avatar/255463.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/255463/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 199,
+                "songName": "Shut up and Dance",
+                "songSubName": "MidlineCrossing",
+                "songAuthorName": "Walk the Moon",
+                "levelAuthorName": "EMPOWERLab, "
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 0,
+                "downvotes": 0,
+                "score": 0.5
+            },
+            "uploaded": "2026-06-10T13:50:06.135166Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "c06ae1e869f4e1cae373f2a6a0aaf7d80ea650b9",
+                    "state": "Published",
+                    "createdAt": "2026-06-10T13:49:51.722267Z",
+                    "sageScore": 6,
+                    "diffs": [
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 137,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.716,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Easy",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 118795,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 205,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.072,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 181355,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 205,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.072,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 181355,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 205,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.072,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 181355,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 205,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.072,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 181355,
+                            "environment": "NiceEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/c06ae1e869f4e1cae373f2a6a0aaf7d80ea650b9.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/c06ae1e869f4e1cae373f2a6a0aaf7d80ea650b9.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/c06ae1e869f4e1cae373f2a6a0aaf7d80ea650b9.mp3"
+                }
+            ],
+            "createdAt": "2026-06-10T13:49:51.722267Z",
+            "updatedAt": "2026-06-10T13:50:06.135166Z",
+            "lastPublishedAt": "2026-06-10T13:50:06.135166Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "51f71",
+            "name": "Shut Up and Dance_WristROM",
+            "description": "These maps are part of an ongoing research project studying the use of Beat Saber as a tool for rehabilitation and better quantification of movement capabilities. This map examines ability to hit bilateral targets using both arms. Hosting the maps online allows other Beat Saber, rehabilitation, and biomechanics researchers to give the same research tests to new groups.",
+            "uploader": {
+                "id": 255463,
+                "name": "EmpowerLab",
+                "avatar": "https://cdn.beatsaver.com/avatar/255463.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/255463/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 196,
+                "songName": "Shut up and Dance",
+                "songSubName": "WristROM",
+                "songAuthorName": "Walk the Moon",
+                "levelAuthorName": "EMPOWERLab, "
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 0,
+                "downvotes": 0,
+                "score": 0.5
+            },
+            "uploaded": "2026-06-12T13:25:00.319645Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "0cc3694a97033fb5a41bb24ef6fe4f39bab0b345",
+                    "state": "Published",
+                    "createdAt": "2026-06-11T13:25:46.555600Z",
+                    "sageScore": 6,
+                    "diffs": [
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 163,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.869,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Easy",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 142715,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 154,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.821,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 134435,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 202,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.077,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 178595,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 202,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.077,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 178595,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 202,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.077,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 178595,
+                            "environment": "NiceEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/0cc3694a97033fb5a41bb24ef6fe4f39bab0b345.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/0cc3694a97033fb5a41bb24ef6fe4f39bab0b345.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/0cc3694a97033fb5a41bb24ef6fe4f39bab0b345.mp3"
+                }
+            ],
+            "createdAt": "2026-06-11T13:25:46.555600Z",
+            "updatedAt": "2026-06-12T13:25:00.319645Z",
+            "lastPublishedAt": "2026-06-12T13:25:00.319645Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "4bb5c",
+            "name": "Shut up and Dance_PathLength",
+            "description": "These maps are part of an ongoing research project studying the use of Beat Saber as a tool for rehabilitation and better quantification of movement capabilities. This map examines ability to hit bilateral targets using both arms. Hosting the maps online allows other Beat Saber, rehabilitation, and biomechanics researchers to give the same research tests to new groups.\r\n",
+            "uploader": {
+                "id": 255463,
+                "name": "EmpowerLab",
+                "avatar": "https://cdn.beatsaver.com/avatar/255463.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/255463/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 196,
+                "songName": "Shut up and Dance",
+                "songSubName": "PathLength",
+                "songAuthorName": "Walk the Moon",
+                "levelAuthorName": "EMPOWERLab, "
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 1,
+                "downvotes": 1,
+                "score": 0.5
+            },
+            "uploaded": "2025-10-31T18:48:43.062118Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "98c8f9c7d63616119089f44ca5132607432ae8e6",
+                    "state": "Published",
+                    "createdAt": "2026-02-11T19:08:42.008120Z",
+                    "sageScore": 6,
+                    "diffs": [
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 166,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.885,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Easy",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 145475,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 162,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.864,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 141795,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 202,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.077,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 178595,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 202,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.077,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 178595,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 202,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.077,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 178595,
+                            "environment": "NiceEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/98c8f9c7d63616119089f44ca5132607432ae8e6.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/98c8f9c7d63616119089f44ca5132607432ae8e6.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/98c8f9c7d63616119089f44ca5132607432ae8e6.mp3"
+                }
+            ],
+            "createdAt": "2025-10-31T18:48:31.760108Z",
+            "updatedAt": "2026-02-11T19:08:54.788912Z",
+            "lastPublishedAt": "2026-02-11T19:08:54.788912Z",
+            "tags": [
+                "challenge",
+                "dance-style",
+                "pop",
+                "dance"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "4bb84",
+            "name": "Shut up and Dance_Shoulder_Elevation_ROM",
+            "description": "These maps are part of an ongoing research project studying the use of Beat Saber as a tool for rehabilitation and better quantification of movement capabilities. This map examines ability to hit bilateral targets using both arms. Hosting the maps online allows other Beat Saber, rehabilitation, and biomechanics researchers to give the same research tests to new groups.",
+            "uploader": {
+                "id": 255463,
+                "name": "EmpowerLab",
+                "avatar": "https://cdn.beatsaver.com/avatar/255463.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/255463/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 196,
+                "songName": "Shut up and Dance",
+                "songSubName": "Shoulder_Elevation_ROM",
+                "songAuthorName": "Walk the Moon",
+                "levelAuthorName": "EMPOWERLab, "
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 1,
+                "downvotes": 1,
+                "score": 0.5
+            },
+            "uploaded": "2025-10-31T20:06:16.046007Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "ce5655462904463045f42b5ad7dd295ac5167adb",
+                    "state": "Published",
+                    "createdAt": "2025-10-31T20:06:09.231889Z",
+                    "sageScore": 6,
+                    "diffs": [
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 161,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.859,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Easy",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 140875,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 160,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.853,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 139955,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 196,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.045,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 173075,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 195,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.04,
+                            "length": 400.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 172155,
+                            "environment": "NiceEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/ce5655462904463045f42b5ad7dd295ac5167adb.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/ce5655462904463045f42b5ad7dd295ac5167adb.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/ce5655462904463045f42b5ad7dd295ac5167adb.mp3"
+                }
+            ],
+            "createdAt": "2025-10-31T20:06:09.231889Z",
+            "updatedAt": "2025-10-31T20:09:28.473102Z",
+            "lastPublishedAt": "2025-10-31T20:06:16.046007Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "4bb35",
+            "name": "Shut up and Dance_Arcs",
+            "description": "These maps are part of an ongoing research project studying the use of Beat Saber as a tool for rehabilitation and better quantification of movement capabilities. This map examines ability to hit bilateral targets using both arms. Hosting the maps online allows other Beat Saber, rehabilitation, and biomechanics researchers to give the same research tests to new groups.",
+            "uploader": {
+                "id": 255463,
+                "name": "EmpowerLab",
+                "avatar": "https://cdn.beatsaver.com/avatar/255463.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/255463/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 199,
+                "songName": "Shut up and Dance",
+                "songSubName": "Arcs",
+                "songAuthorName": "Walk the Moon",
+                "levelAuthorName": "EMPOWERLab, "
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 1,
+                "downvotes": 2,
+                "score": 0.4268
+            },
+            "uploaded": "2025-10-31T15:43:19.462506Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "6b72456ebcf14319af343158f3de4044b2eebe31",
+                    "state": "Published",
+                    "createdAt": "2026-03-04T20:44:12.298083Z",
+                    "sageScore": 6,
+                    "diffs": [
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 171,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.894,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Easy",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 150075,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 342,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.788,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 307395,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 342,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.788,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 307395,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 342,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.788,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 307395,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 342,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.788,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 307395,
+                            "environment": "NiceEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/6b72456ebcf14319af343158f3de4044b2eebe31.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/6b72456ebcf14319af343158f3de4044b2eebe31.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/6b72456ebcf14319af343158f3de4044b2eebe31.mp3"
+                }
+            ],
+            "createdAt": "2025-10-31T15:43:14.014918Z",
+            "updatedAt": "2026-03-04T20:44:20.265336Z",
+            "lastPublishedAt": "2026-03-04T20:44:20.265336Z",
+            "tags": [
+                "challenge",
+                "dance-style",
+                "pop",
+                "dance"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "2dcdc",
+            "name": "Koven - Shut My Mouth (REAPER Remix)",
+            "description": "Night and day!\n\nTHIS MAP USES V3 NOTE TYPES. PLEASE UPDATE YOUR GAME TO v1.20 OR HIGHER.\n\nBanger remix from REAPER.\nThis was a WIP for a while, since i had it planned to be put into Alphabeat's Drum And Bass Music Pack. Unfortunately, things did not go to plan, and this didn't make the cut in time. However, i've now finished it up, and gotten it good to go for releasing! Better late than never, amirite??\nThis is my first map ever that uses V2 lighting. I've only used V1, V3 and Chroma (once) before, so this was quite refreshing to revisit an older environment with new fades and stuff. Also a pretty heavy chain map, so if you're not a fan of how those chains feel, then you may not be the biggest fan of this map. Hope you enjoy playing regardless!\n\nGameplay preview: https://youtu.be/lmqCQrdUp-0\nLightshow preview: https://youtu.be/iNHs-_xfyho\n\nMap and Lights all by @Timeweaver\nDifficulties included:\n- Standard (Expert+, Expert)\n\nCheck out more of my maps here: https://beatsaver.com/profile/4284197\nFeel free to DM me on Discord if you want the chance to have a map made for you! - Username: timeweaver\n\nSubscribe to my Youtube Channel if you would like: https://www.youtube.com/channel/UCPkpqc9-XnKrDredAvxGwHQ\n\nSecret second account: @Timewaster",
+            "uploader": {
+                "id": 4284197,
+                "name": "Timeweaver",
+                "hash": "5d47d586c5301900060b2f6c",
+                "avatar": "https://cdn.beatsaver.com/avatar/f4279645649557033198f82686929de4c2aea907.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284197/playlist"
+            },
+            "metadata": {
+                "bpm": 174.0,
+                "duration": 194,
+                "songName": "Shut My Mouth",
+                "songSubName": "(REAPER Remix)",
+                "songAuthorName": "Koven",
+                "levelAuthorName": "Timeweaver"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 270,
+                "downvotes": 10,
+                "score": 0.9438,
+                "reviews": 3
+            },
+            "uploaded": "2023-01-06T10:01:56.097723Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "f63b33e36c0405f5dd264d000aa6754074a31cab",
+                    "state": "Published",
+                    "createdAt": "2023-01-06T09:22:26.035459Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 16.0,
+                            "offset": 0.0,
+                            "notes": 657,
+                            "bombs": 0,
+                            "obstacles": 119,
+                            "nps": 3.522,
+                            "length": 541.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 7920,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 186.552,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 683995,
+                            "environment": "KaleidoscopeEnvironment"
+                        },
+                        {
+                            "njs": 17.0,
+                            "offset": -0.25,
+                            "notes": 902,
+                            "bombs": 0,
+                            "obstacles": 14,
+                            "nps": 4.835,
+                            "length": 541.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 7920,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 186.552,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 914755,
+                            "environment": "KaleidoscopeEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/f63b33e36c0405f5dd264d000aa6754074a31cab.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/f63b33e36c0405f5dd264d000aa6754074a31cab.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/f63b33e36c0405f5dd264d000aa6754074a31cab.mp3"
+                }
+            ],
+            "curator": {
+                "id": 4292041,
+                "name": "symphonic",
+                "avatar": "https://cdn.beatsaver.com/avatar/2dc906ee5b78c2cb723f0eae964c2c203babf3f4.png",
+                "type": "DISCORD",
+                "admin": true,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4292041/playlist"
+            },
+            "curatedAt": "2023-01-07T04:25:54.689496Z",
+            "createdAt": "2023-01-06T09:22:26.035459Z",
+            "updatedAt": "2023-09-26T06:40:53.064214Z",
+            "lastPublishedAt": "2023-01-06T10:01:56.097723Z",
+            "tags": [
+                "electronic",
+                "dubstep",
+                "balanced"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "2d1ab",
+            "name": "Shutup and Dance",
+            "description": "My first map!! I made this for someone:), I hope you all enjoy! This only took 31 hours:)\n\nSuggestions:\nChroma",
+            "uploader": {
+                "id": 4343722,
+                "name": "IntoTheAbyss",
+                "avatar": "https://cdn.beatsaver.com/avatar/36e47ce387e6e14a6a8897cefe99107040acddb2.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4343722/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 199,
+                "songName": "Shut Up And Dance",
+                "songSubName": "",
+                "songAuthorName": "Walk The Moon",
+                "levelAuthorName": "IntoTheAbyss356"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 10,
+                "downvotes": 11,
+                "score": 0.4813
+            },
+            "uploaded": "2022-12-19T01:33:38.341022Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "3f2c4635810024a1b0a7e6c7b3e1e0d930707e16",
+                    "state": "Published",
+                    "createdAt": "2022-12-19T01:31:50.101142Z",
+                    "sageScore": 6,
+                    "diffs": [
+                        {
+                            "njs": 16.0,
+                            "offset": 0.0,
+                            "notes": 987,
+                            "bombs": 73,
+                            "obstacles": 9,
+                            "nps": 5.068,
+                            "length": 415.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 2649,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 194.766,
+                            "paritySummary": {
+                                "errors": 8,
+                                "warns": 0,
+                                "resets": 14
+                            },
+                            "maxScore": 900795,
+                            "environment": "FitBeatEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/3f2c4635810024a1b0a7e6c7b3e1e0d930707e16.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/3f2c4635810024a1b0a7e6c7b3e1e0d930707e16.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/3f2c4635810024a1b0a7e6c7b3e1e0d930707e16.mp3"
+                }
+            ],
+            "createdAt": "2022-12-19T01:31:50.101142Z",
+            "updatedAt": "2022-12-20T12:48:16.488112Z",
+            "lastPublishedAt": "2022-12-19T01:33:38.341022Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "4902b",
+            "name": "Shut up and Dance_Endurance (Horizontal Arcs)",
+            "description": "These maps are part of an ongoing research project studying the use of Beat Saber as a tool for rehabilitation and better quantification of movement capabilities. This map examines ability to hit bilateral targets using both arms. Hosting the maps online allows other Beat Saber, rehabilitation, and biomechanics researchers to give the same research tests to new groups.",
+            "uploader": {
+                "id": 255463,
+                "name": "EmpowerLab",
+                "avatar": "https://cdn.beatsaver.com/avatar/255463.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/255463/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 199,
+                "songName": "Shut up and Dance",
+                "songSubName": "Endurance (Horizontal Arcs)",
+                "songAuthorName": "Walk the Moon",
+                "levelAuthorName": "EMPOWERLab, "
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 1,
+                "downvotes": 2,
+                "score": 0.4268
+            },
+            "uploaded": "2025-07-29T18:25:08.301029Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "0f247244ab042ebdf20e87f95034e47df2b82d7c",
+                    "state": "Published",
+                    "createdAt": "2025-07-29T18:24:30.904969Z",
+                    "sageScore": 6,
+                    "diffs": [
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 103,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.539,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Easy",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 87515,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 103,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.539,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 87515,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 205,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.072,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 181355,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 409,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 2.139,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 369035,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 409,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 2.139,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 369035,
+                            "environment": "NiceEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/0f247244ab042ebdf20e87f95034e47df2b82d7c.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/0f247244ab042ebdf20e87f95034e47df2b82d7c.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/0f247244ab042ebdf20e87f95034e47df2b82d7c.mp3"
+                }
+            ],
+            "createdAt": "2025-07-29T18:24:30.904969Z",
+            "updatedAt": "2025-07-29T18:25:08.301030Z",
+            "lastPublishedAt": "2025-07-29T18:25:08.301030Z",
+            "tags": [
+                "challenge",
+                "balanced",
+                "pop",
+                "dance"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "4e957",
+            "name": "Shut Up and Dance_Torso Endurance",
+            "description": "These maps are part of an ongoing research project studying the use of Beat Saber as a tool for rehabilitation and better quantification of movement capabilities. This map examines ability to hit bilateral targets using both arms. Hosting the maps online allows other Beat Saber, rehabilitation, and biomechanics researchers to give the same research tests to new groups.",
+            "uploader": {
+                "id": 255463,
+                "name": "EmpowerLab",
+                "avatar": "https://cdn.beatsaver.com/avatar/255463.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/255463/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 199,
+                "songName": "Shut up and Dance",
+                "songSubName": "TorsoEndurance",
+                "songAuthorName": "Walk the Moon",
+                "levelAuthorName": "EMPOWERLab, "
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 0,
+                "downvotes": 1,
+                "score": 0.3871
+            },
+            "uploaded": "2026-02-11T13:27:16.421537Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "429c2cd1b330ba5fad9cc8eb3ed1dd951df5839b",
+                    "state": "Published",
+                    "createdAt": "2026-02-23T21:28:53.071497Z",
+                    "sageScore": 6,
+                    "diffs": [
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 206,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.077,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Easy",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 182275,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 206,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.077,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 182275,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 206,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.077,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 182275,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 206,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.077,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 182275,
+                            "environment": "NiceEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 3.0,
+                            "notes": 342,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 1.788,
+                            "length": 408.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 5,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 191.25,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 307395,
+                            "environment": "NiceEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/429c2cd1b330ba5fad9cc8eb3ed1dd951df5839b.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/429c2cd1b330ba5fad9cc8eb3ed1dd951df5839b.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/429c2cd1b330ba5fad9cc8eb3ed1dd951df5839b.mp3"
+                }
+            ],
+            "createdAt": "2026-02-11T13:26:54.218239Z",
+            "updatedAt": "2026-02-23T21:28:58.210194Z",
+            "lastPublishedAt": "2026-02-23T21:28:58.210194Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "3b28e",
+            "name": "shut the fuck up and be quiet",
+            "description": "Sleep mapped expert, I mapped expert+\n\nExpert+ - Five lane infinite bpm polyrhythms\nExpert - Tech streams",
+            "uploader": {
+                "id": 4286274,
+                "name": "Aulfaie",
+                "hash": "5f25d70b530c8e00061013d4",
+                "avatar": "https://cdn.beatsaver.com/avatar/d89437061ebfcc7b84a36cfb2b039825d4afaad9.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4286274/playlist"
+            },
+            "metadata": {
+                "bpm": 255.0,
+                "duration": 100,
+                "songName": "shut the fuck up and be quiet",
+                "songSubName": "",
+                "songAuthorName": "nekonomicon",
+                "levelAuthorName": "Seaweed"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 1,
+                "downvotes": 3,
+                "score": 0.375
+            },
+            "uploaded": "2024-03-24T08:06:42.964238Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "991e8a488c2b9212670195d0e1c5d85614d5390e",
+                    "state": "Published",
+                    "createdAt": "2024-03-24T08:05:18.994450Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 21.0,
+                            "offset": 0.0,
+                            "notes": 1608,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 17.225,
+                            "length": 396.75,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 0,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 93.353,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 1472115,
+                            "label": "sleeb",
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 15.0,
+                            "offset": 0.0,
+                            "notes": 1664,
+                            "bombs": 0,
+                            "obstacles": 15,
+                            "nps": 16.921,
+                            "length": 417.943,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 0,
+                            "chroma": false,
+                            "me": true,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 98.339,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 1523635,
+                            "label": "seadeew",
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/991e8a488c2b9212670195d0e1c5d85614d5390e.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/991e8a488c2b9212670195d0e1c5d85614d5390e.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/991e8a488c2b9212670195d0e1c5d85614d5390e.mp3"
+                }
+            ],
+            "createdAt": "2024-03-24T08:05:18.994450Z",
+            "updatedAt": "2024-03-24T08:06:42.964238Z",
+            "lastPublishedAt": "2024-03-24T08:06:42.964238Z",
+            "tags": [
+                "tech",
+                "challenge"
+            ],
+            "bookmarked": false,
+            "collaborators": [
+                {
+                    "id": 141065,
+                    "name": "sleep",
+                    "avatar": "https://cdn.beatsaver.com/avatar/6a727fe972941c6b1cc7c1efe9197af0bc08263e.png",
+                    "type": "DISCORD",
+                    "admin": false,
+                    "curator": false,
+                    "seniorCurator": false,
+                    "playlistUrl": "https://api.beatsaver.com/users/id/141065/playlist"
+                }
+            ],
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "202d8",
+            "name": "Shut up and Let me go",
+            "description": "The Ting Tings",
+            "uploader": {
+                "id": 4315325,
+                "name": "Zwu",
+                "avatar": "https://www.gravatar.com/avatar/3f29c58877cc78e5a234cf7d38b3dab1710c5540e8d6cc5004a731c686948745?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4315325/playlist"
+            },
+            "metadata": {
+                "bpm": 108.0,
+                "duration": 174,
+                "songName": "Shut up and let me go",
+                "songSubName": "",
+                "songAuthorName": "The Ting Tings",
+                "levelAuthorName": "Zwu"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 3,
+                "downvotes": 10,
+                "score": 0.3063
+            },
+            "uploaded": "2022-01-15T14:23:15.367504Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "80cea5a00142771fa2dbaa8f5839e7acb2b0ec71",
+                    "state": "Published",
+                    "createdAt": "2022-01-15T14:22:50.208570Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 16.0,
+                            "offset": 0.0,
+                            "notes": 602,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 3.504,
+                            "length": 309.25,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 1162,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 171.806,
+                            "paritySummary": {
+                                "errors": 80,
+                                "warns": 127,
+                                "resets": 0
+                            },
+                            "maxScore": 546595,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/80cea5a00142771fa2dbaa8f5839e7acb2b0ec71.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/80cea5a00142771fa2dbaa8f5839e7acb2b0ec71.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/80cea5a00142771fa2dbaa8f5839e7acb2b0ec71.mp3"
+                }
+            ],
+            "createdAt": "2022-01-15T14:22:50.208570Z",
+            "updatedAt": "2022-01-15T14:23:15.367504Z",
+            "lastPublishedAt": "2022-01-15T14:23:15.367504Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        }
+    ],
+    "info": {
+        "total": 26,
+        "pages": 2,
+        "duration": 0.002
+    }
+}

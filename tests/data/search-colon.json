@@ -1,0 +1,1998 @@
+{
+    "docs": [
+        {
+            "id": "552c3",
+            "name": "MIMI - カラバコにアイ",
+            "description": "2作品目\r\nTechを作ってみたかった",
+            "uploader": {
+                "id": 226344,
+                "name": "Zero_",
+                "avatar": "https://www.gravatar.com/avatar/ff2d1f51e9db3b5b71fa29d47c2da9f888f78a7941719bcf8b1b2d2dce2ed3c1?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/226344/playlist"
+            },
+            "metadata": {
+                "bpm": 91.0,
+                "duration": 207,
+                "songName": "カラバコにアイ",
+                "songSubName": "Karabako ni Ai",
+                "songAuthorName": "MIMI",
+                "levelAuthorName": "Zero"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 8,
+                "downvotes": 3,
+                "score": 0.6575
+            },
+            "uploaded": "2026-10-19T14:28:28.981751Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "2b328b163cb4186edbb2f2f53988a17bff2e1a04",
+                    "state": "Published",
+                    "createdAt": "2026-10-20T04:43:26.228891Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 16.0,
+                            "offset": -0.242,
+                            "notes": 932,
+                            "bombs": 8,
+                            "obstacles": 0,
+                            "nps": 4.696,
+                            "length": 301.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 3105,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 198.462,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 850195,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/2b328b163cb4186edbb2f2f53988a17bff2e1a04.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/2b328b163cb4186edbb2f2f53988a17bff2e1a04.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/2b328b163cb4186edbb2f2f53988a17bff2e1a04.mp3"
+                }
+            ],
+            "createdAt": "2026-10-19T14:28:20.925067Z",
+            "updatedAt": "2026-10-20T04:43:29.869490Z",
+            "lastPublishedAt": "2026-10-20T04:43:29.869491Z",
+            "tags": [
+                "tech"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "175b5",
+            "name": "Thank you for coming - ROLE MODEL",
+            "description": "",
+            "uploader": {
+                "id": 76876,
+                "name": "zeroalt",
+                "hash": "608b7e625ab13d00060afdf6",
+                "avatar": "https://www.gravatar.com/avatar/b59d0c263b9b1722fc6c36a8717d82bae2d124bd2276a5b6cd469161429ff45d?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/76876/playlist"
+            },
+            "metadata": {
+                "bpm": 100.0,
+                "duration": 167,
+                "songName": "Thank you for coming",
+                "songSubName": "",
+                "songAuthorName": "ROLE MODEL",
+                "levelAuthorName": "Zero"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 1,
+                "downvotes": 0,
+                "score": 0.6129
+            },
+            "uploaded": "2021-04-30T03:58:56.265Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "80cafa2851babe3b51d8ac36bf76a8d28b4bb00a",
+                    "key": "175b5",
+                    "state": "Published",
+                    "createdAt": "2021-04-30T03:58:56.265Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 18.0,
+                            "offset": 0.0,
+                            "notes": 624,
+                            "bombs": 4,
+                            "obstacles": 17,
+                            "nps": 3.831,
+                            "length": 271.5,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 2309,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 162.9,
+                            "paritySummary": {
+                                "errors": 1,
+                                "warns": 0,
+                                "resets": 2
+                            },
+                            "maxScore": 566835,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/80cafa2851babe3b51d8ac36bf76a8d28b4bb00a.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/80cafa2851babe3b51d8ac36bf76a8d28b4bb00a.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/80cafa2851babe3b51d8ac36bf76a8d28b4bb00a.mp3"
+                }
+            ],
+            "createdAt": "2021-04-30T03:58:56.265Z",
+            "updatedAt": "2021-04-30T03:58:56.265Z",
+            "lastPublishedAt": "2021-04-30T03:58:56.265Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "175bb",
+            "name": "Birdsong (Osu edit) - James landino",
+            "description": "",
+            "uploader": {
+                "id": 76876,
+                "name": "zeroalt",
+                "hash": "608b7e625ab13d00060afdf6",
+                "avatar": "https://www.gravatar.com/avatar/b59d0c263b9b1722fc6c36a8717d82bae2d124bd2276a5b6cd469161429ff45d?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/76876/playlist"
+            },
+            "metadata": {
+                "bpm": 165.0,
+                "duration": 136,
+                "songName": "Birdsong",
+                "songSubName": "(osu edit)",
+                "songAuthorName": "James Lardino & Kabuki",
+                "levelAuthorName": "Zero"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 4,
+                "downvotes": 2,
+                "score": 0.5972
+            },
+            "uploaded": "2021-04-30T04:53:26.253Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "436780442b5408d812b0696990068c66a1c35db0",
+                    "key": "175bb",
+                    "state": "Published",
+                    "createdAt": "2021-04-30T04:53:26.253Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 21.0,
+                            "offset": -0.3,
+                            "notes": 830,
+                            "bombs": 0,
+                            "obstacles": 37,
+                            "nps": 6.484,
+                            "length": 352.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 3279,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 128.0,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 756355,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/436780442b5408d812b0696990068c66a1c35db0.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/436780442b5408d812b0696990068c66a1c35db0.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/436780442b5408d812b0696990068c66a1c35db0.mp3"
+                }
+            ],
+            "createdAt": "2021-04-30T04:53:26.253Z",
+            "updatedAt": "2021-04-30T04:53:26.253Z",
+            "lastPublishedAt": "2021-04-30T04:53:26.253Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "130de",
+            "name": "MILKSHAKE WITH A COOKIE LID",
+            "description": "suffer. This is what you get for having a milkshake with a cookie lid.",
+            "uploader": {
+                "id": 59045,
+                "name": "zerow",
+                "hash": "60045b476333cf000711ff48",
+                "avatar": "https://www.gravatar.com/avatar/c40214134c2bb9a05ce247ee313c8d2fc91ed9b89c196b274918735451ab4434?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/59045/playlist"
+            },
+            "metadata": {
+                "bpm": 100.0,
+                "duration": 6,
+                "songName": "MILKSHAKE WITH A COOKIE LID",
+                "songSubName": "fuck you",
+                "songAuthorName": "AAA",
+                "levelAuthorName": "zero"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 2,
+                "downvotes": 1,
+                "score": 0.5732
+            },
+            "uploaded": "2021-01-23T03:41:05.410Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "d4ddb8e2eb659378a81d4140cc147d690190a72d",
+                    "key": "130de",
+                    "state": "Published",
+                    "createdAt": "2021-01-23T03:41:05.410Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 14.0,
+                            "offset": 0.0,
+                            "notes": 40,
+                            "bombs": 0,
+                            "obstacles": 3,
+                            "nps": 9.132,
+                            "length": 7.3,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 79,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 4.38,
+                            "paritySummary": {
+                                "errors": 11,
+                                "warns": 5,
+                                "resets": 0
+                            },
+                            "maxScore": 29555,
+                            "label": "WITH A COOKIE LID",
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 14.0,
+                            "offset": 0.0,
+                            "notes": 26,
+                            "bombs": 0,
+                            "obstacles": 3,
+                            "nps": 6.019,
+                            "length": 7.2,
+                            "characteristic": "OneSaber",
+                            "difficulty": "ExpertPlus",
+                            "events": 0,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 4.32,
+                            "paritySummary": {
+                                "errors": 2,
+                                "warns": 1,
+                                "resets": 0
+                            },
+                            "maxScore": 16675,
+                            "label": "WITH A COOKIE LID",
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 14.0,
+                            "offset": 0.0,
+                            "notes": 40,
+                            "bombs": 17,
+                            "obstacles": 3,
+                            "nps": 7.491,
+                            "length": 8.9,
+                            "characteristic": "NoArrows",
+                            "difficulty": "ExpertPlus",
+                            "events": 33,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 5.34,
+                            "paritySummary": {
+                                "errors": 7,
+                                "warns": 1,
+                                "resets": 1
+                            },
+                            "maxScore": 29555,
+                            "label": "MILKSHAKE",
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/d4ddb8e2eb659378a81d4140cc147d690190a72d.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/d4ddb8e2eb659378a81d4140cc147d690190a72d.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/d4ddb8e2eb659378a81d4140cc147d690190a72d.mp3"
+                }
+            ],
+            "createdAt": "2021-01-23T03:41:05.410Z",
+            "updatedAt": "2021-01-23T03:41:05.410Z",
+            "lastPublishedAt": "2021-01-23T03:41:05.410Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "55250",
+            "name": "MIMI - 花びら哀歌",
+            "description": "My first map\r\neBPM 340 jump",
+            "uploader": {
+                "id": 226344,
+                "name": "Zero_",
+                "avatar": "https://www.gravatar.com/avatar/ff2d1f51e9db3b5b71fa29d47c2da9f888f78a7941719bcf8b1b2d2dce2ed3c1?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/226344/playlist"
+            },
+            "metadata": {
+                "bpm": 170.0,
+                "duration": 181,
+                "songName": "花びら哀歌",
+                "songSubName": "Hanabira Aika",
+                "songAuthorName": "MIMI",
+                "levelAuthorName": "Zero"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 6,
+                "downvotes": 6,
+                "score": 0.5
+            },
+            "uploaded": "2026-10-18T07:14:12.721971Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "0940dda6776482830de08f7e22ac3ea84d069487",
+                    "state": "Published",
+                    "createdAt": "2026-10-18T07:12:45.319946Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 18.0,
+                            "offset": -0.796,
+                            "notes": 1103,
+                            "bombs": 96,
+                            "obstacles": 0,
+                            "nps": 6.301,
+                            "length": 496.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 3074,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 175.059,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 1007515,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/0940dda6776482830de08f7e22ac3ea84d069487.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/0940dda6776482830de08f7e22ac3ea84d069487.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/0940dda6776482830de08f7e22ac3ea84d069487.mp3"
+                }
+            ],
+            "createdAt": "2026-10-18T07:12:45.319946Z",
+            "updatedAt": "2026-10-18T07:30:58.314083Z",
+            "lastPublishedAt": "2026-10-18T07:30:58.314083Z",
+            "tags": [
+                "speed"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "3d9d",
+            "name": "DBSTF & Sub Zero Project - Darkest Hour",
+            "description": "Hardstyle | 150 BPM | Normal + Hard",
+            "uploader": {
+                "id": 29608,
+                "name": "torrent",
+                "uniqueSet": false,
+                "hash": "5cff0b7398cc5a672c84f278",
+                "avatar": "https://www.gravatar.com/avatar/cad4058f8c157d4d98682319b31129b4a48d3bd2d7a563149338370c0785c381?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/29608/playlist"
+            },
+            "metadata": {
+                "bpm": 150.02,
+                "duration": 165,
+                "songName": "Darkest Hour Of The Clock",
+                "songSubName": "",
+                "songAuthorName": "",
+                "levelAuthorName": "DBSTF & Sub Zero Project"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 199,
+                "downvotes": 18,
+                "score": 0.8955
+            },
+            "uploaded": "2019-03-12T18:16:02Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "ca1b88fd154a787acb72dd259ecffd0321f592ab",
+                    "key": "3d9d",
+                    "state": "Published",
+                    "createdAt": "2019-03-12T18:16:02Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 9.0,
+                            "offset": 0.0,
+                            "notes": 359,
+                            "bombs": 8,
+                            "obstacles": 22,
+                            "nps": 2.35,
+                            "length": 382.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 601,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 152.8,
+                            "paritySummary": {
+                                "errors": 66,
+                                "warns": 24,
+                                "resets": 0
+                            },
+                            "maxScore": 323035,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 11.0,
+                            "offset": 0.0,
+                            "notes": 494,
+                            "bombs": 39,
+                            "obstacles": 22,
+                            "nps": 3.233,
+                            "length": 382.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 601,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 152.8,
+                            "paritySummary": {
+                                "errors": 60,
+                                "warns": 39,
+                                "resets": 0
+                            },
+                            "maxScore": 447235,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/ca1b88fd154a787acb72dd259ecffd0321f592ab.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/ca1b88fd154a787acb72dd259ecffd0321f592ab.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/ca1b88fd154a787acb72dd259ecffd0321f592ab.mp3"
+                }
+            ],
+            "createdAt": "2019-03-12T18:16:02Z",
+            "updatedAt": "2019-03-12T18:16:02Z",
+            "lastPublishedAt": "2019-03-12T18:16:02Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "26722",
+            "name": "Vs SAYU ft. Nikki Simmons (No Straight Roads)",
+            "description": "First map. Hope it's fun.",
+            "uploader": {
+                "id": 4338486,
+                "name": "the-awesome-zero",
+                "avatar": "https://cdn.beatsaver.com/avatar/281ff3c6b7d1016298b8dddf0dead88cf1483a8e.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4338486/playlist"
+            },
+            "metadata": {
+                "bpm": 180.0,
+                "duration": 300,
+                "songName": "Vs SAYU ft. Nikki Simmons",
+                "songSubName": "",
+                "songAuthorName": "James Landino, Nikki Simmons",
+                "levelAuthorName": "The Awesome Zero"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 48,
+                "downvotes": 12,
+                "score": 0.7656
+            },
+            "uploaded": "2022-06-05T23:56:34.667899Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "fb2bd5e6a8dc4c053c57bb093d29eaf51b2d97fa",
+                    "state": "Published",
+                    "createdAt": "2022-06-05T23:55:06.472302Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 12.0,
+                            "offset": 0.0,
+                            "notes": 1180,
+                            "bombs": 0,
+                            "obstacles": 4,
+                            "nps": 4.097,
+                            "length": 864.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 2,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 288.0,
+                            "paritySummary": {
+                                "errors": 167,
+                                "warns": 55,
+                                "resets": 0
+                            },
+                            "maxScore": 1078355,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/fb2bd5e6a8dc4c053c57bb093d29eaf51b2d97fa.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/fb2bd5e6a8dc4c053c57bb093d29eaf51b2d97fa.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/fb2bd5e6a8dc4c053c57bb093d29eaf51b2d97fa.mp3"
+                }
+            ],
+            "createdAt": "2022-06-05T23:55:06.472302Z",
+            "updatedAt": "2022-06-06T12:23:28.047050Z",
+            "lastPublishedAt": "2022-06-05T23:56:34.667899Z",
+            "tags": [
+                "video-game-soundtrack",
+                "dance",
+                "accuracy"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "1bbcf",
+            "name": "Split - Vs Bob And Bosip",
+            "description": "This is the final song from the Bob And Bosip mod for Friday Night Funkin! I think this map turned out pretty good! Video on my YouTube channel: https://www.youtube.com/watch?v=6B9QKH0OnVw",
+            "uploader": {
+                "id": 4292912,
+                "name": "PageZeroProductions",
+                "avatar": "https://cdn.beatsaver.com/avatar/0cda16ce4d10ac3ee430ad6511e980d74c4e57d1.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4292912/playlist"
+            },
+            "metadata": {
+                "bpm": 160.0,
+                "duration": 155,
+                "songName": "Split - Vs Bob And Bosip",
+                "songSubName": "",
+                "songAuthorName": "Ardolf",
+                "levelAuthorName": "Page Zero Productions"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 16,
+                "downvotes": 5,
+                "score": 0.7058
+            },
+            "uploaded": "2021-08-29T17:49:43.225139Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "b1d8b10493aba6b1ba7967a07052041449646de6",
+                    "state": "Published",
+                    "createdAt": "2021-08-29T17:48:55.747067Z",
+                    "sageScore": 6,
+                    "diffs": [
+                        {
+                            "njs": 12.0,
+                            "offset": 0.0,
+                            "notes": 1072,
+                            "bombs": 23,
+                            "obstacles": 6,
+                            "nps": 7.454,
+                            "length": 383.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 2568,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 143.813,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 978995,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/b1d8b10493aba6b1ba7967a07052041449646de6.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/b1d8b10493aba6b1ba7967a07052041449646de6.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/b1d8b10493aba6b1ba7967a07052041449646de6.mp3"
+                }
+            ],
+            "createdAt": "2021-08-29T17:48:55.747067Z",
+            "updatedAt": "2021-08-29T19:12:57.459249Z",
+            "lastPublishedAt": "2021-08-29T17:49:43.225139Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "7fba",
+            "name": "Rhapsody Of Fire - Legendary Tales (Re-Recorded)",
+            "description": "",
+            "uploader": {
+                "id": 1500,
+                "name": "taylorfromtflrs",
+                "hash": "5cff0b7898cc5a672c856eb5",
+                "avatar": "https://www.gravatar.com/avatar/01a9b3249cde3ae4bb5058963adcd45a2882f1f194420cb2a1ea69e580265969?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/1500/playlist"
+            },
+            "metadata": {
+                "bpm": 170.0,
+                "duration": 470,
+                "songName": "Legendary Tales - Re-Recorded",
+                "songSubName": "",
+                "songAuthorName": "Rhapsody Of Fire",
+                "levelAuthorName": "Album: Legendary Years (Re-Recorded)"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 25,
+                "downvotes": 3,
+                "score": 0.8217
+            },
+            "uploaded": "2020-01-20T03:36:57.279Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "d9df42386162357bf985f6f3682188eab4c00d04",
+                    "key": "7fba",
+                    "state": "Published",
+                    "createdAt": "2020-01-20T03:36:57.279Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 14.0,
+                            "offset": -0.1,
+                            "notes": 1953,
+                            "bombs": 0,
+                            "obstacles": 41,
+                            "nps": 4.201,
+                            "length": 1317.25,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 5872,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 464.912,
+                            "paritySummary": {
+                                "errors": 161,
+                                "warns": 12,
+                                "resets": 0
+                            },
+                            "maxScore": 1789515,
+                            "label": "FIre",
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/d9df42386162357bf985f6f3682188eab4c00d04.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/d9df42386162357bf985f6f3682188eab4c00d04.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/d9df42386162357bf985f6f3682188eab4c00d04.mp3"
+                }
+            ],
+            "createdAt": "2020-01-20T03:36:57.279Z",
+            "updatedAt": "2020-01-20T03:36:57.279Z",
+            "lastPublishedAt": "2020-01-20T03:36:57.279Z",
+            "tags": [
+                "metal"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "42b8d",
+            "name": "Zero Chaotic ft. Alastra - Pink Smoke (Original Mix)",
+            "description": "A track for the Halloween needs a map for the Halloween.\r\nhttps://www.youtube.com/c/ZeroChaoticOfficial",
+            "uploader": {
+                "id": 258054,
+                "name": "Zero_Chaotic",
+                "avatar": "https://www.gravatar.com/avatar/5bdeb2d3a4e72a4add4ccbb6c02d9216d1346340e11c1d0cc388a91b2188b866?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/258054/playlist"
+            },
+            "metadata": {
+                "bpm": 112.0,
+                "duration": 204,
+                "songName": "Pink Smoke",
+                "songSubName": "Original Mix",
+                "songAuthorName": "Zero Chaotic ft. Alastra",
+                "levelAuthorName": "Zero Chaotic"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 1,
+                "downvotes": 1,
+                "score": 0.5
+            },
+            "uploaded": "2024-12-28T15:52:58.157226Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "de0d8469bf576920397a76d49f518ec9b50035b6",
+                    "state": "Published",
+                    "createdAt": "2024-12-28T15:52:32.977078Z",
+                    "sageScore": 6,
+                    "diffs": [
+                        {
+                            "njs": 10.0,
+                            "offset": 0.0,
+                            "notes": 260,
+                            "bombs": 0,
+                            "obstacles": 3,
+                            "nps": 1.308,
+                            "length": 371.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Easy",
+                            "events": 135,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 198.75,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 237695,
+                            "environment": "TheSecondEnvironment"
+                        },
+                        {
+                            "njs": 12.0,
+                            "offset": 0.0,
+                            "notes": 371,
+                            "bombs": 64,
+                            "obstacles": 51,
+                            "nps": 1.867,
+                            "length": 371.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 135,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 198.75,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 344215,
+                            "environment": "TheSecondEnvironment"
+                        },
+                        {
+                            "njs": 14.0,
+                            "offset": 0.0,
+                            "notes": 546,
+                            "bombs": 184,
+                            "obstacles": 98,
+                            "nps": 2.747,
+                            "length": 371.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 135,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 198.75,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 513715,
+                            "environment": "TheSecondEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/de0d8469bf576920397a76d49f518ec9b50035b6.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/de0d8469bf576920397a76d49f518ec9b50035b6.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/de0d8469bf576920397a76d49f518ec9b50035b6.mp3"
+                }
+            ],
+            "createdAt": "2024-12-28T15:52:32.977078Z",
+            "updatedAt": "2024-12-28T15:52:58.157226Z",
+            "lastPublishedAt": "2024-12-28T15:52:58.157226Z",
+            "tags": [
+                "balanced",
+                "dance-style",
+                "dubstep",
+                "electronic"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "11fa3",
+            "name": "nonoc - Memento (TV Size) (Re:Zero / Re Zero S2P1 ED)",
+            "description": "Chills every time I play the song\n\nI take requests! DM me on Discord at Ab#8582",
+            "uploader": {
+                "id": 15368,
+                "name": "theab",
+                "hash": "5cff0b7698cc5a672c853a14",
+                "avatar": "https://www.gravatar.com/avatar/a0f234f93cdd26745f894170ceb14e7e682201b931af6f426db87adac9c4ce59?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/15368/playlist"
+            },
+            "metadata": {
+                "bpm": 125.0,
+                "duration": 87,
+                "songName": "Memento",
+                "songSubName": "(TV Size)",
+                "songAuthorName": "nonoc",
+                "levelAuthorName": "Ab"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 693,
+                "downvotes": 18,
+                "score": 0.963,
+                "reviews": 1
+            },
+            "uploaded": "2020-12-24T01:30:42.390Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "beae87700ba6a6977dc74df0ae7dca7f971f0527",
+                    "key": "11fa3",
+                    "state": "Published",
+                    "createdAt": "2020-12-24T01:30:42.390Z",
+                    "sageScore": 6,
+                    "diffs": [
+                        {
+                            "njs": 11.0,
+                            "offset": 1.7,
+                            "notes": 93,
+                            "bombs": 0,
+                            "obstacles": 5,
+                            "nps": 1.101,
+                            "length": 176.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Easy",
+                            "events": 1536,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 84.48,
+                            "paritySummary": {
+                                "errors": 11,
+                                "warns": 1,
+                                "resets": 0
+                            },
+                            "maxScore": 78315,
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 11.0,
+                            "offset": 1.7,
+                            "notes": 93,
+                            "bombs": 0,
+                            "obstacles": 5,
+                            "nps": 1.101,
+                            "length": 176.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 1536,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 84.48,
+                            "paritySummary": {
+                                "errors": 11,
+                                "warns": 1,
+                                "resets": 0
+                            },
+                            "maxScore": 78315,
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 14.0,
+                            "offset": 1.0,
+                            "notes": 241,
+                            "bombs": 0,
+                            "obstacles": 4,
+                            "nps": 2.853,
+                            "length": 176.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 1536,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 84.48,
+                            "paritySummary": {
+                                "errors": 3,
+                                "warns": 1,
+                                "resets": 0
+                            },
+                            "maxScore": 214475,
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": 0.0,
+                            "notes": 316,
+                            "bombs": 0,
+                            "obstacles": 2,
+                            "nps": 3.741,
+                            "length": 176.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 1545,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 84.48,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 283475,
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": 0.0,
+                            "notes": 351,
+                            "bombs": 0,
+                            "obstacles": 2,
+                            "nps": 4.155,
+                            "length": 176.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 1536,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 84.48,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 315675,
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": 0.0,
+                            "notes": 0,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.0,
+                            "length": 0.0,
+                            "characteristic": "Lightshow",
+                            "difficulty": "ExpertPlus",
+                            "events": 1536,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 0.0,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 0,
+                            "environment": "PanicEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/beae87700ba6a6977dc74df0ae7dca7f971f0527.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/beae87700ba6a6977dc74df0ae7dca7f971f0527.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/beae87700ba6a6977dc74df0ae7dca7f971f0527.mp3"
+                }
+            ],
+            "createdAt": "2020-12-24T01:30:42.390Z",
+            "updatedAt": "2020-12-24T01:30:42.390Z",
+            "lastPublishedAt": "2020-12-24T01:30:42.390Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "42b8c",
+            "name": "Mario Lopez - Angel Eyes (Radio Cut)",
+            "description": "A small level initially made for a friend's birthday.\nhttps://www.youtube.com/c/ZeroChaoticOfficial",
+            "uploader": {
+                "id": 258054,
+                "name": "Zero_Chaotic",
+                "avatar": "https://www.gravatar.com/avatar/5bdeb2d3a4e72a4add4ccbb6c02d9216d1346340e11c1d0cc388a91b2188b866?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/258054/playlist"
+            },
+            "metadata": {
+                "bpm": 140.0,
+                "duration": 223,
+                "songName": "Angel Eyes",
+                "songSubName": "Radio Cut",
+                "songAuthorName": "Mario Lopez",
+                "levelAuthorName": "Zero Chaotic"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 0,
+                "downvotes": 0,
+                "score": 0.5
+            },
+            "uploaded": "2024-12-28T15:49:19.073430Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "8b903e0bbe71a3a6334c2710c5ce9ab71dd94ef1",
+                    "state": "Published",
+                    "createdAt": "2024-12-28T15:49:00.725611Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 12.0,
+                            "offset": 0.0,
+                            "notes": 576,
+                            "bombs": 48,
+                            "obstacles": 29,
+                            "nps": 2.656,
+                            "length": 506.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 234,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 216.857,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 529075,
+                            "environment": "LatticeEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/8b903e0bbe71a3a6334c2710c5ce9ab71dd94ef1.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/8b903e0bbe71a3a6334c2710c5ce9ab71dd94ef1.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/8b903e0bbe71a3a6334c2710c5ce9ab71dd94ef1.mp3"
+                }
+            ],
+            "createdAt": "2024-12-28T15:49:00.725611Z",
+            "updatedAt": "2024-12-28T15:51:30.655005Z",
+            "lastPublishedAt": "2024-12-28T15:49:19.073431Z",
+            "tags": [
+                "balanced",
+                "dance-style",
+                "trance"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "175b9",
+            "name": "Drum Go Dum - KDA, ft. Aluna, Wolftyla, Bekuh BOOM",
+            "description": "",
+            "uploader": {
+                "id": 76876,
+                "name": "zeroalt",
+                "hash": "608b7e625ab13d00060afdf6",
+                "avatar": "https://www.gravatar.com/avatar/b59d0c263b9b1722fc6c36a8717d82bae2d124bd2276a5b6cd469161429ff45d?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/76876/playlist"
+            },
+            "metadata": {
+                "bpm": 175.0,
+                "duration": 201,
+                "songName": "Drum go dum",
+                "songSubName": "",
+                "songAuthorName": "K/DA, Wolftyla, Bekuh Boom, Aluna",
+                "levelAuthorName": "Zero"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 4,
+                "downvotes": 9,
+                "score": 0.3616
+            },
+            "uploaded": "2021-04-30T04:50:49.754Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "56d734415d5049783470bfd37a5454106fde7028",
+                    "key": "175b9",
+                    "state": "Published",
+                    "createdAt": "2021-04-30T04:50:49.754Z",
+                    "sageScore": 5,
+                    "diffs": [
+                        {
+                            "njs": 19.0,
+                            "offset": -0.3,
+                            "notes": 1404,
+                            "bombs": 32,
+                            "obstacles": 106,
+                            "nps": 7.128,
+                            "length": 574.5,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 7299,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 196.971,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 12
+                            },
+                            "maxScore": 1284435,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/56d734415d5049783470bfd37a5454106fde7028.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/56d734415d5049783470bfd37a5454106fde7028.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/56d734415d5049783470bfd37a5454106fde7028.mp3"
+                }
+            ],
+            "createdAt": "2021-04-30T04:50:49.754Z",
+            "updatedAt": "2021-04-30T04:50:49.754Z",
+            "lastPublishedAt": "2021-04-30T04:50:49.754Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "2eefb",
+            "name": "[POODLES] nonoc - Relive (Re Zero Memory Snow OVA Opening)",
+            "description": "pixel wanted me to make a poodle map so i made one, this one is meant to be accable and fun to play.\r\n\r\nshoutout to tk for the banger cover image\r\n\r\nfor feedback: Mystrik#0900",
+            "uploader": {
+                "id": 4284922,
+                "name": "Mystrik",
+                "hash": "5d3f7c7a130e0e000690e95c",
+                "avatar": "https://cdn.beatsaver.com/avatar/0765197129744fd066e7631c614ccf54a8431496.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284922/playlist"
+            },
+            "metadata": {
+                "bpm": 98.0,
+                "duration": 163,
+                "songName": "Relive",
+                "songSubName": "[Poodles]",
+                "songAuthorName": "nonoc",
+                "levelAuthorName": "Mystrik"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 84,
+                "downvotes": 9,
+                "score": 0.8679,
+                "reviews": 1
+            },
+            "uploaded": "2023-02-02T23:02:22.577506Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "bd8c1a7fbcb886f3f3514d4fbc2f0cb09b6686c5",
+                    "state": "Published",
+                    "createdAt": "2023-02-02T23:01:53.188755Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 18.0,
+                            "offset": -0.2,
+                            "notes": 1782,
+                            "bombs": 0,
+                            "obstacles": 12,
+                            "nps": 11.47,
+                            "length": 253.75,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 2735,
+                            "chroma": false,
+                            "me": false,
+                            "ne": true,
+                            "cinema": false,
+                            "seconds": 155.357,
+                            "paritySummary": {
+                                "errors": 24,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 1632195,
+                            "label": "watch re:zero",
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/bd8c1a7fbcb886f3f3514d4fbc2f0cb09b6686c5.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/bd8c1a7fbcb886f3f3514d4fbc2f0cb09b6686c5.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/bd8c1a7fbcb886f3f3514d4fbc2f0cb09b6686c5.mp3"
+                }
+            ],
+            "createdAt": "2023-02-02T23:01:53.188755Z",
+            "updatedAt": "2023-02-02T23:02:22.577506Z",
+            "lastPublishedAt": "2023-02-02T23:02:22.577506Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "362b3",
+            "name": "NewJeans - Zero",
+            "description": "\"Sorry, I drink Diet Coke\"\r\n\r\nThis map has a bit fast and large movement.\r\nMy baby arm can barely handle it. But I think you guys can handle it easily.\r\n\r\nIf can't?\r\nDon't worry, there are Ex and Hard :D\r\n\r\nCan find me on Discord: bellus__\r\n(Feedback always welcome)\r\n",
+            "uploader": {
+                "id": 145971,
+                "name": "Bellus",
+                "avatar": "https://cdn.beatsaver.com/avatar/0deb1969cd9c96b3bc5c3821c158b1b23d9550b8.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/145971/playlist"
+            },
+            "metadata": {
+                "bpm": 172.0,
+                "duration": 157,
+                "songName": "Zero",
+                "songSubName": "",
+                "songAuthorName": "NewJeans",
+                "levelAuthorName": "Bellus"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 117,
+                "downvotes": 1,
+                "score": 0.9544
+            },
+            "uploaded": "2023-10-03T15:49:41.909860Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "f36e312c30257bb389dc2008733bcd94ba471532",
+                    "state": "Published",
+                    "createdAt": "2023-10-03T15:46:19.206849Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 16.0,
+                            "offset": 0.15,
+                            "notes": 505,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 3.351,
+                            "length": 432.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 2683,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 150.698,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 457355,
+                            "environment": "InterscopeEnvironment"
+                        },
+                        {
+                            "njs": 17.0,
+                            "offset": -0.061,
+                            "notes": 686,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 4.552,
+                            "length": 432.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 2683,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 150.698,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 623875,
+                            "environment": "InterscopeEnvironment"
+                        },
+                        {
+                            "njs": 18.0,
+                            "offset": -0.36,
+                            "notes": 852,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 5.654,
+                            "length": 432.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 2683,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 150.698,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 776595,
+                            "environment": "InterscopeEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/f36e312c30257bb389dc2008733bcd94ba471532.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/f36e312c30257bb389dc2008733bcd94ba471532.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/f36e312c30257bb389dc2008733bcd94ba471532.mp3"
+                }
+            ],
+            "createdAt": "2023-10-03T15:46:19.206849Z",
+            "updatedAt": "2023-10-03T15:49:41.909860Z",
+            "lastPublishedAt": "2023-10-03T15:49:41.909860Z",
+            "tags": [
+                "balanced",
+                "dance-style",
+                "k-pop"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "14f4",
+            "name": "Nightcore - Küss Mich Auf Französisch",
+            "description": "Original:\r\nDJ Relay feat. Kathleen Moore",
+            "uploader": {
+                "id": 42864,
+                "name": "frauke",
+                "hash": "5cff0b7398cc5a672c84ff99",
+                "avatar": "https://www.gravatar.com/avatar/f5479d900bd67c77c4c84a28ffac13c2d4cd0cca997ded47b289b20a9633addc?d=retro",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/42864/playlist"
+            },
+            "metadata": {
+                "bpm": 160.0,
+                "duration": 228,
+                "songName": "Kuss mich auf Franzosisch",
+                "songSubName": "",
+                "songAuthorName": "Nightcore",
+                "levelAuthorName": "DJ Re-lay feat. Kathleen Moore"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 79,
+                "downvotes": 20,
+                "score": 0.7729
+            },
+            "uploaded": "2018-09-14T12:39:04Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "53e68ebc054690bcbe7c068b455da05d2c631eb5",
+                    "key": "14f4",
+                    "state": "Published",
+                    "createdAt": "2018-09-14T12:39:04Z",
+                    "sageScore": 5,
+                    "diffs": [
+                        {
+                            "njs": 10.0,
+                            "offset": 0.0,
+                            "notes": 1086,
+                            "bombs": 114,
+                            "obstacles": 86,
+                            "nps": 4.891,
+                            "length": 592.125,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 1447,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 222.047,
+                            "paritySummary": {
+                                "errors": 124,
+                                "warns": 60,
+                                "resets": 5
+                            },
+                            "maxScore": 991875,
+                            "environment": "BigMirrorEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/53e68ebc054690bcbe7c068b455da05d2c631eb5.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/53e68ebc054690bcbe7c068b455da05d2c631eb5.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/53e68ebc054690bcbe7c068b455da05d2c631eb5.mp3"
+                }
+            ],
+            "createdAt": "2018-09-14T12:39:04Z",
+            "updatedAt": "2018-09-14T12:39:04Z",
+            "lastPublishedAt": "2018-09-14T12:39:04Z",
+            "tags": [
+                "nightcore"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "319ad",
+            "name": "Teminite - Zero",
+            "description": "sept 2023: revamped and fixed lights\nBL star estimate: 6.0 ★\n\nthanks @Crystal-Sirens for testplay",
+            "uploader": {
+                "id": 4285547,
+                "name": "Avexus",
+                "avatar": "https://cdn.beatsaver.com/avatar/2c45c74e6cfa37025f360a2aac4ec97a045bafdf.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4285547/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 288,
+                "songName": "Zero",
+                "songSubName": "",
+                "songAuthorName": "Teminite",
+                "levelAuthorName": "Avexus"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 176,
+                "downvotes": 4,
+                "score": 0.95,
+                "reviews": 1
+            },
+            "uploaded": "2023-04-17T17:54:43.002514Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "5ee2918937e4d101c56a4b5c156fdcb0c2f8755b",
+                    "state": "Published",
+                    "createdAt": "2023-09-18T21:12:32.898440Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 17.0,
+                            "offset": -0.85,
+                            "notes": 1395,
+                            "bombs": 16,
+                            "obstacles": 239,
+                            "nps": 5.05,
+                            "length": 589.292,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 5329,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 276.231,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 1276155,
+                            "label": "Revamped Expert+",
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 17.5,
+                            "offset": -0.85,
+                            "notes": 1406,
+                            "bombs": 16,
+                            "obstacles": 255,
+                            "nps": 5.09,
+                            "length": 589.292,
+                            "characteristic": "Lawless",
+                            "difficulty": "ExpertPlus",
+                            "events": 5329,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 276.231,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 1286275,
+                            "label": "Old Version",
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/5ee2918937e4d101c56a4b5c156fdcb0c2f8755b.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/5ee2918937e4d101c56a4b5c156fdcb0c2f8755b.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/5ee2918937e4d101c56a4b5c156fdcb0c2f8755b.mp3"
+                }
+            ],
+            "curator": {
+                "id": 4285074,
+                "name": "OneSpookyBoi",
+                "hash": "5eae333016c96800063b3a0e",
+                "avatar": "https://cdn.beatsaver.com/avatar/abb147333f752b09f9fad2158c7d16004e3b7455.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4285074/playlist"
+            },
+            "curatedAt": "2023-09-22T09:10:12.663564Z",
+            "createdAt": "2023-04-17T00:14:31.048579Z",
+            "updatedAt": "2023-09-22T09:10:12.663564Z",
+            "lastPublishedAt": "2023-09-18T21:12:41.177808Z",
+            "tags": [
+                "balanced",
+                "electronic"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "4e07b",
+            "name": "Re Call",
+            "description": "15_my first poodle map",
+            "uploader": {
+                "id": 154201,
+                "name": "forte44",
+                "avatar": "https://cdn.beatsaver.com/avatar/154201.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/154201/playlist"
+            },
+            "metadata": {
+                "bpm": 93.0,
+                "duration": 153,
+                "songName": "Re Call",
+                "songSubName": "",
+                "songAuthorName": "霜月はるか",
+                "levelAuthorName": "forte44"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 37,
+                "downvotes": 1,
+                "score": 0.9021
+            },
+            "uploaded": "2026-01-23T14:24:57.663402Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "1798127dd92c1118a2536a058373937643674afc",
+                    "state": "Published",
+                    "createdAt": "2026-01-23T14:23:39.652866Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 13.0,
+                            "offset": -0.6,
+                            "notes": 567,
+                            "bombs": 6,
+                            "obstacles": 206,
+                            "nps": 4.484,
+                            "length": 196.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 186,
+                            "chroma": true,
+                            "me": false,
+                            "ne": true,
+                            "cinema": false,
+                            "seconds": 126.452,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 514395,
+                            "label": "Poodle",
+                            "environment": "BigMirrorEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/1798127dd92c1118a2536a058373937643674afc.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/1798127dd92c1118a2536a058373937643674afc.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/1798127dd92c1118a2536a058373937643674afc.mp3"
+                }
+            ],
+            "createdAt": "2026-01-23T14:14:45.691669Z",
+            "updatedAt": "2026-01-23T14:24:57.663402Z",
+            "lastPublishedAt": "2026-01-23T14:24:57.663402Z",
+            "tags": [
+                "poodle"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "3b608",
+            "name": "{Modhcart} acloudskye - Nowhere In Here",
+            "description": "what can i s-say about this map.\n\ni feew wike this is t-the cuwmination of evewything t-thats happened fow modchawting this e-entire yeaw. a-all of the advancements i-i've made with enviwonments-.- mawntee has made with notemods...  and weddek has made with walls come together into this piece that i can onwy descwibe a-as the next step. \n\ni weawwy hope evewyone enjoys this one. it's one of a kind.\n\n\n\n\n\n\n#1e6ff",
+            "uploader": {
+                "id": 122798,
+                "name": "frasanasa",
+                "avatar": "https://cdn.beatsaver.com/avatar/122798.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/122798/playlist"
+            },
+            "metadata": {
+                "bpm": 159.0,
+                "duration": 325,
+                "songName": "Nowhere In Here",
+                "songSubName": "(sloewd + reverbed)",
+                "songAuthorName": "acloudskye",
+                "levelAuthorName": "slower, monty, re-Deck??????"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 8,
+                "downvotes": 6,
+                "score": 0.5522,
+                "reviews": 3
+            },
+            "uploaded": "2024-04-01T16:14:34.668649Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "e5e9b1de17010dc200798fff3ec3143f9c46441c",
+                    "state": "Published",
+                    "createdAt": "2024-03-31T22:20:17.259307Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 16.0,
+                            "offset": 1.0,
+                            "notes": 2607,
+                            "bombs": 51,
+                            "obstacles": 909,
+                            "nps": 8.081,
+                            "length": 854.875,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 34347,
+                            "chroma": true,
+                            "me": true,
+                            "ne": true,
+                            "cinema": false,
+                            "seconds": 322.594,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 2391595,
+                            "label": "expeiernce re-cum-mended",
+                            "environment": "BTSEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.273,
+                            "notes": 5210,
+                            "bombs": 64,
+                            "obstacles": 1818,
+                            "nps": 16.15,
+                            "length": 854.875,
+                            "characteristic": "OneSaber",
+                            "difficulty": "ExpertPlus",
+                            "events": 34347,
+                            "chroma": true,
+                            "me": true,
+                            "ne": true,
+                            "cinema": false,
+                            "seconds": 322.594,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 4786755,
+                            "label": "bussy-ier maping",
+                            "environment": "BTSEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/e5e9b1de17010dc200798fff3ec3143f9c46441c.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/e5e9b1de17010dc200798fff3ec3143f9c46441c.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/e5e9b1de17010dc200798fff3ec3143f9c46441c.mp3"
+                }
+            ],
+            "createdAt": "2024-03-31T22:20:17.259307Z",
+            "updatedAt": "2024-04-01T17:55:59.738377Z",
+            "lastPublishedAt": "2024-04-01T16:14:34.668649Z",
+            "tags": [
+                "comedy-meme"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "4d195",
+            "name": "Re-sublimity",
+            "description": "マ「おっなんだこれ？ 『神無月の巫女』？ へぇー, 巫女が乗って戦うロボアニメっぽいな。面白そう」\r\n店員「あじゃじゃしたー」\r\n \r\n視聴後\r\nマ「百合アニメじゃねーか！！！！11!!!!!」\r\n\r\nなぜか agony は2つあるのにこっちがなかったので作りました",
+            "uploader": {
+                "id": 104067,
+                "name": "akawshi",
+                "avatar": "https://cdn.beatsaver.com/avatar/61a192ea724592aed3a3b8b336bee45703f54a02.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/104067/playlist"
+            },
+            "metadata": {
+                "bpm": 135.01,
+                "duration": 92,
+                "songName": "Re-sublimity",
+                "songSubName": "",
+                "songAuthorName": "KOTOKO",
+                "levelAuthorName": "akawshi"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 17,
+                "downvotes": 0,
+                "score": 0.8792
+            },
+            "uploaded": "2025-12-20T11:12:34.142711Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "4777a88e2e283226d3b202126279d5605db3f2c2",
+                    "state": "Published",
+                    "createdAt": "2025-12-20T11:12:08.214761Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 15.0,
+                            "offset": -0.4,
+                            "notes": 297,
+                            "bombs": 0,
+                            "obstacles": 12,
+                            "nps": 3.481,
+                            "length": 192.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 527,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": true,
+                            "seconds": 85.327,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 267595,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/4777a88e2e283226d3b202126279d5605db3f2c2.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/4777a88e2e283226d3b202126279d5605db3f2c2.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/4777a88e2e283226d3b202126279d5605db3f2c2.mp3"
+                }
+            ],
+            "createdAt": "2025-12-20T11:12:08.214761Z",
+            "updatedAt": "2025-12-20T11:12:34.142712Z",
+            "lastPublishedAt": "2025-12-20T11:12:34.142712Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        }
+    ],
+    "info": {
+        "total": 1537,
+        "pages": 77,
+        "duration": 0.002
+    }
+}

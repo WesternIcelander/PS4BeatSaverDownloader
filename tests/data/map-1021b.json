@@ -1,0 +1,100 @@
+{
+    "id": "1021b",
+    "name": "[Code:Pandorum Pack] Code:Pandorum - Art Of The Devil",
+    "description": "Since it's spooky season, I wanted to make a spooky pack. There wasn't a single artist who would've fit better for this than Code:Pandorum, plus he is highly underrepresented in Beat Saber. With Lethrial's guest map there are 5 maps in total.\n\nWatch the Trailer:\n\nhttps://youtu.be/_w_ZLuiXvK0\n\nGet the pack here: https://bsaber.com/code-pandorum/\n\nHere's the songlist:\n\nCode:Pandorum - Art of the Devil\nCode:Pandorum, Autodrive - Deathsquad (ft. Qoiet)\nCode:Pandorum, Soberts - Judgement Day\nCode:Pandorum, Figure - RedRum\nCode:Pandorum - The Lovecraftian Horrors\n\nThere are only Expert+ difficulties, since I wanted to release before Halloween and hadn't had much time, but every map has a handcrafted Chroma Lightshow.",
+    "uploader": {
+        "id": 4284201,
+        "name": "nitronik.exe",
+        "hash": "5cff0b7798cc5a672c855d84",
+        "avatar": "https://cdn.beatsaver.com/avatar/ab054640a94777ed7e92d91a505a85f8c5047be5.png",
+        "type": "DISCORD",
+        "admin": false,
+        "curator": false,
+        "seniorCurator": false,
+        "curatorTab": true,
+        "verifiedMapper": true,
+        "playlistUrl": "https://api.beatsaver.com/users/id/4284201/playlist"
+    },
+    "metadata": {
+        "bpm": 145.0,
+        "duration": 121,
+        "songName": "Art Of The Devil",
+        "songSubName": "",
+        "songAuthorName": "Code:Pandorum",
+        "levelAuthorName": "nitronik.exe"
+    },
+    "stats": {
+        "plays": 0,
+        "downloads": 0,
+        "upvotes": 468,
+        "downvotes": 62,
+        "score": 0.8717
+    },
+    "uploaded": "2020-10-23T16:43:12.714Z",
+    "automapper": false,
+    "ranked": false,
+    "qualified": false,
+    "versions": [
+        {
+            "hash": "c702e9a41e0944b8e11aad967e1ead75c8ac8f36",
+            "key": "1021b",
+            "state": "Published",
+            "createdAt": "2020-10-23T16:43:12.714Z",
+            "sageScore": 3,
+            "diffs": [
+                {
+                    "njs": 21.0,
+                    "offset": -0.5,
+                    "notes": 466,
+                    "bombs": 128,
+                    "obstacles": 90,
+                    "nps": 3.938,
+                    "length": 286.0,
+                    "characteristic": "Standard",
+                    "difficulty": "ExpertPlus",
+                    "events": 5973,
+                    "chroma": true,
+                    "me": false,
+                    "ne": false,
+                    "cinema": false,
+                    "seconds": 118.345,
+                    "paritySummary": {
+                        "errors": 0,
+                        "warns": 0,
+                        "resets": 6
+                    },
+                    "maxScore": 421475,
+                    "environment": "PanicEnvironment"
+                }
+            ],
+            "downloadURL": "https://r2cdn.beatsaver.com/c702e9a41e0944b8e11aad967e1ead75c8ac8f36.zip",
+            "coverURL": "https://cfcdn.beatsaver.com/c702e9a41e0944b8e11aad967e1ead75c8ac8f36.jpg",
+            "previewURL": "https://cfcdn.beatsaver.com/c702e9a41e0944b8e11aad967e1ead75c8ac8f36.mp3"
+        }
+    ],
+    "curator": {
+        "id": 57657,
+        "name": "Pixelguy",
+        "hash": "5cff0b7698cc5a672c8541a8",
+        "avatar": "https://cdn.beatsaver.com/avatar/57657.jpg",
+        "type": "SIMPLE",
+        "admin": false,
+        "curator": false,
+        "seniorCurator": false,
+        "curatorTab": true,
+        "verifiedMapper": true,
+        "playlistUrl": "https://api.beatsaver.com/users/id/57657/playlist"
+    },
+    "curatedAt": "2020-10-23T16:43:12.714Z",
+    "createdAt": "2020-10-23T16:43:12.714Z",
+    "updatedAt": "2020-10-23T16:43:12.714Z",
+    "lastPublishedAt": "2020-10-23T16:43:12.714Z",
+    "tags": [
+        "dubstep",
+        "balanced"
+    ],
+    "bookmarked": false,
+    "declaredAi": "None",
+    "blRanked": false,
+    "blQualified": false
+}

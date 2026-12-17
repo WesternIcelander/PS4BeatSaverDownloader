@@ -20,6 +20,8 @@ typedef struct HttpsResult {
 // Receives body bytes in order. Return 0 to continue, non-zero to abort the transfer.
 typedef int (*https_sink)(void *ctx, const void *data, size_t size);
 
+#define BSD_USER_AGENT "BeatSaverDownloader-PS4/0.1"
+
 // Once per process. Returns 0 on success.
 int https_init(const char *user_agent);
 

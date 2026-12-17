@@ -1,0 +1,173 @@
+{
+    "id": "2144",
+    "name": "Shut Up and Dance - WALK THE MOON",
+    "description": "Difficulties: Expert+ (Added 11/15), Expert, Hard, Normal\r\nYouTube Preview: https://youtu.be/x9hJbTlPQUY",
+    "uploader": {
+        "id": 30311,
+        "name": "bennydabeast",
+        "hash": "5cff0b7298cc5a672c84e98d",
+        "avatar": "https://cdn.beatsaver.com/avatar/30311.jpg",
+        "type": "SIMPLE",
+        "admin": false,
+        "curator": false,
+        "seniorCurator": false,
+        "curatorTab": true,
+        "verifiedMapper": true,
+        "playlistUrl": "https://api.beatsaver.com/users/id/30311/playlist"
+    },
+    "metadata": {
+        "bpm": 128.0,
+        "duration": 200,
+        "songName": "Shut Up and Dance",
+        "songSubName": "",
+        "songAuthorName": "WALK THE MOON",
+        "levelAuthorName": "BennyDaBeast"
+    },
+    "stats": {
+        "plays": 0,
+        "downloads": 0,
+        "upvotes": 25289,
+        "downvotes": 530,
+        "score": 0.9783,
+        "reviews": 24,
+        "sentiment": "VERY_POSITIVE"
+    },
+    "uploaded": "2018-11-21T01:27:00Z",
+    "automapper": false,
+    "ranked": false,
+    "qualified": false,
+    "versions": [
+        {
+            "hash": "89cf8bb07afb3c59ae7b5ac00337d62261c36fb4",
+            "key": "2144",
+            "state": "Published",
+            "createdAt": "2018-11-21T01:27:00Z",
+            "sageScore": 3,
+            "diffs": [
+                {
+                    "njs": 10.0,
+                    "offset": 0.0,
+                    "notes": 301,
+                    "bombs": 4,
+                    "obstacles": 24,
+                    "nps": 1.578,
+                    "length": 407.0,
+                    "characteristic": "Standard",
+                    "difficulty": "Normal",
+                    "events": 380,
+                    "chroma": false,
+                    "me": false,
+                    "ne": false,
+                    "cinema": false,
+                    "seconds": 190.781,
+                    "paritySummary": {
+                        "errors": 64,
+                        "warns": 19,
+                        "resets": 0
+                    },
+                    "maxScore": 269675,
+                    "environment": "BigMirrorEnvironment"
+                },
+                {
+                    "njs": 10.0,
+                    "offset": 0.0,
+                    "notes": 486,
+                    "bombs": 4,
+                    "obstacles": 24,
+                    "nps": 2.547,
+                    "length": 407.0,
+                    "characteristic": "Standard",
+                    "difficulty": "Hard",
+                    "events": 380,
+                    "chroma": false,
+                    "me": false,
+                    "ne": false,
+                    "cinema": false,
+                    "seconds": 190.781,
+                    "paritySummary": {
+                        "errors": 76,
+                        "warns": 34,
+                        "resets": 0
+                    },
+                    "maxScore": 439875,
+                    "environment": "BigMirrorEnvironment"
+                },
+                {
+                    "njs": 10.0,
+                    "offset": 0.0,
+                    "notes": 620,
+                    "bombs": 4,
+                    "obstacles": 24,
+                    "nps": 3.246,
+                    "length": 407.5,
+                    "characteristic": "Standard",
+                    "difficulty": "Expert",
+                    "events": 380,
+                    "chroma": false,
+                    "me": false,
+                    "ne": false,
+                    "cinema": false,
+                    "seconds": 191.016,
+                    "paritySummary": {
+                        "errors": 88,
+                        "warns": 68,
+                        "resets": 0
+                    },
+                    "maxScore": 563155,
+                    "environment": "BigMirrorEnvironment"
+                },
+                {
+                    "njs": 12.0,
+                    "offset": 0.0,
+                    "notes": 894,
+                    "bombs": 0,
+                    "obstacles": 0,
+                    "nps": 4.68,
+                    "length": 407.5,
+                    "characteristic": "Standard",
+                    "difficulty": "ExpertPlus",
+                    "events": 380,
+                    "chroma": false,
+                    "me": false,
+                    "ne": false,
+                    "cinema": false,
+                    "seconds": 191.016,
+                    "paritySummary": {
+                        "errors": 99,
+                        "warns": 120,
+                        "resets": 0
+                    },
+                    "maxScore": 815235,
+                    "environment": "BigMirrorEnvironment"
+                }
+            ],
+            "downloadURL": "https://r2cdn.beatsaver.com/89cf8bb07afb3c59ae7b5ac00337d62261c36fb4.zip",
+            "coverURL": "https://cfcdn.beatsaver.com/89cf8bb07afb3c59ae7b5ac00337d62261c36fb4.jpg",
+            "previewURL": "https://cfcdn.beatsaver.com/89cf8bb07afb3c59ae7b5ac00337d62261c36fb4.mp3"
+        }
+    ],
+    "curator": {
+        "id": 53428,
+        "name": "elliotttate",
+        "hash": "5cff0b7298cc5a672c84e8a8",
+        "avatar": "https://www.gravatar.com/avatar/df1cbf59f7a89cb0152c34ecd8cb3dd12fdd29eeaf599fa2650181c2930eac74?d=retro",
+        "type": "SIMPLE",
+        "admin": true,
+        "curator": false,
+        "seniorCurator": false,
+        "curatorTab": true,
+        "playlistUrl": "https://api.beatsaver.com/users/id/53428/playlist"
+    },
+    "curatedAt": "2018-11-21T01:27:00Z",
+    "createdAt": "2018-11-21T01:27:00Z",
+    "updatedAt": "2018-11-21T01:27:00Z",
+    "lastPublishedAt": "2018-11-21T01:27:00Z",
+    "tags": [
+        "pop",
+        "dance"
+    ],
+    "bookmarked": false,
+    "declaredAi": "None",
+    "blRanked": false,
+    "blQualified": false
+}

@@ -1,0 +1,2416 @@
+{
+    "docs": [
+        {
+            "id": "2bad4",
+            "name": "ベゴニア feat. 初音ミク - 音翔",
+            "description": "ベゴニア/初音ミク\nhttps://www.youtube.com/watch?v=KkbBT84pNeQ",
+            "uploader": {
+                "id": 4284977,
+                "name": "misterlihao",
+                "hash": "603eeb4546eb150006d9e8c7",
+                "avatar": "https://cdn.beatsaver.com/avatar/24a4fa985845e2d83f2fb21d94d0cf51d02c35c5.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284977/playlist"
+            },
+            "metadata": {
+                "bpm": 129.986,
+                "duration": 182,
+                "songName": "ベゴニア",
+                "songSubName": "feat. Miku",
+                "songAuthorName": "oto marble",
+                "levelAuthorName": "misterlihao"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 103,
+                "downvotes": 2,
+                "score": 0.9419
+            },
+            "uploaded": "2022-11-05T16:47:46.318359Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "a34dec5370b3f621322e11f917f42ad9bc4af54d",
+                    "state": "Published",
+                    "createdAt": "2022-11-05T16:45:44.323300Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 13.5,
+                            "offset": -0.2,
+                            "notes": 456,
+                            "bombs": 8,
+                            "obstacles": 278,
+                            "nps": 2.593,
+                            "length": 381.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 1050,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 175.865,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 412275,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.55,
+                            "notes": 684,
+                            "bombs": 8,
+                            "obstacles": 267,
+                            "nps": 3.889,
+                            "length": 381.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 1050,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 175.865,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 622035,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 17.43,
+                            "offset": -0.67,
+                            "notes": 937,
+                            "bombs": 8,
+                            "obstacles": 275,
+                            "nps": 5.328,
+                            "length": 381.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 1050,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 175.865,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 854795,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/a34dec5370b3f621322e11f917f42ad9bc4af54d.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/a34dec5370b3f621322e11f917f42ad9bc4af54d.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/a34dec5370b3f621322e11f917f42ad9bc4af54d.mp3"
+                }
+            ],
+            "createdAt": "2022-11-05T16:45:44.323300Z",
+            "updatedAt": "2022-11-05T16:47:46.318359Z",
+            "lastPublishedAt": "2022-11-05T16:47:46.318359Z",
+            "tags": [
+                "vocaloid",
+                "balanced"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "4e234",
+            "name": "メモリア /  初音ミク",
+            "description": "https://www.youtube.com/watch?v=TMZThivXrj0&list=RDMMTMZThivXrj0&index=1&pp=8AUB",
+            "uploader": {
+                "id": 338835,
+                "name": "tapioca.",
+                "avatar": "https://cdn.beatsaver.com/avatar/e35d14f53e02b48ab07dc2d37f7a7b95c0bf4f59.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/338835/playlist"
+            },
+            "metadata": {
+                "bpm": 205.0,
+                "duration": 217,
+                "songName": "memoria / hatunemiku",
+                "songSubName": "",
+                "songAuthorName": "Aira / siroihananihuretaneko",
+                "levelAuthorName": "tapioca."
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 13,
+                "downvotes": 0,
+                "score": 0.8598
+            },
+            "uploaded": "2026-01-26T09:44:09.017572Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "f0d1cedba5b86a6df51924752155b89a1f25d8be",
+                    "state": "Published",
+                    "createdAt": "2026-01-26T09:43:42.504113Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 20.0,
+                            "offset": -0.463,
+                            "notes": 1412,
+                            "bombs": 12,
+                            "obstacles": 123,
+                            "nps": 6.917,
+                            "length": 697.5,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 0,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 204.146,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 1291795,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/f0d1cedba5b86a6df51924752155b89a1f25d8be.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/f0d1cedba5b86a6df51924752155b89a1f25d8be.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/f0d1cedba5b86a6df51924752155b89a1f25d8be.mp3"
+                }
+            ],
+            "createdAt": "2026-01-26T09:43:42.504113Z",
+            "updatedAt": "2026-09-02T13:57:11.201328Z",
+            "lastPublishedAt": "2026-09-02T13:57:11.201328Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "3a5bc",
+            "name": "エイリアンエイリアン　ft初音ミク",
+            "description": "Do Aliens Dream of Love?\nEasy : The(ACC)\nNormal ; Alien(STANDARD)\nHard : Love(STANDARD)\nExpert : Invasion(TECH)\nExpert+ : Syndrome(TECH)\nテスター:村沢猫 ぱにーに キリンレモン kinpstsu (敬称略)",
+            "uploader": {
+                "id": 117530,
+                "name": "Shosa",
+                "avatar": "https://cdn.beatsaver.com/avatar/d393124236426c7b6af53531bc77b78d4a8a4126.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/117530/playlist"
+            },
+            "metadata": {
+                "bpm": 152.0,
+                "duration": 184,
+                "songName": "エイリアンエイリアン",
+                "songSubName": "ft.初音ミク",
+                "songAuthorName": "ナユタン星人",
+                "levelAuthorName": "Shosa"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 154,
+                "downvotes": 8,
+                "score": 0.9227
+            },
+            "uploaded": "2024-02-25T04:05:31.469419Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "f91fd6ca2c5b23e2c3954be86e2b2029e68dbe02",
+                    "state": "Published",
+                    "createdAt": "2024-02-25T04:05:21.917993Z",
+                    "sageScore": 5,
+                    "diffs": [
+                        {
+                            "njs": 9.0,
+                            "offset": -0.904,
+                            "notes": 266,
+                            "bombs": 0,
+                            "obstacles": 38,
+                            "nps": 1.562,
+                            "length": 431.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Easy",
+                            "events": 4656,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 170.329,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 237475,
+                            "label": "The(ACC)",
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 10.0,
+                            "offset": -1.213,
+                            "notes": 429,
+                            "bombs": 0,
+                            "obstacles": 38,
+                            "nps": 2.519,
+                            "length": 431.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Normal",
+                            "events": 4656,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 170.329,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 387435,
+                            "label": "Alien(STANDARD)",
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 13.0,
+                            "offset": 0.046,
+                            "notes": 572,
+                            "bombs": 0,
+                            "obstacles": 38,
+                            "nps": 3.358,
+                            "length": 431.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 4656,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 170.329,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 518995,
+                            "label": "Love(STANDARD)",
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 15.0,
+                            "offset": -0.311,
+                            "notes": 816,
+                            "bombs": 0,
+                            "obstacles": 38,
+                            "nps": 4.791,
+                            "length": 431.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 4656,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 170.329,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 743475,
+                            "label": "Invasion(TECH)",
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 17.0,
+                            "offset": -0.584,
+                            "notes": 871,
+                            "bombs": 4,
+                            "obstacles": 38,
+                            "nps": 5.114,
+                            "length": 431.5,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 4656,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 170.329,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 794075,
+                            "label": "Syndrome(TECH)",
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": 0.0,
+                            "notes": 0,
+                            "bombs": 0,
+                            "obstacles": 0,
+                            "nps": 0.0,
+                            "length": 0.0,
+                            "characteristic": "Lightshow",
+                            "difficulty": "ExpertPlus",
+                            "events": 4656,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 0.0,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 0,
+                            "label": "The Alien Love Invasion Syndrome(Light show)",
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 14.0,
+                            "offset": -0.1,
+                            "notes": 455,
+                            "bombs": 0,
+                            "obstacles": 38,
+                            "nps": 2.671,
+                            "length": 431.5,
+                            "characteristic": "Lawless",
+                            "difficulty": "Hard",
+                            "events": 4656,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 170.329,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 411355,
+                            "label": "One Hand DM Hard",
+                            "environment": "PanicEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.417,
+                            "notes": 717,
+                            "bombs": 0,
+                            "obstacles": 38,
+                            "nps": 4.209,
+                            "length": 431.5,
+                            "characteristic": "Lawless",
+                            "difficulty": "ExpertPlus",
+                            "events": 4656,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 170.329,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 652395,
+                            "label": "One Hand DM Ex+",
+                            "environment": "PanicEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/f91fd6ca2c5b23e2c3954be86e2b2029e68dbe02.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/f91fd6ca2c5b23e2c3954be86e2b2029e68dbe02.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/f91fd6ca2c5b23e2c3954be86e2b2029e68dbe02.mp3"
+                }
+            ],
+            "createdAt": "2024-02-25T04:05:21.917993Z",
+            "updatedAt": "2024-09-12T16:49:20.299923Z",
+            "lastPublishedAt": "2024-02-27T10:05:39.198687Z",
+            "tags": [
+                "tech",
+                "j-pop",
+                "vocaloid"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "48339",
+            "name": "シークレット・シーカー / 初音ミク",
+            "description": "シークレット・シーカー / 初音ミク\r\nヤマギシコージ\r\nhttps://www.youtube.com/watch?v=yuWfUHKOkiw",
+            "uploader": {
+                "id": 4288359,
+                "name": "maru3",
+                "hash": "6076e3e746eb150006db1bcd",
+                "avatar": "https://cdn.beatsaver.com/avatar/4154d8f1c4443e67ce4f3d2f2754463f513493a9.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4288359/playlist"
+            },
+            "metadata": {
+                "bpm": 180.0,
+                "duration": 188,
+                "songName": "Secret Seeker / HATSUNE MIKU",
+                "songSubName": "",
+                "songAuthorName": "Yamagishi_Koji",
+                "levelAuthorName": "Maru"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 48,
+                "downvotes": 2,
+                "score": 0.9011
+            },
+            "uploaded": "2025-07-02T12:28:32.987888Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "5b1f4cad3263ec3deb5e58619bba07fb4d965ac8",
+                    "state": "Published",
+                    "createdAt": "2025-07-02T12:28:06.244096Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 15.0,
+                            "offset": 0.0,
+                            "notes": 703,
+                            "bombs": 102,
+                            "obstacles": 197,
+                            "nps": 3.957,
+                            "length": 533.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 1332,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 177.667,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 639515,
+                            "environment": "NiceEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/5b1f4cad3263ec3deb5e58619bba07fb4d965ac8.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/5b1f4cad3263ec3deb5e58619bba07fb4d965ac8.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/5b1f4cad3263ec3deb5e58619bba07fb4d965ac8.mp3"
+                }
+            ],
+            "createdAt": "2025-07-02T12:28:06.244096Z",
+            "updatedAt": "2025-07-02T12:28:32.987888Z",
+            "lastPublishedAt": "2025-07-02T12:28:32.987888Z",
+            "tags": [
+                "dance-style",
+                "balanced",
+                "vocaloid"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "30961",
+            "name": "GLACIES feat. 初音ミク - MIMI",
+            "description": "『GLACIES』/ MIMI feat. 初音ミク\nhttps://www.youtube.com/watch?v=UZTcXWLf2Ek\n\nAnother great song from MIMI! \n\nThat's all we need to know I think :)\n\nThanks @yas for testing!",
+            "uploader": {
+                "id": 4284977,
+                "name": "misterlihao",
+                "hash": "603eeb4546eb150006d9e8c7",
+                "avatar": "https://cdn.beatsaver.com/avatar/24a4fa985845e2d83f2fb21d94d0cf51d02c35c5.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284977/playlist"
+            },
+            "metadata": {
+                "bpm": 180.0,
+                "duration": 153,
+                "songName": "GLACIES",
+                "songSubName": "feat. Miku",
+                "songAuthorName": "MIMI",
+                "levelAuthorName": "misterlihao"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 229,
+                "downvotes": 2,
+                "score": 0.9669,
+                "reviews": 1
+            },
+            "uploaded": "2023-03-16T16:10:34.662430Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "2772d0d53d14efcbdf0cee50f24c5c69b78b908c",
+                    "state": "Published",
+                    "createdAt": "2023-03-16T14:11:01.120826Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 13.0,
+                            "offset": -1.5,
+                            "notes": 411,
+                            "bombs": 0,
+                            "obstacles": 228,
+                            "nps": 2.802,
+                            "length": 440.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 1010,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 146.667,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 370875,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": 0.0,
+                            "notes": 615,
+                            "bombs": 4,
+                            "obstacles": 228,
+                            "nps": 4.193,
+                            "length": 440.031,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 1009,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 146.677,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 1
+                            },
+                            "maxScore": 558555,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 17.55,
+                            "offset": -0.2,
+                            "notes": 871,
+                            "bombs": 0,
+                            "obstacles": 224,
+                            "nps": 5.939,
+                            "length": 440.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 998,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 146.667,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 794075,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/2772d0d53d14efcbdf0cee50f24c5c69b78b908c.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/2772d0d53d14efcbdf0cee50f24c5c69b78b908c.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/2772d0d53d14efcbdf0cee50f24c5c69b78b908c.mp3"
+                }
+            ],
+            "curator": {
+                "id": 4292041,
+                "name": "symphonic",
+                "avatar": "https://cdn.beatsaver.com/avatar/2dc906ee5b78c2cb723f0eae964c2c203babf3f4.png",
+                "type": "DISCORD",
+                "admin": true,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4292041/playlist"
+            },
+            "curatedAt": "2023-03-18T04:33:46.136992Z",
+            "createdAt": "2023-03-16T14:11:01.120826Z",
+            "updatedAt": "2023-03-18T04:33:46.136992Z",
+            "lastPublishedAt": "2023-03-16T16:10:34.662430Z",
+            "tags": [
+                "balanced",
+                "vocaloid"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "2f34b",
+            "name": "スケルトン ft.初音ミク - AROH",
+            "description": "【VOCALOID】スケルトンft.初音ミク\nhttps://www.youtube.com/watch?v=cq1rHslqk00\n\nOk this song should be very rhythmical I think. Enjoy :)",
+            "uploader": {
+                "id": 4284977,
+                "name": "misterlihao",
+                "hash": "603eeb4546eb150006d9e8c7",
+                "avatar": "https://cdn.beatsaver.com/avatar/24a4fa985845e2d83f2fb21d94d0cf51d02c35c5.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284977/playlist"
+            },
+            "metadata": {
+                "bpm": 159.0,
+                "duration": 152,
+                "songName": "スケルトン",
+                "songSubName": "feat. Miku",
+                "songAuthorName": "AROH",
+                "levelAuthorName": "misterlihao"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 160,
+                "downvotes": 1,
+                "score": 0.963
+            },
+            "uploaded": "2023-02-10T15:52:14.911614Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "3ceb57193f1344f527ff2015deb383575e845fd2",
+                    "state": "Published",
+                    "createdAt": "2023-02-10T15:48:22.764784Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 13.0,
+                            "offset": 0.2,
+                            "notes": 376,
+                            "bombs": 8,
+                            "obstacles": 184,
+                            "nps": 2.571,
+                            "length": 387.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 908,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 146.226,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 2
+                            },
+                            "maxScore": 338675,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.22,
+                            "notes": 593,
+                            "bombs": 8,
+                            "obstacles": 184,
+                            "nps": 4.055,
+                            "length": 387.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 908,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 146.226,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 1
+                            },
+                            "maxScore": 538315,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 17.4,
+                            "offset": -0.4,
+                            "notes": 794,
+                            "bombs": 8,
+                            "obstacles": 185,
+                            "nps": 5.43,
+                            "length": 387.5,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 908,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 146.226,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 2
+                            },
+                            "maxScore": 723235,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/3ceb57193f1344f527ff2015deb383575e845fd2.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/3ceb57193f1344f527ff2015deb383575e845fd2.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/3ceb57193f1344f527ff2015deb383575e845fd2.mp3"
+                }
+            ],
+            "createdAt": "2023-02-10T15:39:18.846098Z",
+            "updatedAt": "2023-02-10T15:54:56.340594Z",
+            "lastPublishedAt": "2023-02-10T15:52:14.911614Z",
+            "tags": [
+                "balanced",
+                "vocaloid"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "524b9",
+            "name": "livetune、初音ミク - Catch the Wave（feat. 初音ミク）",
+            "description": "",
+            "uploader": {
+                "id": 373641,
+                "name": "Binb6688",
+                "avatar": "https://www.gravatar.com/avatar/9ef09e792e0f550c466b9d0acdf2c94e399229a5361da92abc4487ed513a482d?d=retro",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/373641/playlist"
+            },
+            "metadata": {
+                "bpm": 153.0,
+                "duration": 207,
+                "songName": "Catch the Wave ",
+                "songSubName": "(feat. 初音ミク)",
+                "songAuthorName": "livetune、初音ミク",
+                "levelAuthorName": "BinBinl_BSMP"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 16,
+                "downvotes": 0,
+                "score": 0.875
+            },
+            "uploaded": "2026-06-24T12:20:15.934355Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "761225baf50673bdbcb49c61ffd3823f4c87aad2",
+                    "state": "Published",
+                    "createdAt": "2026-06-25T08:08:33.176667Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 18.0,
+                            "offset": -0.725,
+                            "notes": 1328,
+                            "bombs": 0,
+                            "obstacles": 2,
+                            "nps": 6.601,
+                            "length": 513.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 3663,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 201.176,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 1214515,
+                            "environment": "NiceEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/761225baf50673bdbcb49c61ffd3823f4c87aad2.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/761225baf50673bdbcb49c61ffd3823f4c87aad2.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/761225baf50673bdbcb49c61ffd3823f4c87aad2.mp3"
+                }
+            ],
+            "createdAt": "2026-06-23T09:32:11.616366Z",
+            "updatedAt": "2026-06-25T11:55:35.086798Z",
+            "lastPublishedAt": "2026-06-25T11:55:35.086798Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "2a1b2",
+            "name": "Pale feat. 初音ミク - MIMI",
+            "description": "MIMI『 Pale 』feat. 初音ミク\nhttps://www.youtube.com/watch?v=06YWg6Y1kxo\n\nOld map laid in my WIP folder for an year. Finally remapped and felt good to release it now.\n\nAny feedback:\nmisterlihao#5042\nhttps://twitter.com/misterlihao",
+            "uploader": {
+                "id": 4284977,
+                "name": "misterlihao",
+                "hash": "603eeb4546eb150006d9e8c7",
+                "avatar": "https://cdn.beatsaver.com/avatar/24a4fa985845e2d83f2fb21d94d0cf51d02c35c5.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284977/playlist"
+            },
+            "metadata": {
+                "bpm": 120.0,
+                "duration": 154,
+                "songName": "Pale",
+                "songSubName": "feat. Miku",
+                "songAuthorName": "MIMI",
+                "levelAuthorName": "misterlihao"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 221,
+                "downvotes": 4,
+                "score": 0.9579
+            },
+            "uploaded": "2022-09-20T15:48:39.611858Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "492e8bba0b8b3ce7ed88fe5116f29b98c7a934eb",
+                    "state": "Published",
+                    "createdAt": "2022-09-20T15:10:23.468766Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 13.5,
+                            "offset": -0.35,
+                            "notes": 341,
+                            "bombs": 112,
+                            "obstacles": 84,
+                            "nps": 2.262,
+                            "length": 301.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 776,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 150.75,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 28
+                            },
+                            "maxScore": 306475,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.65,
+                            "notes": 591,
+                            "bombs": 0,
+                            "obstacles": 84,
+                            "nps": 3.92,
+                            "length": 301.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 776,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 150.75,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 536475,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 17.5,
+                            "offset": -0.77,
+                            "notes": 696,
+                            "bombs": 0,
+                            "obstacles": 84,
+                            "nps": 4.617,
+                            "length": 301.5,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 776,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 150.75,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 633075,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/492e8bba0b8b3ce7ed88fe5116f29b98c7a934eb.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/492e8bba0b8b3ce7ed88fe5116f29b98c7a934eb.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/492e8bba0b8b3ce7ed88fe5116f29b98c7a934eb.mp3"
+                }
+            ],
+            "curator": {
+                "id": 58338,
+                "name": "Joetastic",
+                "hash": "5cff0b7498cc5a672c85050e",
+                "avatar": "https://cdn.beatsaver.com/avatar/91bb7b0510cea647179bc95e032f8a25608b09f1.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/58338/playlist"
+            },
+            "curatedAt": "2022-09-23T15:16:42.600137Z",
+            "createdAt": "2022-09-20T15:10:23.468766Z",
+            "updatedAt": "2022-09-23T15:16:42.600137Z",
+            "lastPublishedAt": "2022-09-20T15:48:39.611858Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "2bc1e",
+            "name": "チェックメイト feat. 初音ミク - BeatSea",
+            "description": "BeatSea「チェックメイト ‐ feat.初音ミク」\nhttps://www.youtube.com/watch?v=N-ByWX8uq-Q",
+            "uploader": {
+                "id": 4284977,
+                "name": "misterlihao",
+                "hash": "603eeb4546eb150006d9e8c7",
+                "avatar": "https://cdn.beatsaver.com/avatar/24a4fa985845e2d83f2fb21d94d0cf51d02c35c5.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284977/playlist"
+            },
+            "metadata": {
+                "bpm": 156.0,
+                "duration": 196,
+                "songName": "チェックメイト",
+                "songSubName": "feat. Miku",
+                "songAuthorName": "BeatSea",
+                "levelAuthorName": "misterlihao"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 88,
+                "downvotes": 0,
+                "score": 0.9547
+            },
+            "uploaded": "2022-11-07T16:03:11.095519Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "fb06b53febc621d249d7a1c7b9b07635bdcfafe3",
+                    "state": "Published",
+                    "createdAt": "2022-11-07T15:59:06.764289Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 13.0,
+                            "offset": 0.16,
+                            "notes": 417,
+                            "bombs": 0,
+                            "obstacles": 296,
+                            "nps": 2.222,
+                            "length": 488.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 885,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.692,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 376395,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.28,
+                            "notes": 754,
+                            "bombs": 0,
+                            "obstacles": 296,
+                            "nps": 4.017,
+                            "length": 488.062,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 885,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.716,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 686435,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/fb06b53febc621d249d7a1c7b9b07635bdcfafe3.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/fb06b53febc621d249d7a1c7b9b07635bdcfafe3.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/fb06b53febc621d249d7a1c7b9b07635bdcfafe3.mp3"
+                }
+            ],
+            "createdAt": "2022-11-07T15:59:06.764289Z",
+            "updatedAt": "2022-11-07T16:03:11.095519Z",
+            "lastPublishedAt": "2022-11-07T16:03:11.095519Z",
+            "tags": [
+                "dance-style",
+                "vocaloid"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "2f722",
+            "name": "メテオ　feat. 初音ミク",
+            "description": "全ての祈りと願いを込めて",
+            "uploader": {
+                "id": 117530,
+                "name": "Shosa",
+                "avatar": "https://cdn.beatsaver.com/avatar/d393124236426c7b6af53531bc77b78d4a8a4126.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/117530/playlist"
+            },
+            "metadata": {
+                "bpm": 140.0,
+                "duration": 512,
+                "songName": "メテオ　feat. 初音ミク",
+                "songSubName": "The Fastest 8:36",
+                "songAuthorName": "じょん",
+                "levelAuthorName": "少佐"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 36,
+                "downvotes": 1,
+                "score": 0.9004
+            },
+            "uploaded": "2023-02-15T15:03:27.609101Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "d733c1dbfdd4d766de7a6a626240da7b6d86d10d",
+                    "state": "Published",
+                    "createdAt": "2023-03-31T12:13:33.159808Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 18.0,
+                            "offset": -0.259,
+                            "notes": 2009,
+                            "bombs": 8,
+                            "obstacles": 39,
+                            "nps": 3.966,
+                            "length": 1182.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 7054,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 506.571,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 4
+                            },
+                            "maxScore": 1841035,
+                            "label": "Requiem",
+                            "environment": "PanicEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/d733c1dbfdd4d766de7a6a626240da7b6d86d10d.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/d733c1dbfdd4d766de7a6a626240da7b6d86d10d.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/d733c1dbfdd4d766de7a6a626240da7b6d86d10d.mp3"
+                }
+            ],
+            "createdAt": "2023-02-15T15:03:18.302381Z",
+            "updatedAt": "2023-03-31T12:13:39.711050Z",
+            "lastPublishedAt": "2023-03-31T12:13:39.711050Z",
+            "tags": [
+                "vocaloid"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "3d03e",
+            "name": "レスト feat. 初音ミク - nejishiki",
+            "description": "レスト / ねじ式 feat. 初音ミク\nhttps://www.youtube.com/watch?v=MPvkHqzINo8\n\nThe rhythm is fun and I think the patterns should not go too hard for this song.",
+            "uploader": {
+                "id": 4284977,
+                "name": "misterlihao",
+                "hash": "603eeb4546eb150006d9e8c7",
+                "avatar": "https://cdn.beatsaver.com/avatar/24a4fa985845e2d83f2fb21d94d0cf51d02c35c5.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284977/playlist"
+            },
+            "metadata": {
+                "bpm": 133.0,
+                "duration": 193,
+                "songName": "レスト",
+                "songSubName": "feat. Miku",
+                "songAuthorName": "nejishiki",
+                "levelAuthorName": "misterlihao"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 119,
+                "downvotes": 1,
+                "score": 0.9549
+            },
+            "uploaded": "2024-05-29T16:45:03.114210Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "deaedc93ba2e28318c47eaddde501dd463139268",
+                    "state": "Published",
+                    "createdAt": "2024-05-27T19:31:19.505658Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 13.0,
+                            "offset": -0.15,
+                            "notes": 394,
+                            "bombs": 12,
+                            "obstacles": 89,
+                            "nps": 2.102,
+                            "length": 415.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 1582,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.444,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 355235,
+                            "environment": "FitBeatEnvironment"
+                        },
+                        {
+                            "njs": 16.17,
+                            "offset": -0.56,
+                            "notes": 804,
+                            "bombs": 20,
+                            "obstacles": 75,
+                            "nps": 4.289,
+                            "length": 415.5,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 1582,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 187.444,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 732435,
+                            "environment": "FitBeatEnvironment"
+                        },
+                        {
+                            "njs": 16.17,
+                            "offset": -0.56,
+                            "notes": 0,
+                            "bombs": 20,
+                            "obstacles": 75,
+                            "nps": 0.0,
+                            "length": 0.0,
+                            "characteristic": "Lightshow",
+                            "difficulty": "Expert",
+                            "events": 1582,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 0.0,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 0,
+                            "environment": "FitBeatEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/deaedc93ba2e28318c47eaddde501dd463139268.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/deaedc93ba2e28318c47eaddde501dd463139268.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/deaedc93ba2e28318c47eaddde501dd463139268.mp3"
+                }
+            ],
+            "createdAt": "2024-05-27T18:40:10.914991Z",
+            "updatedAt": "2024-05-29T16:45:03.114210Z",
+            "lastPublishedAt": "2024-05-29T16:45:03.114210Z",
+            "tags": [
+                "balanced",
+                "vocaloid"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "53f7a",
+            "name": "ポルターガイスト / 初音ミク",
+            "description": "https://youtu.be/5T5PKaSDyY0?list=RD5T5PKaSDyY0",
+            "uploader": {
+                "id": 338835,
+                "name": "tapioca.",
+                "avatar": "https://cdn.beatsaver.com/avatar/e35d14f53e02b48ab07dc2d37f7a7b95c0bf4f59.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "playlistUrl": "https://api.beatsaver.com/users/id/338835/playlist"
+            },
+            "metadata": {
+                "bpm": 195.0,
+                "duration": 130,
+                "songName": "Poltergeist",
+                "songSubName": "Hatsune Miku",
+                "songAuthorName": "Kai",
+                "levelAuthorName": "tapioca."
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 24,
+                "downvotes": 3,
+                "score": 0.8169
+            },
+            "uploaded": "2026-08-30T02:29:03.621250Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "ece1bbb5439de6db4f10b78cac22ff360e3c6893",
+                    "state": "Published",
+                    "createdAt": "2026-08-30T02:28:59.059499Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 19.0,
+                            "offset": -0.603,
+                            "notes": 761,
+                            "bombs": 0,
+                            "obstacles": 302,
+                            "nps": 6.092,
+                            "length": 404.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 3033,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 124.308,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 692875,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/ece1bbb5439de6db4f10b78cac22ff360e3c6893.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/ece1bbb5439de6db4f10b78cac22ff360e3c6893.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/ece1bbb5439de6db4f10b78cac22ff360e3c6893.mp3"
+                }
+            ],
+            "createdAt": "2026-08-30T02:28:59.059499Z",
+            "updatedAt": "2026-08-30T02:29:03.621250Z",
+            "lastPublishedAt": "2026-08-30T02:29:03.621250Z",
+            "tags": [
+                "vocaloid"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "24230",
+            "name": "フィクションブルー feat.初音ミク - Ayase",
+            "description": "フィクションブルー / 初音ミク by Ayase\nhttps://www.youtube.com/watch?v=tqR74vsc6Mc\n\nFiction Blue by Ayase\n\nEX+ preview: https://youtu.be/BvvLZ2_IGCg",
+            "uploader": {
+                "id": 4284977,
+                "name": "misterlihao",
+                "hash": "603eeb4546eb150006d9e8c7",
+                "avatar": "https://cdn.beatsaver.com/avatar/24a4fa985845e2d83f2fb21d94d0cf51d02c35c5.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284977/playlist"
+            },
+            "metadata": {
+                "bpm": 124.0,
+                "duration": 214,
+                "songName": "フィクションブルー",
+                "songSubName": "feat. Miku",
+                "songAuthorName": "Ayase",
+                "levelAuthorName": "misterlihao"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 92,
+                "downvotes": 3,
+                "score": 0.928
+            },
+            "uploaded": "2022-04-09T10:56:38.087973Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "538ff4da0f22b550cf21b92aa0a323383ad394dc",
+                    "state": "Published",
+                    "createdAt": "2022-04-09T09:16:02.433926Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 16.0,
+                            "offset": -0.6,
+                            "notes": 794,
+                            "bombs": 0,
+                            "obstacles": 154,
+                            "nps": 3.837,
+                            "length": 427.625,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 1096,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 206.915,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 723235,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 17.0,
+                            "offset": -0.7,
+                            "notes": 992,
+                            "bombs": 0,
+                            "obstacles": 155,
+                            "nps": 4.776,
+                            "length": 429.25,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 1096,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 207.702,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 905395,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/538ff4da0f22b550cf21b92aa0a323383ad394dc.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/538ff4da0f22b550cf21b92aa0a323383ad394dc.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/538ff4da0f22b550cf21b92aa0a323383ad394dc.mp3"
+                }
+            ],
+            "createdAt": "2022-04-09T09:16:02.433926Z",
+            "updatedAt": "2022-04-10T06:57:35.301724Z",
+            "lastPublishedAt": "2022-04-09T10:56:38.087973Z",
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "48de9",
+            "name": "DECO_27 - チェリーポップ feat. 初音ミク",
+            "description": "DECO NEW SONG\n\n# add ex diff\n# fix some issues in ex+ diff\n\nglad you enjoy this map :DD",
+            "uploader": {
+                "id": 4285274,
+                "name": "wangyufy",
+                "hash": "60e2ab6b5ab13d00060d33d3",
+                "avatar": "https://cdn.beatsaver.com/avatar/66f964bbdaab736e8ebc070c9d304dc216dae124.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4285274/playlist"
+            },
+            "metadata": {
+                "bpm": 192.0,
+                "duration": 144,
+                "songName": "チェリーポップ",
+                "songSubName": "feat. 初音ミク",
+                "songAuthorName": "DECO*27",
+                "levelAuthorName": "wangyufy"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 68,
+                "downvotes": 1,
+                "score": 0.9344
+            },
+            "uploaded": "2025-07-25T13:17:32.747908Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "1657df668007b0e16ce714682ac83e78a6f87efe",
+                    "state": "Published",
+                    "createdAt": "2025-07-25T13:48:25.600593Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 16.0,
+                            "offset": -0.2,
+                            "notes": 849,
+                            "bombs": 0,
+                            "obstacles": 113,
+                            "nps": 6.175,
+                            "length": 440.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 3060,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 137.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 773835,
+                            "label": "you dont like ningba tech",
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.3,
+                            "notes": 956,
+                            "bombs": 0,
+                            "obstacles": 73,
+                            "nps": 6.953,
+                            "length": 440.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 3853,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 137.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 872275,
+                            "label": "you like ningba tech",
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/1657df668007b0e16ce714682ac83e78a6f87efe.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/1657df668007b0e16ce714682ac83e78a6f87efe.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/1657df668007b0e16ce714682ac83e78a6f87efe.mp3"
+                }
+            ],
+            "createdAt": "2025-07-25T13:17:19.623640Z",
+            "updatedAt": "2025-07-25T13:49:14.263511Z",
+            "lastPublishedAt": "2025-07-25T13:48:30.511739Z",
+            "tags": [
+                "balanced",
+                "tech"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "2eb06",
+            "name": "ロココ (Rococo) feat. 初音ミク - MIMI",
+            "description": "ロココ (Rococo) / MIMI feat. 初音ミク\nhttps://www.youtube.com/watch?v=filTeBL7mA0\n\nMIMI's song, great as always.",
+            "uploader": {
+                "id": 4284977,
+                "name": "misterlihao",
+                "hash": "603eeb4546eb150006d9e8c7",
+                "avatar": "https://cdn.beatsaver.com/avatar/24a4fa985845e2d83f2fb21d94d0cf51d02c35c5.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284977/playlist"
+            },
+            "metadata": {
+                "bpm": 184.0,
+                "duration": 223,
+                "songName": "ロココ",
+                "songSubName": "feat. Miku",
+                "songAuthorName": "MIMI",
+                "levelAuthorName": "misterlihao"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 154,
+                "downvotes": 2,
+                "score": 0.9562
+            },
+            "uploaded": "2023-01-30T15:44:45.367179Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "91b18d9a80c940710a663fec6d86018e23558bfa",
+                    "state": "Published",
+                    "createdAt": "2023-01-28T16:05:59.707264Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 13.0,
+                            "offset": -1.45,
+                            "notes": 538,
+                            "bombs": 0,
+                            "obstacles": 256,
+                            "nps": 2.462,
+                            "length": 670.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 1160,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 218.478,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 487715,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": 0.05,
+                            "notes": 820,
+                            "bombs": 0,
+                            "obstacles": 256,
+                            "nps": 3.753,
+                            "length": 670.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 1160,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 218.478,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 747155,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 17.1,
+                            "offset": -0.11,
+                            "notes": 972,
+                            "bombs": 8,
+                            "obstacles": 257,
+                            "nps": 4.449,
+                            "length": 670.031,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 1161,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 218.488,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 886995,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/91b18d9a80c940710a663fec6d86018e23558bfa.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/91b18d9a80c940710a663fec6d86018e23558bfa.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/91b18d9a80c940710a663fec6d86018e23558bfa.mp3"
+                }
+            ],
+            "createdAt": "2023-01-27T13:48:23.199101Z",
+            "updatedAt": "2023-01-30T15:44:45.367179Z",
+            "lastPublishedAt": "2023-01-30T15:44:45.367179Z",
+            "tags": [
+                "balanced",
+                "vocaloid"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "54c2a",
+            "name": "レイニーホール feat. 初音ミク - とあ",
+            "description": "https://www.youtube.com/watch?v=H1jWuR7-rYM\r\nとあ - レイニーホール - ft.初音ミク ( Toa - Rainy Hall - ft.Hatsune Miku)\r\n\r\nMade swing speed stable for patterns in a row but varies  among music phrases for representation.",
+            "uploader": {
+                "id": 4284977,
+                "name": "misterlihao",
+                "hash": "603eeb4546eb150006d9e8c7",
+                "avatar": "https://cdn.beatsaver.com/avatar/24a4fa985845e2d83f2fb21d94d0cf51d02c35c5.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284977/playlist"
+            },
+            "metadata": {
+                "bpm": 123.0,
+                "duration": 196,
+                "songName": "レイニーホール",
+                "songSubName": "feat. Miku",
+                "songAuthorName": "Toa",
+                "levelAuthorName": "misterlihao"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 68,
+                "downvotes": 0,
+                "score": 0.9469
+            },
+            "uploaded": "2026-10-03T16:18:01.476827Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "a913b19fa1d6a7e47a024381d591d70519b5c95c",
+                    "state": "Published",
+                    "createdAt": "2026-10-03T13:46:16.767687Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 13.0,
+                            "offset": -0.3,
+                            "notes": 470,
+                            "bombs": 0,
+                            "obstacles": 120,
+                            "nps": 2.464,
+                            "length": 391.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 1955,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 190.732,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 425155,
+                            "environment": "BillieEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.65,
+                            "notes": 746,
+                            "bombs": 0,
+                            "obstacles": 100,
+                            "nps": 3.911,
+                            "length": 391.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 1955,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 190.732,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 679075,
+                            "environment": "BillieEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/a913b19fa1d6a7e47a024381d591d70519b5c95c.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/a913b19fa1d6a7e47a024381d591d70519b5c95c.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/a913b19fa1d6a7e47a024381d591d70519b5c95c.mp3"
+                }
+            ],
+            "createdAt": "2026-10-03T13:46:16.767687Z",
+            "updatedAt": "2026-10-03T16:18:01.476827Z",
+            "lastPublishedAt": "2026-10-03T16:18:01.476827Z",
+            "tags": [
+                "balanced",
+                "vocaloid"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "28812",
+            "name": "パズルガール feat. 初音ミク - とあ",
+            "description": "とあ - パズルガール - ft.初音ミク ( Toa - Puzzle Girl - ft.Hatsune Miku )\nhttps://www.youtube.com/watch?v=_KdOCU-qxrg",
+            "uploader": {
+                "id": 4284977,
+                "name": "misterlihao",
+                "hash": "603eeb4546eb150006d9e8c7",
+                "avatar": "https://cdn.beatsaver.com/avatar/24a4fa985845e2d83f2fb21d94d0cf51d02c35c5.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284977/playlist"
+            },
+            "metadata": {
+                "bpm": 166.0,
+                "duration": 265,
+                "songName": "パズルガール",
+                "songSubName": "feat. Miku",
+                "songAuthorName": "Toa",
+                "levelAuthorName": "misterlihao"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 103,
+                "downvotes": 2,
+                "score": 0.9419
+            },
+            "uploaded": "2022-08-05T16:47:09.069544Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "0298a68f12ac83c211f81f1907048c7670bcf338",
+                    "state": "Published",
+                    "createdAt": "2022-08-05T16:34:08.618376Z",
+                    "sageScore": 4,
+                    "diffs": [
+                        {
+                            "njs": 13.0,
+                            "offset": 0.3,
+                            "notes": 646,
+                            "bombs": 8,
+                            "obstacles": 454,
+                            "nps": 2.503,
+                            "length": 714.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 1267,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 258.072,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 587075,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.2,
+                            "notes": 1071,
+                            "bombs": 8,
+                            "obstacles": 428,
+                            "nps": 4.15,
+                            "length": 714.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 1267,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 258.072,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 1
+                            },
+                            "maxScore": 978075,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/0298a68f12ac83c211f81f1907048c7670bcf338.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/0298a68f12ac83c211f81f1907048c7670bcf338.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/0298a68f12ac83c211f81f1907048c7670bcf338.mp3"
+                }
+            ],
+            "createdAt": "2022-08-05T16:34:08.618376Z",
+            "updatedAt": "2022-08-05T16:47:09.069544Z",
+            "lastPublishedAt": "2022-08-05T16:47:09.069544Z",
+            "tags": [
+                "vocaloid",
+                "balanced"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "296de",
+            "name": "[Chroma] Twinfield -  ONESELF feat. 初音ミク ",
+            "description": "If you can't load the map, please install the mod \"SongCore\" from https://beatmods.com/#/mods\nHas Chroma lights, please install Chroma for the full experience. ❤️\n\nMap & Chroma Lights requested by Mutten\n\nPreview: https://youtu.be/ByFlN5ubI9U\n\nSend feedback to me through Twitch or Twitter\nhttps://www.twitch.tv/alicexiv/\nhttps://twitter.com/alicexiv",
+            "uploader": {
+                "id": 4234633,
+                "name": "Alice",
+                "hash": "5f347f81103cbc00066e0a54",
+                "avatar": "https://cdn.beatsaver.com/avatar/9f44a29cecf6b6a3ba6382f5fb62c21ac1eab463.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4234633/playlist"
+            },
+            "metadata": {
+                "bpm": 170.0,
+                "duration": 239,
+                "songName": "ONESELF",
+                "songSubName": "feat. Hastune Miku",
+                "songAuthorName": "Twinfield",
+                "levelAuthorName": "Alice"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 379,
+                "downvotes": 14,
+                "score": 0.9478
+            },
+            "uploaded": "2022-08-30T08:45:00.756521Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "aaea545a8e9b36698abd667351d81f21db47be04",
+                    "state": "Published",
+                    "createdAt": "2022-08-30T07:42:06.530149Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 16.0,
+                            "offset": -0.2,
+                            "notes": 1140,
+                            "bombs": 130,
+                            "obstacles": 143,
+                            "nps": 4.925,
+                            "length": 655.831,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 11257,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 231.47,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 46
+                            },
+                            "maxScore": 1041555,
+                            "environment": "BTSEnvironment"
+                        },
+                        {
+                            "njs": 17.0,
+                            "offset": -0.35,
+                            "notes": 1616,
+                            "bombs": 30,
+                            "obstacles": 77,
+                            "nps": 6.981,
+                            "length": 655.832,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 11257,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 231.47,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 37,
+                                "resets": 2
+                            },
+                            "maxScore": 1479475,
+                            "environment": "BTSEnvironment"
+                        },
+                        {
+                            "njs": 17.0,
+                            "offset": -0.35,
+                            "notes": 1625,
+                            "bombs": 30,
+                            "obstacles": 77,
+                            "nps": 7.02,
+                            "length": 655.832,
+                            "characteristic": "Lawless",
+                            "difficulty": "ExpertPlus",
+                            "events": 11257,
+                            "chroma": true,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 231.47,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 37,
+                                "resets": 2
+                            },
+                            "maxScore": 1487755,
+                            "environment": "BTSEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/aaea545a8e9b36698abd667351d81f21db47be04.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/aaea545a8e9b36698abd667351d81f21db47be04.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/aaea545a8e9b36698abd667351d81f21db47be04.mp3"
+                }
+            ],
+            "curator": {
+                "id": 4280701,
+                "name": "rategyro",
+                "hash": "605e50f0cd73ba00060a45e3",
+                "avatar": "https://cdn.beatsaver.com/avatar/06d29645455d6652940b240658617d968fc53d91.png",
+                "type": "DISCORD",
+                "admin": true,
+                "curator": true,
+                "seniorCurator": true,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4280701/playlist"
+            },
+            "curatedAt": "2022-08-30T09:43:23.804777Z",
+            "createdAt": "2022-08-30T07:42:06.530149Z",
+            "updatedAt": "2022-08-30T09:43:23.804777Z",
+            "lastPublishedAt": "2022-08-30T08:45:00.756521Z",
+            "tags": [
+                "tech",
+                "dance-style",
+                "vocaloid",
+                "dubstep"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "50802",
+            "name": "Clean Tears - Mute (feat. 初音ミク)",
+            "description": "orig https://youtu.be/BCoamIHbxgo\nautolit by lazymapper",
+            "uploader": {
+                "id": 69424,
+                "name": "toro.",
+                "hash": "6031ff00b85f2d00062bfdc9",
+                "avatar": "https://cdn.beatsaver.com/avatar/69424.jpg",
+                "type": "SIMPLE",
+                "admin": false,
+                "curator": false,
+                "seniorCurator": false,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/69424/playlist"
+            },
+            "metadata": {
+                "bpm": 128.0,
+                "duration": 201,
+                "songName": "Mute",
+                "songSubName": "[ft. 初音ミク]",
+                "songAuthorName": "Clean Tears",
+                "levelAuthorName": "toro"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 138,
+                "downvotes": 3,
+                "score": 0.9464,
+                "reviews": 1
+            },
+            "uploaded": "2026-04-19T11:15:12.800286Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "c0a86f75930dd62c961035f8202a8c519b1e7888",
+                    "state": "Published",
+                    "createdAt": "2026-04-19T11:13:54.267737Z",
+                    "sageScore": 2,
+                    "diffs": [
+                        {
+                            "njs": 16.0,
+                            "offset": -0.75,
+                            "notes": 862,
+                            "bombs": 0,
+                            "obstacles": 92,
+                            "nps": 4.431,
+                            "length": 415.0,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 5862,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 194.531,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 785795,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/c0a86f75930dd62c961035f8202a8c519b1e7888.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/c0a86f75930dd62c961035f8202a8c519b1e7888.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/c0a86f75930dd62c961035f8202a8c519b1e7888.mp3"
+                }
+            ],
+            "curator": {
+                "id": 170152,
+                "name": "ImChloe",
+                "avatar": "https://cdn.beatsaver.com/avatar/095db3091164f136a165cabc440ceefb7d384840.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/170152/playlist"
+            },
+            "curatedAt": "2026-04-19T14:19:31.271526Z",
+            "createdAt": "2026-04-19T11:09:10.780786Z",
+            "updatedAt": "2026-04-19T14:19:31.271526Z",
+            "lastPublishedAt": "2026-04-19T11:15:12.800286Z",
+            "tags": [
+                "dance-style",
+                "tech",
+                "vocaloid",
+                "house"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        },
+        {
+            "id": "2d937",
+            "name": "ブルーミングベルズ120 ‐ feat.初音ミク × 鏡音リン - BeatSea",
+            "description": "BeatSea「ブルーミングベルズ120 ‐ feat.初音ミク × 鏡音リン」\nhttps://www.youtube.com/watch?v=AdKDrf3rQJk",
+            "uploader": {
+                "id": 4284977,
+                "name": "misterlihao",
+                "hash": "603eeb4546eb150006d9e8c7",
+                "avatar": "https://cdn.beatsaver.com/avatar/24a4fa985845e2d83f2fb21d94d0cf51d02c35c5.png",
+                "type": "DISCORD",
+                "admin": false,
+                "curator": true,
+                "seniorCurator": false,
+                "curatorTab": true,
+                "verifiedMapper": true,
+                "playlistUrl": "https://api.beatsaver.com/users/id/4284977/playlist"
+            },
+            "metadata": {
+                "bpm": 120.0,
+                "duration": 216,
+                "songName": "ブルーミングベルズ120",
+                "songSubName": "feat. Miku, Rin",
+                "songAuthorName": "BeatSea",
+                "levelAuthorName": "misterlihao"
+            },
+            "stats": {
+                "plays": 0,
+                "downloads": 0,
+                "upvotes": 98,
+                "downvotes": 0,
+                "score": 0.9576
+            },
+            "uploaded": "2023-01-01T15:38:25.336784Z",
+            "automapper": false,
+            "ranked": false,
+            "qualified": false,
+            "versions": [
+                {
+                    "hash": "e6a0dc63307488fd79eba90dd574dddfa28a7fda",
+                    "state": "Published",
+                    "createdAt": "2023-01-01T14:20:44.292583Z",
+                    "sageScore": 3,
+                    "diffs": [
+                        {
+                            "njs": 13.0,
+                            "offset": -0.33,
+                            "notes": 434,
+                            "bombs": 0,
+                            "obstacles": 143,
+                            "nps": 2.092,
+                            "length": 415.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Hard",
+                            "events": 1106,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 207.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 392035,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 16.0,
+                            "offset": -0.65,
+                            "notes": 619,
+                            "bombs": 0,
+                            "obstacles": 143,
+                            "nps": 2.983,
+                            "length": 415.0,
+                            "characteristic": "Standard",
+                            "difficulty": "Expert",
+                            "events": 1106,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 207.5,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 562235,
+                            "environment": "DefaultEnvironment"
+                        },
+                        {
+                            "njs": 17.2,
+                            "offset": -0.75,
+                            "notes": 995,
+                            "bombs": 0,
+                            "obstacles": 130,
+                            "nps": 4.795,
+                            "length": 415.031,
+                            "characteristic": "Standard",
+                            "difficulty": "ExpertPlus",
+                            "events": 1106,
+                            "chroma": false,
+                            "me": false,
+                            "ne": false,
+                            "cinema": false,
+                            "seconds": 207.516,
+                            "paritySummary": {
+                                "errors": 0,
+                                "warns": 0,
+                                "resets": 0
+                            },
+                            "maxScore": 908155,
+                            "environment": "DefaultEnvironment"
+                        }
+                    ],
+                    "downloadURL": "https://r2cdn.beatsaver.com/e6a0dc63307488fd79eba90dd574dddfa28a7fda.zip",
+                    "coverURL": "https://cfcdn.beatsaver.com/e6a0dc63307488fd79eba90dd574dddfa28a7fda.jpg",
+                    "previewURL": "https://cfcdn.beatsaver.com/e6a0dc63307488fd79eba90dd574dddfa28a7fda.mp3"
+                }
+            ],
+            "createdAt": "2023-01-01T14:20:44.292583Z",
+            "updatedAt": "2023-01-01T15:38:25.336784Z",
+            "lastPublishedAt": "2023-01-01T15:38:25.336784Z",
+            "tags": [
+                "balanced",
+                "vocaloid"
+            ],
+            "bookmarked": false,
+            "declaredAi": "None",
+            "blRanked": false,
+            "blQualified": false
+        }
+    ],
+    "info": {
+        "total": 384,
+        "pages": 20,
+        "duration": 0.002
+    }
+}
