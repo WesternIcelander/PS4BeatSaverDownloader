@@ -1,0 +1,80 @@
+// BeatSaverDownloader: searches BeatSaver and downloads maps into /data/beatsaber/CustomLevels for CustomMaps
+// (GoldHEN plugin). Needs CustomMaps; without it, it logs that and stays idle. Never depends on FPFC.
+
+#include <stdint.h>
+#include <string.h>
+
+#include <GoldHEN.h>
+#include <orbis/libkernel.h>
+
+#include "custommaps.h"
+#include "log.h"
+#include "selftest.h"
+
+#define attr_public __attribute__((visibility("default")))
+// GoldHEN calls the plugin entry points with a misaligned stack; realign so -O2 SSE stores do not fault.
+#define attr_entry __attribute__((force_align_arg_pointer))
+#define attr_module_hidden __attribute__((weak)) __attribute__((visibility("hidden")))
+
+attr_public const char *g_pluginName = "beatsaverdownloader";
+attr_public const char *g_pluginDesc = "BeatSaver downloader for Beat Saber (CUSA12878)";
+attr_public const char *g_pluginAuth = "Siggi";
+attr_public uint32_t g_pluginVersion = BSD_VERSION;
+
+#define GAME_TITLE_ID "CUSA12878"
+#define DATA_DIR "/data/beatsaber/beatsaverdownloader"
+
+static void *attr_entry main_thread(void *arg)
+{
+    // Plugins load in plugins.ini order: give CustomMaps time to load before looking for it.
+    void *found = NULL;
+    for (int i = 0; i < 30 && !found; i++) {
+        found = custommaps_find("custommaps_register_capability");
+        if (!found)
+            sceKernelUsleep(1000 * 1000);
+    }
+    LOG("CustomMaps: %s", found ? "found" : "not loaded");
+
+    selftest_run_if_requested(); // step 2: the HTTPS check, only on request; runs with or without CustomMaps
+
+    if (!found)
+        LOG("CustomMaps is required: staying idle");
+    LOG("main thread done");
+    scePthreadExit(NULL);
+    return NULL;
+}
+
+int32_t attr_public attr_entry plugin_load(int32_t argc, const char *argv[])
+{
+    struct proc_info info;
+    memset(&info, 0, sizeof(info));
+    int have_info = sys_sdk_proc_info(&info) == 0;
+    // Only touch the log file inside the game, so other titles never truncate it.
+    if (!have_info || strcmp(info.titleid, GAME_TITLE_ID) == 0)
+        log_open();
+    if (have_info) {
+        LOG("loaded v%x (%s) into %s %s pid=%d", BSD_VERSION, BSD_GIT_REV, info.titleid, info.version, info.pid);
+        if (strcmp(info.titleid, GAME_TITLE_ID) != 0) {
+            LOG("not %s, staying idle", GAME_TITLE_ID);
+            return 0;
+        }
+    } else {
+        LOG("loaded v%x (%s), sys_sdk_proc_info failed", BSD_VERSION, BSD_GIT_REV);
+    }
+    sceKernelMkdir(DATA_DIR, 0777);
+
+    OrbisPthread thread;
+    int rc = scePthreadCreate(&thread, NULL, main_thread, NULL, "bsd_main");
+    if (rc != 0)
+        LOG("scePthreadCreate failed: 0x%x", rc);
+    return 0;
+}
+
+int32_t attr_public attr_entry plugin_unload(int32_t argc, const char *argv[])
+{
+    LOG("unloaded");
+    return 0;
+}
+
+int32_t attr_module_hidden module_start(int64_t argc, const void *args) { return 0; }
+int32_t attr_module_hidden module_stop(int64_t argc, const void *args) { return 0; }

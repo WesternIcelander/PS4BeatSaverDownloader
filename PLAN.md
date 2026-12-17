@@ -19,7 +19,8 @@ Without CustomMaps the plugin logs that and stays idle.
 |---|---|
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
-| Plugin code | Not started. Next: step 1 (recon) |
+| HTTPS | ✅ Step 2: the console's own libSceHttp/libSceSsl reaches every BeatSaver host, certificates validated |
+| Plugin code | Skeleton + `src/https.c`. Step 1 partly done (`docs/recon.md`; UI recon waits for CustomMaps' mod menu). Next: step 3 |
 
 ## Environment
 
@@ -41,8 +42,7 @@ MCP), CUSA12878 patch 2.04, `../GameDump/CUSA12878-patch0` only, dump and `tools
 | `cfcdn.beatsaver.com` | covers, previews | same as r2cdn |
 
 So the console needs ISRG Root X1 (2015) and GlobalSign Root CA (1998) in its store, and its TLS must handle ECDSA
-P-256/P-384 signatures and the cross-signed chains. GlobalSign Root CA is almost certainly there; ISRG Root X1 on
-FW 9.00 is the real question.
+P-256/P-384 signatures and the cross-signed chains. **Step 2 result: both chains validate on the console** (FW 9.00) with its built-in CA certificates.
 
 ## What the dump already tells us (quick look, 2026-12-17)
 
@@ -84,16 +84,27 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
    - Folder naming of PC BeatSaverDownloader (exact format and invalid-character handling) and the BeatSaver API
      fields we need (`/maps/id/{key}`, `/search/text/{page}`, `/maps/latest`, version `hash`, `downloadURL`,
      `coverURL`, `previewURL`).
-2. **Skeleton + HTTPS check** (the first open question of CLAUDE.md). Plugin that loads, logs, starts a thread and does
+2. ✅ **Skeleton + HTTPS check** (the first open question of CLAUDE.md). Plugin that loads, logs, starts a thread and does
    `GET https://api.beatsaver.com/maps/id/1021b` and a `cdn.beatsaver.com` zip download, logging status, size and the
    TLS result, for every host in "Certificates BeatSaver uses" (r2cdn with an older map's zip; brand-new uploads 404
    there for a while). Certificate validation stays on. Tried in this order, stopping at the first that works:
    1. `libSceHttp` + `libSceSsl` with the console's built-in CA certificates (native, no IL2CPP, smallest).
    2. The game's `UnityWebRequest` through the bridge (Unity's TLS on PS4).
    3. A TLS library compiled into the plugin (mbedTLS or BearSSL) with a bundled Mozilla CA list.
-   Also checked: the plugin loads and runs without CustomMaps and without network (logged, no crash), and a wrong
-   certificate (e.g. `https://expired.badssl.com`) is refused.
-3. **API client.** JSON parsing from CustomMaps' exports (see Decisions 5), map-by-key, search and latest into C structs, with a host test against saved BeatSaver responses.
+   Done 2026-12-17 with option 1. `src/https.c` (blocking GET into a sink, on a plugin thread) and `src/selftest.c`
+   (runs at game start only if `/data/beatsaber/beatsaverdownloader/https-test` exists). On the console, 10 of 10:
+   - API (api.beatsaver.com, Let's Encrypt → ISRG Root X1) 5,968 B in 360 ms; avatar (cdn, Let's Encrypt); map zip
+     (r2cdn, Google → GlobalSign) 4,083,744 B in 1.6 s, **byte-identical** to the PC download; cover (cfcdn);
+     google.com and badssl.com as controls.
+   - Refused: expired, wrong host, untrusted root, self-signed (badssl.com). `sceHttpsGetSslError` detail says why:
+     0x04 host name, 0x08 expired, 0x20 unknown CA.
+   - **The library does not check certificate dates by default**: the expired certificate was accepted until
+     `sceHttpsEnableOption(template, 0x3d)` turned on the not-after / not-before checks (flags as on Vita). The PS4
+     clock runs ~15 min fast, harmless for not-before (CAs backdate certificates).
+   - `sceHttpsSetSslCallback` on a request id fails (0x80431100); not needed, so not used.
+   - CustomMaps is found with `custommaps_find` from a plugin thread 1 s after load. Not checked yet: running without
+     CustomMaps and without network (step 10).
+3. **API client.** JSON parsing from CustomMaps' exports (see Decisions 9), map-by-key, search and latest into C structs, with a host test against saved BeatSaver responses.
 4. **Download, unzip, install.** Download to a temp file; native inflate; reject absolute paths, `..`, and files outside
    the map folder; cap total size; unzip into a hidden `.partial` folder and rename to the PC name when complete, so
    CustomMaps never sees half a map. Verify the SongCore hash (CustomMaps' export)
@@ -111,7 +122,7 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
    Cancel; errors (no network, BeatSaver down, disk full, unsupported map: 360-only, Noodle/Mapping Extensions) as
    text. Optional: preview audio from `previewURL`.
 9. **In-game UI: search.** Text search with the game's `UIKeyboard`; sort (relevance, latest, rating).
-10. **Robustness.** Game quit mid-download (temp files cleaned at next start), BeatSaver rate limits, slow or dropped
+10. **Robustness.** Without CustomMaps (logs, stays idle) and without network, game quit mid-download (temp files cleaned at next start), BeatSaver rate limits, slow or dropped
     connections, a map that already exists under another folder name, many downloads in a row, RAM use.
 
 Later / maybe: curated and ranked lists, playlists (`.bplist`), updating a map to its latest version, deleting maps,
@@ -119,9 +130,7 @@ a "more by this mapper" link, one-click from BeatSaver's site (no: needs a PC-si
 
 ## Risks
 
-1. **HTTPS may not work from a plugin.** `libSceHttp` may need module loading, memory pools or NP state the plugin
-   doesn't get; Unity's TLS may be stripped. Fallback 3 (own TLS + CA list) always works but adds ~200 KB and a CA
-   list we have to keep current.
+1. ~~**HTTPS may not work from a plugin.**~~ Resolved in step 2: the console's own HTTPS works.
 2. **UI is the bulk of the work**, as `CustomLevelLoader` was for CustomMaps: building screens from IL2CPP in C. Keep
    the first UI small (step 7) and get the headless path (step 5) working first.
 3. **Plugin heap.** Zips can be tens of MB: stream download and inflate to files, never hold a whole zip in memory.

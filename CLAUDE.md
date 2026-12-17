@@ -4,7 +4,7 @@ BeatSaver downloader for Beat Saber on PS4 (CUSA12878, patch 2.04): a GoldHEN pl
 
 - After a download, ask CustomMaps to reload: write any content to `/data/beatsaber/custommaps/reload` (CM_RELOAD_REQUEST). CustomMaps deletes it within a second, rescans and updates the Custom Levels list without restarting the game.
 - Name folders as on PC (`<key> (<song name> - <mapper>)`) so a library copied from a PC matches.
-- First open question: whether HTTPS to BeatSaver (api.beatsaver.com, cdn.beatsaver.com) works from a PS4 plugin, including certificate validation with the console's built-in certificates.
+- HTTPS: the console's own libSceHttp/libSceSsl (`src/https.c`) reaches every BeatSaver host with its built-in certificates (step 2). Keep `sceHttpsEnableOption` with the date checks: without it, expired certificates are accepted.
 
 ## Rules
 
