@@ -321,8 +321,8 @@ InstallStatus install_url(const char *url, const char *expected_hash, install_pr
     err[0] = 0;
     if (out)
         memset(out, 0, sizeof(*out));
-    if (!url || strncmp(url, "https://", 8) != 0 || strlen(url) >= 1024) {
-        snprintf(err, errcap, "only https:// URLs are accepted");
+    if (!url || (strncmp(url, "https://", 8) != 0 && strncmp(url, "http://", 7) != 0) || strlen(url) >= 1024) {
+        snprintf(err, errcap, "only http:// and https:// URLs are accepted");
         return INSTALL_FAILED;
     }
     if (expected_hash && expected_hash[0]) {

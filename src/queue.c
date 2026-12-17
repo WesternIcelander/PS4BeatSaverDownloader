@@ -53,9 +53,12 @@ static void lower(char *s)
             *s = (char)(*s + 32);
 }
 
-// Adds a request (under the lock). Same key / URL still unfinished: its id.
+// Adds a request (under the lock). Same key, or same URL and expected hash, still unfinished: its id.
 static int add(int is_url, const char *key_or_url, const char *want)
 {
+    char want_lc[41];
+    snprintf(want_lc, sizeof(want_lc), "%s", want ? want : "");
+    lower(want_lc);
     if (!__atomic_load_n(&g_running, __ATOMIC_ACQUIRE))
         return BEATSAVERDOWNLOADER_ERR_NOT_RUNNING;
     scePthreadMutexLock(&g_lock);
@@ -63,7 +66,7 @@ static int add(int is_url, const char *key_or_url, const char *want)
     for (int i = 0; i < MAX_REQ && !id; i++) {
         Request *r = &g_req[i];
         if (r->id && !finished(r->st.state) && r->is_url == is_url &&
-            strcmp(is_url ? r->url : r->key, key_or_url) == 0)
+            strcmp(is_url ? r->url : r->key, key_or_url) == 0 && strcmp(r->want, want_lc) == 0)
             id = r->id;
     }
     if (!id) {
@@ -75,8 +78,7 @@ static int add(int is_url, const char *key_or_url, const char *want)
             r->id = id = g_next_id++;
             r->is_url = is_url;
             snprintf(is_url ? r->url : r->key, is_url ? sizeof(r->url) : sizeof(r->key), "%s", key_or_url);
-            snprintf(r->want, sizeof(r->want), "%s", want ? want : "");
-            lower(r->want);
+            memcpy(r->want, want_lc, sizeof(r->want));
             r->st.size = sizeof(r->st);
             r->st.state = BEATSAVERDOWNLOADER_QUEUED;
             LOG("queue: #%d %s", id, key_or_url);
@@ -98,7 +100,8 @@ int queue_request_key(const char *key)
 
 int queue_request_url(const char *url, const char *hash)
 {
-    if (!url || strncmp(url, "https://", 8) != 0 || strlen(url) >= sizeof(g_req[0].url) || strchr(url, ' ') ||
+    if (!url || (strncmp(url, "https://", 8) != 0 && strncmp(url, "http://", 7) != 0) ||
+        strlen(url) >= sizeof(g_req[0].url) || strchr(url, ' ') ||
         strchr(url, '\n'))
         return BEATSAVERDOWNLOADER_ERR_ARGUMENT;
     if (hash && hash[0] && !is_hex(hash, 40, 40))
@@ -174,7 +177,7 @@ static void run(const Request *job)
         st == INSTALL_OK ? out.folder : st == INSTALL_FAILED ? err : "");
 }
 
-// The queue file: one request per line ("<key>", or "<https URL> [hash]"); read once, then deleted.
+// The queue file: one request per line ("<key>", or "<http(s) URL> [hash]"); read once, then deleted.
 static void read_queue_file(void)
 {
     int fd = bfs_open_read(QUEUE_FILE);
@@ -196,7 +199,7 @@ static void read_queue_file(void)
             line++;
         if (*line && *line != '#') {
             int id;
-            if (strncmp(line, "https://", 8) == 0) {
+            if (strncmp(line, "https://", 8) == 0 || strncmp(line, "http://", 7) == 0) {
                 char *space = strchr(line, ' ');
                 const char *hash = NULL;
                 if (space) {

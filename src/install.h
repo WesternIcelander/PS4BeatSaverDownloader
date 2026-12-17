@@ -40,7 +40,8 @@ typedef struct {
 InstallStatus install_map(const BsMap *map, install_progress_fn progress, void *ctx, InstallOut *out, char *err,
                           size_t errcap);
 
-// Installs the map in the zip at an https:// URL (any host; certificates are checked). expected_hash (40 hex digits,
+// Installs the map in the zip at an http:// or https:// URL (any host; https certificates are checked; plain http
+// allowed by Siggi, 2026-12-17). expected_hash (40 hex digits,
 // or NULL/"") must match the unzipped map's hash if given. The folder gets the PC name when the hash is a BeatSaver
 // map (looked up), else "<song name> - <mapper>" from Info.dat.
 InstallStatus install_url(const char *url, const char *expected_hash, install_progress_fn progress, void *ctx,

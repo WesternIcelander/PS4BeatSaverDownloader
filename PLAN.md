@@ -162,18 +162,20 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
    requests one at a time, in order (last 64 kept, a repeated unfinished request gets the same id). Requests come from
    - other plugins, through `src/beatsaverdownloader.h` (copy the header; exports found with
      `beatsaverdownloader_find`, API version 1): `beatsaverdownloader_request_key(key)` (the bsr id),
-     `beatsaverdownloader_request_url(url, hash)` (a zip at any https:// URL, certificate checked; optional expected
-     hash), `beatsaverdownloader_request_status(id, &status)` (state, bytes, hash, folder, error);
-   - the queue file `/data/beatsaber/beatsaverdownloader/queue` (a key, or "https-URL [hash]", per line; read, then
+     `beatsaverdownloader_request_url(url, hash)` (a zip at any http:// or https:// URL, https certificates checked;
+     optional expected hash), `beatsaverdownloader_request_status(id, &status)` (state, bytes, hash, folder, error);
+   - the queue file `/data/beatsaber/beatsaverdownloader/queue` (a key, or "http(s)-URL [hash]", per line; read, then
      deleted; checked every 2 s);
    - the BeatSaver screen (steps 7-8).
    A zip from a URL is named as on PC when its hash is a BeatSaver map (`/maps/hash/{hash}`), else
-   "<song name> - <mapper>" from Info.dat. Only https:// is accepted (Siggi's rule: certificates always checked).
+   "<song name> - <mapper>" from Info.dat. http:// and https:// are accepted (Siggi, 2026-12-17: allow plain http
+   too; https certificates are still always checked).
    Checked on the console (`request-test` trigger, which finds the exports with `beatsaverdownloader_find` as another
    plugin would): key, repeated key (same id), URL with and without hash (PC names through the lookup), already
    installed, wrong hash refused, HTTP 404, unknown key, bad arguments refused at once; queue file with two maps and a
-   junk line. CustomMaps picked up every installed map. Not yet tried on the console: the Info.dat name (a zip that
-   isn't on BeatSaver).
+   junk line. CustomMaps picked up every installed map. Plain http (second run, a zip served from the PC with its song name
+   changed): named from Info.dat ("BSD http test washing machine - KyleT"); BeatSaver's http URL followed the redirect
+   to https; a missing file failed with HTTP 404.
 6. **"Already have it" index.** Know which BeatSaver hashes are installed (from CustomMaps'
    `/data/beatsaber/custommaps/hash-cache.tsv` if present, else hash ourselves), so lists can mark them and Download
    is skipped.

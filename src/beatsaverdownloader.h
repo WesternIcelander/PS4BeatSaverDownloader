@@ -20,7 +20,7 @@ int beatsaverdownloader_api_version(void);
 typedef int (*beatsaverdownloader_api_version_fn)(void);
 
 // Errors returned instead of a request id.
-#define BEATSAVERDOWNLOADER_ERR_ARGUMENT    (-1) // not a BeatSaver key / not an https:// URL / bad hash
+#define BEATSAVERDOWNLOADER_ERR_ARGUMENT    (-1) // not a BeatSaver key / not an http(s):// URL / bad hash
 #define BEATSAVERDOWNLOADER_ERR_FULL        (-2) // too many requests waiting (64); try again later
 #define BEATSAVERDOWNLOADER_ERR_NOT_RUNNING (-3) // the plugin is idle (no CustomMaps, or no network stack)
 
@@ -30,7 +30,8 @@ typedef int (*beatsaverdownloader_api_version_fn)(void);
 int beatsaverdownloader_request_key(const char *key);
 typedef int (*beatsaverdownloader_request_key_fn)(const char *key);
 
-// Queues the map in the zip at an https:// URL (any host; the certificate is checked; at most 1023 bytes). hash: NULL
+// Queues the map in the zip at an http:// or https:// URL (any host; at most 1023 bytes; for https the certificate is
+// checked, and a plain http download can't be trusted: pass the hash when you know it). hash: NULL
 // or "", or the map's expected hash (40 hex digits, its SongCore hash / BeatSaver version hash): if given, a zip
 // whose unzipped map has another hash is refused, and nothing is downloaded when it is already installed. The folder
 // is named as on PC if the hash is a map on BeatSaver, else "<song name> - <mapper>" from the map's Info.dat.
