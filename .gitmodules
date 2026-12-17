@@ -1,0 +1,8 @@
+[submodule "external/goldhen-il2cpp-bridge"]
+	path = external/goldhen-il2cpp-bridge
+	url = ../goldhen-il2cpp-bridge.git
+	branch = main
+[submodule "external/CustomMaps"]
+	path = external/CustomMaps
+	url = ../CustomMaps.git
+	branch = main
