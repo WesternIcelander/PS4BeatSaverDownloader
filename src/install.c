@@ -17,6 +17,7 @@
 #define MAX_RECENT     512
 
 static char g_recent[MAX_RECENT][41]; // lower-case hashes installed since the game started
+static volatile char g_recent_seen[MAX_RECENT]; // CustomMaps has listed it since: its answer counts from then on
 static int g_recent_count;
 
 void install_cleanup(void)
@@ -39,10 +40,17 @@ int install_is_installed(const char *hash)
 {
     char h[41];
     lower_hash(hash, h);
-    for (int i = 0; i < g_recent_count; i++)
-        if (strcmp(g_recent[i], h) == 0)
-            return 1;
-    return g_cm.has_hash && g_cm.has_hash(h);
+    int listed = g_cm.has_hash && g_cm.has_hash(h);
+    // Installed this session but not listed by CustomMaps yet (it reloads a moment later): installed. Once CustomMaps
+    // has listed it, only CustomMaps counts, so a map deleted since (its delete button) is no longer "installed".
+    for (int i = 0; i < __atomic_load_n(&g_recent_count, __ATOMIC_ACQUIRE); i++)
+        if (strcmp(g_recent[i], h) == 0) {
+            if (listed)
+                g_recent_seen[i] = 1;
+            else if (!g_recent_seen[i])
+                return 1;
+        }
+    return listed;
 }
 
 // A folder name cut to MAX_NAME_BYTES on a UTF-8 boundary; a closing ")" (PC names) is kept.
@@ -281,8 +289,11 @@ static InstallStatus install_core(const char *what, const char *url, const char 
         snprintf(err, errcap, "can't move the map into CustomLevels");
         goto out;
     }
-    if (g_recent_count < MAX_RECENT)
-        memcpy(g_recent[g_recent_count++], hash, 41);
+    if (g_recent_count < MAX_RECENT) {
+        memcpy(g_recent[g_recent_count], hash, 41);
+        g_recent_seen[g_recent_count] = 0;
+        __atomic_store_n(&g_recent_count, g_recent_count + 1, __ATOMIC_RELEASE);
+    }
 
     // 5. Ask CustomMaps to rescan
     int reload = g_cm.request_reload();
