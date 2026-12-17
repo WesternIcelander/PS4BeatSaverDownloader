@@ -105,6 +105,7 @@
 #define RVA_SEGMENTED_SELECT          0x021FFC90 // SegmentedControl.SelectCellWithNumber(int)
 #define RVA_LEVELS_GET_LEVEL          0x00987780 // BeatmapLevelsModel.GetBeatmapLevel(string)
 #define RVA_LEVELS_GET_PACK_FOR_LEVEL 0x00987620 // BeatmapLevelsModel.GetLevelPackForLevelId(string)
+#define RVA_LEVELS_GET_PACK           0x00987700 // BeatmapLevelsModel.GetLevelPack(string packId)
 #define RVA_LEVEL_SELECTION_SETUP     0x01BFCA30 // LevelSelectionFlowCoordinator.Setup(State)
 #define RVA_MAINFLOW_MENU_DID_FINISH  0x01BFF750 // MainFlowCoordinator.HandleMainMenuViewControllerDidFinish (Solo button)
 #define RVA_TABLE_SELECT              0x019E0AB0 // TableView.SelectCellWithIdx(int, bool)
@@ -485,6 +486,8 @@ static void set_title(const char *title)
 static void *g_detail;  // its ViewController
 static uint32_t g_detail_handle;
 static void *g_d_cover, *g_d_title, *g_d_info, *g_d_status, *g_d_button, *g_d_button_text;
+static void *g_d_button2, *g_d_button2_text; // "Update", next to "Play" for a saved playlist
+static int g_two_buttons = -1;               // the layout shown
 static int g_selected = -1; // row in the list, -1: none
 static BsMap g_sel_map;      // the map shown (a copy: the list may be replaced)
 static int g_have_sel;
@@ -635,6 +638,8 @@ static void on_dismissed_for_play(void *context, const MethodInfo *method)
 
 // "Play" on an installed map: Solo with the map selected in Custom Levels (not started: the player picks the
 // characteristic and difficulty), as the level's own list would show it.
+static void open_solo(void *main_flow, void *pack, void *level);
+
 static void play_selected(void)
 {
     void *main_flow = g_cm.menu_flow_coordinator();
@@ -657,6 +662,13 @@ static void play_selected(void)
         snprintf(g_last_status, sizeof(g_last_status), "-");
         return;
     }
+    LOG("ui: play %s (%s)", g_sel_map.key, level_id);
+    open_solo(main_flow, pack, level);
+}
+
+// Closes our screen and opens Solo on the Custom Levels tab with this pack, and this level selected (or none).
+static void open_solo(void *main_flow, void *pack, void *level)
+{
     // LevelSelectionFlowCoordinator.State is nested: its class comes from the field Setup stores it in.
     static Il2CppClass *state_k;
     if (!state_k) {
@@ -672,11 +684,11 @@ static void play_selected(void)
     AT(state, STATE_CATEGORY_HAS, uint8_t) = 1;
     AT(state, STATE_CATEGORY_VALUE, int32_t) = LEVEL_CATEGORY_CUSTOM;
     set_ref(state, STATE_PACK, pack);
-    set_ref(state, STATE_LEVEL, level);
+    if (level)
+        set_ref(state, STATE_LEVEL, level);
     void *sargs[1] = {state};
     call("LevelSelectionFlowCoordinator.Setup", M("", "LevelSelectionFlowCoordinator", RVA_LEVEL_SELECTION_SETUP),
          AT(main_flow, MAINFLOW_SOLO, void *), sargs);
-    LOG("ui: play %s (%s)", g_sel_map.key, level_id);
     if (g_keyboard_manager)
         call("UIKeyboardManager.CloseKeyboard", M("", "UIKeyboardManager", RVA_KEYBOARD_MANAGER_CLOSE), g_keyboard_manager, NULL);
     int32_t direction = 0;
@@ -684,6 +696,71 @@ static void play_selected(void)
     Il2CppObject *done = bridge_new_delegate(bridge_find_class(NULL, "System", "Action"), (void *)on_dismissed_for_play, NULL);
     void *dargs[4] = {g_flow, &direction, done, &no};
     call("FlowCoordinator.DismissFlowCoordinator", M("HMUI", "FlowCoordinator", RVA_FLOW_DISMISS), main_flow, dargs);
+}
+
+// The saved playlist's pack in Custom Levels (CustomMaps: "custom_levelpack_Playlist_" + its path under Playlists).
+static void play_playlist(void)
+{
+    void *main_flow = g_cm.menu_flow_coordinator();
+    if (!main_flow)
+        return;
+    const BsPlaylist *p = &g_sel_pl;
+    char path[300], pack_id[340];
+    UiPlRequest *r = pl_request_for(p->id);
+    BeatSaverDownloaderPlaylistStatus st;
+    st.size = sizeof(st);
+    if (r && playlist_status(r->id, &st) == 0 && st.file[0]) // the name it was saved under (its own title)
+        snprintf(path, sizeof(path), "%s", st.file);
+    else
+        playlist_path(p->download_url, p->name, path, sizeof(path));
+    const char *rel = strncmp(path, PLAYLISTS_DIR "/", sizeof(PLAYLISTS_DIR)) == 0 ? path + sizeof(PLAYLISTS_DIR) : path;
+    snprintf(pack_id, sizeof(pack_id), "custom_levelpack_Playlist_%s", rel);
+    void *model = AT(main_flow, MAINFLOW_LEVELS_MODEL, void *);
+    void *args[1] = {il2cpp.string_new(pack_id)};
+    void *pack = model ? call("BeatmapLevelsModel.GetLevelPack", M("", "BeatmapLevelsModel", RVA_LEVELS_GET_PACK), model, args)
+                       : NULL;
+    if (!pack) {
+        LOG("ui: play playlist: no pack \"%s\"", pack_id);
+        set_text(g_d_status, "Not in Custom Levels yet: try again in a moment");
+        snprintf(g_last_status, sizeof(g_last_status), "-");
+        return;
+    }
+    LOG("ui: play playlist %d (%s)", p->id, pack_id);
+    open_solo(main_flow, pack, NULL);
+}
+
+static int pl_running(void)
+{
+    UiPlRequest *r = pl_request_for(g_sel_pl.id);
+    BeatSaverDownloaderPlaylistStatus st;
+    st.size = sizeof(st);
+    return r && playlist_status(r->id, &st) == 0 && st.state < BEATSAVERDOWNLOADER_INSTALLED;
+}
+
+static void pl_download(void)
+{
+    const BsPlaylist *p = &g_sel_pl;
+    UiPlRequest *r = pl_request_for(p->id);
+    g_pl_armed = 0;
+    int id = playlist_request(p->download_url);
+    LOG("ui: download playlist %d (%s) -> request %d", p->id, p->name, id);
+    if (id > 0) {
+        if (!r)
+            r = g_ui_pl_count < 8 ? &g_ui_pl[g_ui_pl_count++] : &g_ui_pl[g_ui_pl_next++ % 8];
+        r->pl_id = p->id;
+        r->id = id;
+        r->last_state = -1;
+    }
+    update_status();
+}
+
+// The second button (a saved playlist): fetch it again and get the maps it is missing.
+static void on_update(void *context, const MethodInfo *method)
+{
+    (void)context;
+    (void)method;
+    if (g_have_sel && g_sel_is_pl && !pl_running())
+        pl_download();
 }
 
 static void pl_button(void)
@@ -697,22 +774,16 @@ static void pl_button(void)
         update_status();
         return;
     }
-    if (!g_sel_pl_saved && p->maps > PL_ASK_ABOVE && g_pl_armed != p->id) {
+    if (g_sel_pl_saved) {
+        play_playlist();
+        return;
+    }
+    if (p->maps > PL_ASK_ABOVE && g_pl_armed != p->id) {
         g_pl_armed = p->id; // a big one: the status line asks, the next press starts it
         update_status();
         return;
     }
-    g_pl_armed = 0;
-    int id = playlist_request(p->download_url);
-    LOG("ui: download playlist %d (%s) -> request %d", p->id, p->name, id);
-    if (id > 0) {
-        if (!r)
-            r = g_ui_pl_count < 8 ? &g_ui_pl[g_ui_pl_count++] : &g_ui_pl[g_ui_pl_next++ % 8];
-        r->pl_id = p->id;
-        r->id = id;
-        r->last_state = -1;
-    }
-    update_status();
+    pl_download();
 }
 
 static void on_download(void *context, const MethodInfo *method)
@@ -754,6 +825,27 @@ static void on_download(void *context, const MethodInfo *method)
         }
     }
     update_status();
+}
+
+// A copy of the Practice button (inactive until a selection).
+static void make_button(void *parent_t, void *practice, const char *name, void *on_click, void **button, void **text)
+{
+    void *bgo = instantiate(game_object(practice), parent_t);
+    set_name(bgo, name);
+    destroy_in_children(bgo, type_of("BGLib.Polyglot", "LocalizedTextMeshProUGUI"));
+    destroy_in_children(bgo, type_of("", "LocalizedHoverHint"));
+    destroy_in_children(bgo, type_of("HMUI", "HoverHint"));
+    place(bgo, 0.30f, 0.00f, 0.70f, 0.10f);
+    *button = get_component(bgo, type_of("UnityEngine.UI", "Button"));
+    void *targs[1] = {type_of("TMPro", "TMP_Text")};
+    *text = call("GetComponentInChildren", M("UnityEngine", "GameObject", RVA_GO_GET_COMPONENT_CHILD), bgo, targs);
+    void *event = *button ? call("Button.onClick", N("UnityEngine.UI", "Button", "get_onClick", 0), *button, NULL) : NULL;
+    Il2CppObject *action = bridge_new_delegate(bridge_find_class(NULL, "UnityEngine.Events", "UnityAction"), on_click, NULL);
+    if (event && action) {
+        void *largs[1] = {action};
+        call("UnityEvent.AddListener", N("UnityEngine.Events", "UnityEvent", "AddListener", 1), event, largs);
+    }
+    set_active(bgo, 0);
 }
 
 static int build_detail(void *options, void *level_table)
@@ -808,23 +900,9 @@ static int build_detail(void *options, void *level_table)
 
     void *practice = find_button("PracticeButton");
     if (practice) {
-        void *bgo = instantiate(game_object(practice), t);
-        set_name(bgo, "DownloadButton");
-        destroy_in_children(bgo, type_of("BGLib.Polyglot", "LocalizedTextMeshProUGUI"));
-        destroy_in_children(bgo, type_of("", "LocalizedHoverHint"));
-        destroy_in_children(bgo, type_of("HMUI", "HoverHint"));
-        place(bgo, 0.30f, 0.00f, 0.70f, 0.10f);
-        g_d_button = get_component(bgo, type_of("UnityEngine.UI", "Button"));
-        void *targs[1] = {type_of("TMPro", "TMP_Text")};
-        g_d_button_text = call("GetComponentInChildren", M("UnityEngine", "GameObject", RVA_GO_GET_COMPONENT_CHILD), bgo, targs);
-        void *event = g_d_button ? call("Button.onClick", N("UnityEngine.UI", "Button", "get_onClick", 0), g_d_button, NULL) : NULL;
-        Il2CppObject *action = bridge_new_delegate(bridge_find_class(NULL, "UnityEngine.Events", "UnityAction"),
-                                                   (void *)on_download, NULL);
-        if (event && action) {
-            void *largs[1] = {action};
-            call("UnityEvent.AddListener", N("UnityEngine.Events", "UnityEvent", "AddListener", 1), event, largs);
-        }
-        set_active(bgo, 0); // shown once a map is selected
+        make_button(t, practice, "DownloadButton", (void *)on_download, &g_d_button, &g_d_button_text);
+        make_button(t, practice, "UpdateButton", (void *)on_update, &g_d_button2, &g_d_button2_text);
+        set_text(g_d_button2_text, "Update");
     } else {
         LOG("ui: detail: no PracticeButton to copy");
     }
@@ -988,6 +1066,9 @@ static void detail_clear(void)
     g_last_status[0] = 0;
     if (g_d_button)
         set_active(game_object(g_d_button), 0);
+    if (g_d_button2)
+        set_active(game_object(g_d_button2), 0);
+    g_two_buttons = -1;
 }
 
 // Button and status line for the selected map (main thread; also from the frame hook).
@@ -1000,7 +1081,7 @@ static void pl_status(char *status, size_t scap, char *label, size_t lcap)
     BeatSaverDownloaderPlaylistStatus st;
     st.size = sizeof(st);
     int have = r && playlist_status(r->id, &st) == 0;
-    snprintf(label, lcap, "%s", g_sel_pl_saved ? "Update" : "Download");
+    snprintf(label, lcap, "%s", g_sel_pl_saved ? "Play" : "Download");
     if (have && st.state < BEATSAVERDOWNLOADER_INSTALLED) {
         snprintf(label, lcap, "Cancel");
         if (st.state == BEATSAVERDOWNLOADER_QUEUED)
@@ -1021,7 +1102,8 @@ static void pl_status(char *status, size_t scap, char *label, size_t lcap)
             snprintf(status + n, scap - n, ", %d not custom maps", st.skipped);
     } else if (have && st.state == BEATSAVERDOWNLOADER_FAILED) {
         snprintf(status, scap, "<color=#ff8a5a>%s</color>", st.error);
-        snprintf(label, lcap, "Retry");
+        if (!g_sel_pl_saved)
+            snprintf(label, lcap, "Retry");
     } else if (have && st.state == BEATSAVERDOWNLOADER_CANCELLED) {
         snprintf(status, scap, "Cancelled after %d of %d maps", st.done, st.maps);
     } else if (g_pl_armed == p->id) {
@@ -1083,6 +1165,13 @@ static void update_status(void)
                 snprintf(status, sizeof(status), "Asking BeatSaver");
             }
         }
+    }
+    int two = g_sel_is_pl && g_sel_pl_saved && !pl_running(); // Play + Update
+    if (g_d_button2 && two != g_two_buttons) {
+        place(game_object(g_d_button), two ? 0.52f : 0.30f, 0.00f, two ? 0.90f : 0.70f, 0.10f);
+        place(game_object(g_d_button2), 0.10f, 0.00f, 0.48f, 0.10f);
+        set_active(game_object(g_d_button2), two);
+        g_two_buttons = two;
     }
     if (strcmp(status, g_last_status) != 0) {
         set_text(g_d_status, status);
@@ -1397,6 +1486,8 @@ static void forget_screen(void)
     if (g_detail_handle)
         il2cpp.gchandle_free(g_detail_handle);
     g_detail = g_d_cover = g_d_title = g_d_info = g_d_status = g_d_button = g_d_button_text = NULL;
+    g_d_button2 = g_d_button2_text = NULL;
+    g_two_buttons = -1;
     g_detail_handle = 0;
     g_selected = -1;
     g_last_status[0] = g_last_label[0] = 0;
