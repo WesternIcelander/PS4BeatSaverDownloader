@@ -12,6 +12,7 @@
 #include "https.h"
 #include "install.h"
 #include "log.h"
+#include "queue.h"
 #include "selftest.h"
 #include "ui.h"
 
@@ -39,7 +40,8 @@ static void *attr_entry main_thread(void *arg)
     int have_bridge = bridge_start(120 * 1000, on_runtime_ready);
     // Plugins load in plugins.ini order: give CustomMaps time to load before looking for it.
     int have_cm = cmapi_load(30 * 1000);
-    if (https_init(BSD_USER_AGENT) != 0)
+    int have_https = https_init(BSD_USER_AGENT) == 0;
+    if (!have_https)
         LOG("HTTPS unavailable");
 
     selftest_run_if_requested(); // step 2: the HTTPS check, only on request; runs with or without CustomMaps
@@ -47,6 +49,9 @@ static void *attr_entry main_thread(void *arg)
         install_cleanup();
         selftest_api_if_requested();     // step 3: the API client, only on request
         selftest_install_if_requested(); // step 4: download and install, only on request
+        if (have_https)
+            queue_start(); // step 5: requests from other plugins, the screen and the queue file
+        selftest_requests_if_requested(); // step 5: the exported interface, only on request
         if (have_bridge && bridge_wait_ready(120 * 1000)) {
             LOG("game hooks: %d failed", g_hooks_failed);
             if (g_hooks_failed == 0)

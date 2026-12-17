@@ -14,6 +14,7 @@
 #include "cmapi.h"
 #include "https.h"
 #include "install.h"
+#include "beatsaverdownloader.h"
 #include "log.h"
 
 #define DATA_DIR     "/data/beatsaber/beatsaverdownloader"
@@ -250,7 +251,8 @@ void selftest_install_if_requested(void)
     text[n > 0 ? n : 0] = 0;
     LOG("install test: %s found", INSTALL_TRIGGER_PATH);
     static BsMap map;
-    char err[200], folder[256];
+    char err[200];
+    InstallOut io;
     for (char *line = text; line && *line;) {
         char *next = strchr(line, '\n');
         if (next)
@@ -262,9 +264,9 @@ void selftest_install_if_requested(void)
             if (bs_get_map(line, &map, err, sizeof(err)) != 0) {
                 LOG("install test %s: lookup failed: %s", line, err);
             } else {
-                InstallStatus st = install_map(&map, install_progress, NULL, folder, sizeof(folder), err, sizeof(err));
+                InstallStatus st = install_map(&map, install_progress, NULL, &io, err, sizeof(err));
                 LOG("install test %s: %s%s%s", line, st == INSTALL_OK ? "installed as " : st == INSTALL_ALREADY ?
-                    "already installed" : "FAILED: ", st == INSTALL_OK ? folder : "", st == INSTALL_FAILED ? err : "");
+                    "already installed" : "FAILED: ", st == INSTALL_OK ? io.folder : "", st == INSTALL_FAILED ? err : "");
                 if (st == INSTALL_OK) {
                     // CustomMaps checks the reload request once a second, then rescans.
                     int found = 0;
@@ -277,4 +279,84 @@ void selftest_install_if_requested(void)
         line = next;
     }
     LOG("install test: done");
+}
+
+// ---- Step 5: the queue through the exported interface ---------------------------------------------------------
+
+#define REQUEST_TRIGGER_PATH DATA_DIR "/request-test"
+
+// Uses the exports exactly as another plugin would: found with beatsaverdownloader_find. The trigger file lists one
+// request per line: "key <key>" or "url <https URL> [hash]"; each is requested, then all are followed to the end.
+void selftest_requests_if_requested(void)
+{
+    static char text[4096];
+    int fd = sceKernelOpen(REQUEST_TRIGGER_PATH, 0, 0);
+    if (fd < 0)
+        return;
+    int64_t n = sceKernelRead(fd, text, sizeof(text) - 1);
+    sceKernelClose(fd);
+    text[n > 0 ? n : 0] = 0;
+    LOG("request test: %s found", REQUEST_TRIGGER_PATH);
+    beatsaverdownloader_api_version_fn version = beatsaverdownloader_find("beatsaverdownloader_api_version");
+    beatsaverdownloader_request_key_fn req_key = beatsaverdownloader_find("beatsaverdownloader_request_key");
+    beatsaverdownloader_request_url_fn req_url = beatsaverdownloader_find("beatsaverdownloader_request_url");
+    beatsaverdownloader_request_status_fn status = beatsaverdownloader_find("beatsaverdownloader_request_status");
+    if (!version || !req_key || !req_url || !status) {
+        LOG("request test: FAIL: exports not found (%p %p %p %p)", version, req_key, req_url, status);
+        return;
+    }
+    LOG("request test: API version %d", version());
+    int ids[32], count = 0;
+    for (char *line = text; line && *line && count < 32;) {
+        char *next = strchr(line, '\n');
+        if (next)
+            *next++ = 0;
+        size_t len = strlen(line);
+        while (len && (line[len - 1] == '\r' || line[len - 1] == ' '))
+            line[--len] = 0;
+        int id = 0;
+        if (strncmp(line, "key ", 4) == 0) {
+            id = req_key(line + 4);
+        } else if (strncmp(line, "url ", 4) == 0) {
+            char *url = line + 4, *hash = strchr(url, ' ');
+            if (hash)
+                *hash++ = 0;
+            id = req_url(url, hash);
+        }
+        if (len)
+            LOG("request test: \"%s\" -> %d", line, id);
+        if (id > 0)
+            ids[count++] = id;
+        line = next;
+    }
+    static const char *names[] = {"queued", "looking up", "downloading", "unzipping", "checking", "INSTALLED",
+                                  "ALREADY INSTALLED", "FAILED"};
+    for (int i = 0; i < count; i++) {
+        BeatSaverDownloaderStatus st;
+        int last = -1;
+        for (int t = 0; t < 1200; t++) { // 2 minutes each at most
+            st.size = sizeof(st);
+            if (status(ids[i], &st) != 0) {
+                LOG("request test: #%d unknown", ids[i]);
+                break;
+            }
+            if (st.state != last) {
+                LOG("request test: #%d %s %llu/%llu", ids[i], names[st.state & 7], (unsigned long long)st.done,
+                    (unsigned long long)st.total);
+                last = st.state;
+            }
+            if (st.state >= BEATSAVERDOWNLOADER_INSTALLED)
+                break;
+            sceKernelUsleep(100 * 1000);
+        }
+        LOG("request test: #%d done: %s hash=%s folder=\"%s\" error=\"%s\"", ids[i], names[st.state & 7], st.hash,
+            st.folder, st.error);
+        if (st.state == BEATSAVERDOWNLOADER_INSTALLED) {
+            int found = 0;
+            for (int w = 0; w < 60 && !(found = g_cm.has_hash(st.hash)); w++)
+                sceKernelUsleep(500 * 1000);
+            LOG("    CustomMaps %s it", found ? "has" : "does NOT have");
+        }
+    }
+    LOG("request test: done");
 }

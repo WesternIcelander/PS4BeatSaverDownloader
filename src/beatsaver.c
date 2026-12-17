@@ -142,19 +142,25 @@ int bs_parse_page_json(const char *text, size_t len, BsPage *page, char *err, si
     return rc;
 }
 
+size_t bs_sanitize_name(const char *raw, char *out, size_t cap)
+{
+    // .NET Path.GetInvalidFileNameChars() + GetInvalidPathChars() on Windows: removed, not replaced.
+    char tmp[1024];
+    size_t n = 0;
+    for (const char *p = raw; *p && n + 1 < sizeof(tmp); p++) {
+        unsigned char c = (unsigned char)*p;
+        if (c < 0x20 || strchr("\"<>|:*?\\/", c))
+            continue;
+        tmp[n++] = (char)c;
+    }
+    tmp[n] = 0;
+    copy_utf8(out, cap, tmp);
+    return strlen(out);
+}
+
 size_t bs_folder_name(const BsMap *map, char *out, size_t cap)
 {
     char raw[sizeof(map->key) + sizeof(map->song_name) + sizeof(map->mapper) + 8];
     snprintf(raw, sizeof(raw), "%s (%s - %s)", map->key, map->song_name, map->mapper);
-    // .NET Path.GetInvalidFileNameChars() + GetInvalidPathChars() on Windows: removed, not replaced.
-    size_t n = 0;
-    for (const char *p = raw; *p; p++) {
-        unsigned char c = (unsigned char)*p;
-        if (c < 0x20 || strchr("\"<>|:*?\\/", c))
-            continue;
-        raw[n++] = (char)c;
-    }
-    raw[n] = 0;
-    copy_utf8(out, cap, raw);
-    return strlen(out);
+    return bs_sanitize_name(raw, out, cap);
 }

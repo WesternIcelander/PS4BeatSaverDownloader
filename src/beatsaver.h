@@ -57,8 +57,12 @@ int bs_parse_page_json(const char *text, size_t len, BsPage *page, char *err, si
 // The folder name BeatSaverDownloader on PC uses: "<key> (<songName> - <levelAuthorName>)" with the characters
 // Windows forbids in file names removed. Returns the length (truncated to fit `cap`, on a UTF-8 boundary).
 size_t bs_folder_name(const BsMap *map, char *out, size_t cap);
+// Removes the characters Windows forbids in file names (as PC BeatSaverDownloader); cut on a UTF-8 boundary.
+size_t bs_sanitize_name(const char *raw, char *out, size_t cap);
 
 // Requests (beatsaver_net.c). Blocking, plugin threads only. 0 on success; *err says why not.
 int bs_get_map(const char *key, BsMap *map, char *err, size_t errcap);
+// The map that has a version with this hash (40 hex digits), e.g. to name a zip that came from elsewhere.
+int bs_get_map_by_hash(const char *hash, BsMap *map, char *err, size_t errcap);
 int bs_get_latest(const char *before, BsPage *page, char *err, size_t errcap); // before: NULL or an `uploaded`
 int bs_search(const char *query, int page_index, BsPage *page, char *err, size_t errcap);

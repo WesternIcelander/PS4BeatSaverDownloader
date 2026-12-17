@@ -98,6 +98,19 @@ int bs_get_map(const char *key, BsMap *map, char *err, size_t errcap)
     return rc;
 }
 
+int bs_get_map_by_hash(const char *hash, BsMap *map, char *err, size_t errcap)
+{
+    char enc[64], url[160];
+    url_encode(hash, enc, sizeof(enc));
+    snprintf(url, sizeof(url), API_BASE "/maps/hash/%s", enc);
+    Buffer b;
+    if (api_get(url, &b, err, errcap) != 0)
+        return -1;
+    int rc = bs_parse_map_json(b.data, b.len, map, err, errcap);
+    free(b.data);
+    return rc;
+}
+
 static int get_page(const char *url, BsPage *page, char *err, size_t errcap)
 {
     Buffer b;

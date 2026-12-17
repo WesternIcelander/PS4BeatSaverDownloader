@@ -31,6 +31,17 @@ void install_cleanup(void);
 // 1 if the map's hash is in CustomMaps' library or was installed by this plugin since the game started.
 int install_is_installed(const char *hash);
 
-// Installs one map. On success, folder (if not NULL) gets the folder name it was installed as.
-InstallStatus install_map(const BsMap *map, install_progress_fn progress, void *ctx, char *folder, size_t folder_cap,
-                          char *err, size_t errcap);
+typedef struct {
+    char folder[256]; // the folder in CustomLevels it was installed as (INSTALL_OK)
+    char hash[41];    // the map's hash, lower case, once known
+} InstallOut;
+
+// Installs a BeatSaver map. out may be NULL.
+InstallStatus install_map(const BsMap *map, install_progress_fn progress, void *ctx, InstallOut *out, char *err,
+                          size_t errcap);
+
+// Installs the map in the zip at an https:// URL (any host; certificates are checked). expected_hash (40 hex digits,
+// or NULL/"") must match the unzipped map's hash if given. The folder gets the PC name when the hash is a BeatSaver
+// map (looked up), else "<song name> - <mapper>" from Info.dat.
+InstallStatus install_url(const char *url, const char *expected_hash, install_progress_fn progress, void *ctx,
+                          InstallOut *out, char *err, size_t errcap);
