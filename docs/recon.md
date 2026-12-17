@@ -48,3 +48,26 @@ step 2. Default checks are server verify, host name (CN) and known CA, but **not
 
 **Extra roots (step 2b):** `sceHttpsLoadCert(httpCtx, count, const SslPem *list[], NULL, NULL)` with PEM text
 (`ptr`, `size` without the NUL) adds trust anchors to that HTTP context only; the console's own store still applies.
+
+## Older firmware (researched 2026-12-17, Siggi's question about 5.05)
+
+- **Roots:** Let's Encrypt's compatibility page lists PS4 as trusting ISRG Root X1 from system software **8.00**.
+  Older reports (2017, 5.00 beta) say the PS4 trusted Let's Encrypt only through DST Root CA X3, whose cross-sign
+  expired in September 2021. So **5.05 most likely lacks ISRG Root X1**: the bundled roots (step 2b) are needed there.
+- **ECDSA:** no source says what 5.05's libSceSsl (Mocana NanoSSL, judging by its `CA_MGMT_` / `CERT_STORE_`
+  exports) negotiates. Sony's current Web Content Guidelines (12.00) list ECDHE-ECDSA suites for the browser; a 2015
+  capture of PS4 traffic showed TLS 1.0 with RSA key exchange, but that was the server's choice and says nothing
+  about client support. FW 9.00 handles ECDSA P-384 (step 2: api.beatsaver.com works).
+- **What BeatSaver offers a client without ECDSA** (openssl offering only RSA signatures / RSA suites):
+
+  | Host | Use | RSA fallback |
+  |---|---|---|
+  | api.beatsaver.com | API | **none**: ECDSA P-384 only (Let's Encrypt YE2), handshake failure |
+  | cdn.beatsaver.com | avatars | **none**: ECDSA P-384 only |
+  | r2cdn.beatsaver.com | map zips | yes: RSA 2048, Google WR1 → GTS Root R1 → GlobalSign Root CA; even TLS 1.2 + RSA key exchange |
+  | cfcdn.beatsaver.com | covers, previews | **none**: ECDSA P-256 only |
+
+  So on a firmware without ECDSA (or without P-384) the API can't be reached however many roots we add; only a TLS
+  library in the plugin would help (Decision 6 allows it). Zip downloads would still work.
+- GlobalSign Root CA expires 2028-01-28; after that the Google chains need GTS Root R1/R4 directly, so both are
+  bundled.

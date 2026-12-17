@@ -105,7 +105,7 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
    - CustomMaps is found with `custommaps_find` from a plugin thread 1 s after load. Not checked yet: running without
      CustomMaps and without network (step 10).
 2b. ✅ **Own root certificates** (Siggi, 2026-12-17: firmware older than 9.00, e.g. 5.05, may lack the Let's Encrypt
-    roots; no such console here). The plugin adds ISRG Root X1/X2, GlobalSign Root CA and GTS Root R4
+    roots; no such console here). The plugin adds ISRG Root X1/X2, GlobalSign Root CA and GTS Root R1/R4
     (`assets/roots/`, embedded by `tools/make-roots.js`) plus any `*.pem` in
     `/data/beatsaber/beatsaverdownloader/certs/` to its own HTTP context with `sceHttpsLoadCert` (not the system's
     or the game's). Tested with a self-signed stand-in: `tools/make-test-ca.sh` makes an RSA and an ECDSA chain (root
@@ -149,7 +149,11 @@ a "more by this mapper" link, one-click from BeatSaver's site (no: needs a PC-si
    the first UI small (step 7) and get the headless path (step 5) working first.
 3. **Plugin heap.** Zips can be tens of MB: stream download and inflate to files, never hold a whole zip in memory.
 4. **Writing while CustomMaps scans.** Mitigated by the `.partial` folder + rename.
-5. **Licences.** Any inflate / TLS code we bundle must be MIT/BSD/zlib/Apache-compatible with this repo's licence.
+5. **Older firmware.** 5.05 most likely lacks ISRG Root X1 (Let's Encrypt lists PS4 support from 8.00), which the
+   bundled roots fix. Whether its TLS stack does ECDSA is unknown, and api.beatsaver.com offers *only* ECDSA P-384
+   (no RSA fallback; r2cdn zips do have one). If an old-firmware user reports handshake failures, the fix is a
+   TLS library in the plugin (Decision 6). Details: `docs/recon.md`, "Older firmware".
+6. **Licences.** Any inflate / TLS code we bundle must be MIT/BSD/zlib/Apache-compatible with this repo's licence.
 
 ## Decisions
 
