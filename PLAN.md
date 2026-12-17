@@ -6,7 +6,7 @@ A GoldHEN plugin (`beatsaverdownloader.prx`) that searches BeatSaver from inside
 `/data/beatsaber/CustomLevels/<key> (<song name> - <mapper>)/`, like BeatSaverDownloader on PC. After a download it
 writes `/data/beatsaber/custommaps/reload`, and CustomMaps shows the new map without a restart.
 
-It is separate from CustomMaps (decision of Siggi, 2026-12-17; `../CustomMaps/PLAN.md` step 14.4): the network code,
+It is separate from CustomMaps (decision of Siggi, 2026-12-17; `../CustomMaps/PLAN.md` step 15): the network code,
 unzip and UI can't break map loading, and CustomMaps never touches the network.
 
 **CustomMaps is a dependency** (Siggi, 2026-12-17): anyone modding Beat Saber on PS4 has it. The downloader uses its
