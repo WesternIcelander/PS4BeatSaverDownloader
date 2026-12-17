@@ -13,6 +13,7 @@
 #include "beatsaver.h"
 #include "cmapi.h"
 #include "https.h"
+#include "install.h"
 #include "log.h"
 
 #define DATA_DIR     "/data/beatsaber/beatsaverdownloader"
@@ -221,4 +222,59 @@ void selftest_api_if_requested(void)
         log_page(what, rc, &page, err, (sceKernelGetProcessTime() - t) / 1000);
     }
     LOG("api test: done");
+}
+
+// ---- Step 4: download and install --------------------------------------------------------------------------------
+
+#define INSTALL_TRIGGER_PATH DATA_DIR "/install-test"
+
+static void install_progress(void *ctx, InstallPhase phase, uint64_t done, uint64_t total)
+{
+    static const char *const names[] = {"downloading", "unzipping", "checking", "done"};
+    static uint64_t last;
+    if (phase != INSTALL_DOWNLOADING || done == 0 || done - last >= 1024 * 1024) {
+        last = done;
+        LOG("    progress: %s %llu / %llu", names[phase], (unsigned long long)done, (unsigned long long)total);
+    }
+}
+
+// The trigger file lists BeatSaver keys, one per line; each is looked up and installed.
+void selftest_install_if_requested(void)
+{
+    static char text[1024];
+    int fd = sceKernelOpen(INSTALL_TRIGGER_PATH, 0, 0);
+    if (fd < 0)
+        return;
+    int64_t n = sceKernelRead(fd, text, sizeof(text) - 1);
+    sceKernelClose(fd);
+    text[n > 0 ? n : 0] = 0;
+    LOG("install test: %s found", INSTALL_TRIGGER_PATH);
+    static BsMap map;
+    char err[200], folder[256];
+    for (char *line = text; line && *line;) {
+        char *next = strchr(line, '\n');
+        if (next)
+            *next++ = 0;
+        size_t len = strlen(line);
+        while (len && (line[len - 1] == '\r' || line[len - 1] == ' '))
+            line[--len] = 0;
+        if (len) {
+            if (bs_get_map(line, &map, err, sizeof(err)) != 0) {
+                LOG("install test %s: lookup failed: %s", line, err);
+            } else {
+                InstallStatus st = install_map(&map, install_progress, NULL, folder, sizeof(folder), err, sizeof(err));
+                LOG("install test %s: %s%s%s", line, st == INSTALL_OK ? "installed as " : st == INSTALL_ALREADY ?
+                    "already installed" : "FAILED: ", st == INSTALL_OK ? folder : "", st == INSTALL_FAILED ? err : "");
+                if (st == INSTALL_OK) {
+                    // CustomMaps checks the reload request once a second, then rescans.
+                    int found = 0;
+                    for (int i = 0; i < 20 && !(found = g_cm.has_hash(map.hash)); i++)
+                        sceKernelUsleep(500 * 1000);
+                    LOG("    CustomMaps %s it", found ? "has" : "does NOT have");
+                }
+            }
+        }
+        line = next;
+    }
+    LOG("install test: done");
 }

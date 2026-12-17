@@ -25,5 +25,6 @@ typedef int (*https_sink)(void *ctx, const void *data, size_t size);
 // Once per process. Returns 0 on success.
 int https_init(const char *user_agent);
 
-// GET url into sink (may be NULL to discard). Fills *res and returns res->rc.
+// GET url into sink (may be NULL to discard). Fills *res and returns res->rc. status, has_length and length are set
+// before the first sink call, so a sink holding a pointer to *res can report progress.
 int https_get(const char *url, https_sink sink, void *ctx, HttpsResult *res);

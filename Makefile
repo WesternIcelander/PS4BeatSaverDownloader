@@ -13,7 +13,7 @@ GH_SDK      := $(GOLDHEN_SDK)
 INTDIR      := build
 BINDIR      := bin
 
-CFILES      := $(wildcard src/*.c)
+CFILES      := $(wildcard src/*.c) third_party/miniz/miniz_tinfl.c
 SHARED_C    := $(wildcard $(SHARED)/bridge/*.c)
 OBJS        := $(patsubst %.c,$(INTDIR)/%.o,$(CFILES)) \
                $(patsubst $(SHARED)/%.c,$(INTDIR)/shared/%.o,$(SHARED_C))
@@ -26,11 +26,14 @@ DEBUG ?= 0
 
 CFLAGS := --target=x86_64-pc-freebsd12-elf -fPIC -funwind-tables -c -O2 -Wall -Wextra -Wno-unused-parameter \
           -fcolor-diagnostics -MMD -MP \
-          -isysroot $(TOOLCHAIN) -isystem $(TOOLCHAIN)/include -I$(GH_SDK)/include -Isrc -I$(SHARED) \
+          -isysroot $(TOOLCHAIN) -isystem $(TOOLCHAIN)/include -I$(GH_SDK)/include -Isrc -Ithird_party/miniz -I$(SHARED) \
           -Iexternal/CustomMaps/src -DBSD_DEBUG=$(DEBUG) -DBSD_VERSION=$(VERSION) -DBSD_GIT_REV=\"$(GIT_REV)\"
 LIBS    := -lSceLibcInternal -lGoldHEN_Hook -lkernel -lSceSysmodule -lSceNet -lSceSsl -lSceHttp -lm
 LDFLAGS := -m elf_x86_64 -pie --script $(TOOLCHAIN)/link.x -e _init --eh-frame-hdr \
            -L$(TOOLCHAIN)/lib -L$(GH_SDK) $(LIBS)
+
+# miniz: no assert (__assert_fail is missing on the PS4), no stdio or time.
+$(INTDIR)/third_party/miniz/miniz_tinfl.o: CFLAGS += -DNDEBUG -DMINIZ_NO_STDIO -DMINIZ_NO_TIME
 
 .PHONY: all clean
 .DEFAULT_GOAL := all

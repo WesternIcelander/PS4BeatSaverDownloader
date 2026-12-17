@@ -9,6 +9,7 @@
 
 #include "cmapi.h"
 #include "https.h"
+#include "install.h"
 #include "log.h"
 #include "selftest.h"
 
@@ -33,8 +34,11 @@ static void *attr_entry main_thread(void *arg)
         LOG("HTTPS unavailable");
 
     selftest_run_if_requested(); // step 2: the HTTPS check, only on request; runs with or without CustomMaps
-    if (have_cm)
-        selftest_api_if_requested(); // step 3: the API client, only on request
+    if (have_cm) {
+        install_cleanup();
+        selftest_api_if_requested();     // step 3: the API client, only on request
+        selftest_install_if_requested(); // step 4: download and install, only on request
+    }
 
     if (!have_cm)
         LOG("CustomMaps (API version 1 or later) is required: staying idle");

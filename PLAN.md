@@ -20,7 +20,7 @@ Without CustomMaps the plugin logs that and stays idle.
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
 | HTTPS | ✅ Steps 2/2b: the console's own libSceHttp/libSceSsl reaches every BeatSaver host, certificates validated; the plugin adds its own roots for older firmware |
-| Plugin code | ✅ Step 3: BeatSaver API client (map by key, latest, search) on the console, parser host-tested. Step 1 partly done (UI recon still open). Next: step 4 |
+| Plugin code | ✅ Step 4: download, unzip, check and install a map, on the console. Step 1 partly done (UI recon open). Next: step 5 |
 
 ## Environment
 
@@ -133,12 +133,26 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
      installed map (1021b; 459d5 showed up installed in a search too) and 0 for others, **but only once CustomMaps
      has built its level pack** (~15 s after start; reported to the CustomMaps agent). Fine for the UI, which opens
      from the main menu later.
-4. **Download, unzip, install.** Folder names over 255 bytes (the file system's limit) must be cut, on a UTF-8
-   boundary, keeping the closing `)`. Download to a temp file; native inflate; reject absolute paths, `..`, and files outside
-   the map folder; cap total size; unzip into a hidden `.partial` folder and rename to the PC name when complete, so
-   CustomMaps never sees half a map. Verify the SongCore hash (CustomMaps' export)
-   against BeatSaver's. Then write the reload request. Host test: unzip and hash a set of real BeatSaver zips and
-   compare with the PC library.
+4. ✅ **Download, unzip, install.** Done 2026-12-17. `src/install.c`: download to
+   `/data/beatsaber/beatsaverdownloader/tmp/<hash>.zip` (size checked against Content-Length, max 300 MB, progress
+   reported), unzip into `tmp/<hash>/`, `custommaps_map_hash` must equal BeatSaver's hash, rename into
+   `CustomLevels/<PC name>` (cut to 240 bytes keeping the `)`; ` (1)`, ` (2)` if taken, as on PC), write
+   CustomMaps' reload request. Already installed (CustomMaps' hashes, or installed this session) → nothing done.
+   Leftovers in `tmp/` are removed at start.
+   - `src/unzip.c`: entries flattened to their file name as on PC (`ZipArchiveEntry.Name`), so nothing can land
+     outside the folder; an existing name isn't overwritten; stored + deflate only, CRC and sizes checked, no
+     zip64 / encryption / multi-part, limits on entries and sizes. Streaming inflate with miniz's tinfl
+     (`third_party/miniz`, MIT, 3.0.2) and a 32 KB window. `src/bfs.c`: file access (`tests/host/bfs_host.c` on PC).
+   - **Host test** (`tests/host/unzip.sh`): 21 hand-made zips (`tools/make-test-zips.js`: path tricks `../`,
+     absolute, backslash, drive letter; ".", ".."; duplicates; NUL in a name; bad CRC; encrypted; bzip2; more / less
+     data than declared; too large; corrupt or cut deflate; zip64 marker; bad offsets; empty; not a zip; truncated)
+     all as expected, nothing written outside. 49 real BeatSaver zips (20 latest + 29 from the library) unzip to
+     exactly BeatSaver's hash, and the 29 library maps are byte-identical to the PC library's files.
+   - **On the console** (`install-test` trigger file with keys): 2144 (4 MB) in 1.9 s, 56827 (`� (null)` name),
+     56811 (`?` removed), 4e234 (`/` removed) in 0.4–3.2 s each; unzip 5–110 ms; 1021b "already installed";
+     unknown key "not found". A taken name became `2144 (…) (1)`; a leftover in `tmp/` was removed. CustomMaps
+     picked up each map within 1–2 s of the reload request (`levels: reload: … 1 maps built`), but only once its
+     pack exists: a request written during startup waits until then (~16 s). Test maps removed afterwards.
 5. **Headless queue.** A plugin thread watches `/data/beatsaber/beatsaverdownloader/queue`; each key is downloaded
    and installed (already-installed maps skipped by hash), results logged. Checked on the console: a queued key shows up
    in Custom Levels without a restart and plays. This is also the base the UI calls.
