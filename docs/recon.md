@@ -148,3 +148,13 @@ text; opening the screen again works. Two lessons:
 **What the step 7 spike had to show on the console:** our flow coordinator opens and the back button closes it; a copied
 `LevelCollectionTableView` shows our rows with covers and reports selection, without disturbing the real song list;
 a copied search field opens the keyboard and its text can be read.
+
+## The trash icon (delete button), 2026-12-17
+
+BetterSongList's delete button on PC (left of Practice, `BetterSongList.HarmonyPatches.UI.SongDeleteButton`) shows
+`#DeleteIcon`: in BSML a `#` name is a sprite the game already has, found by name. It is Beat Saber's own sprite
+"DeleteIcon" (next to "EditIcon" in `resources.assets`), present in the PS4 game too (CUSA12878-patch0
+`Media/resources.assets`). Nothing to copy or license: find it at runtime with
+`Resources.FindObjectsOfTypeAll(typeof(Sprite))` and the name "DeleteIcon", as BSML does. BetterSongList builds its
+button as a copy of the Practice button, with the text replaced by an ImageView (scale 0.69, skew 0.2, the text's
+color, material "UINoGlow"), minWidth 12, placed first among the buttons.
