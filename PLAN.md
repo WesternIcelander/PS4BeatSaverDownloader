@@ -20,7 +20,7 @@ Without CustomMaps the plugin logs that and stays idle.
 | Repository | ✅ Submodules (bridge, CustomMaps), CLAUDE.md |
 | Plan | ✅ Agreed with Siggi 2026-12-17 |
 | HTTPS | ✅ Steps 2/2b: the console's own libSceHttp/libSceSsl reaches every BeatSaver host, certificates validated; the plugin adds its own roots for older firmware |
-| Plugin code | ✅ Steps 1–5 (download queue and interface for other plugins); step 7 trial screen works. Next: step 6 |
+| Plugin code | ✅ Steps 1–6 and 8 (details panel and Download in the game); step 7 list works, paging left. Next: step 9 (search) |
 
 ## Environment
 
@@ -176,19 +176,24 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
    junk line. CustomMaps picked up every installed map. Plain http (second run, a zip served from the PC with its song name
    changed): named from Info.dat ("BSD http test washing machine - KyleT"); BeatSaver's http URL followed the redirect
    to https; a missing file failed with HTTP 404.
-6. **"Already have it" index.** Know which BeatSaver hashes are installed (from CustomMaps'
-   `/data/beatsaber/custommaps/hash-cache.tsv` if present, else hash ourselves), so lists can mark them and Download
-   is skipped.
+6. ✅ **"Already have it" index.** Done 2026-12-17: `install_is_installed` asks CustomMaps (`has_hash`, API version 2;
+   no hash-cache file needed) and remembers what this plugin installed since the game started. The list marks
+   installed maps with the row's heart badge and reloads when a download finishes; Download is skipped for them.
 7. **In-game UI: list.** Trial version works on the console (2026-12-17, `src/ui.c`; see docs/recon.md): screen,
-   back button, latest maps with covers, selection, the game's keyboard. Still to do: paging, installed mark,
+   back button, latest maps with covers, selection, the game's keyboard. Still to do: paging,
    loading state, layout polish. A "BeatSaver" entry in CustomMaps' mod menu opens a screen with the latest maps: cover, name, mapper, BPM, rating,
    difficulties, installed mark. Paging. Built from the game's own view controllers and cells.
-8. **In-game UI: detail and download.** Selecting a map shows its details and a Download button with progress and
-   Cancel; errors (no network, BeatSaver down, disk full, unsupported map: 360-only, Noodle/Mapping Extensions) as
-   text. Optional: preview audio from `previewURL`.
+8. ✅ **In-game UI: detail and download.** Done 2026-12-17. The right screen (a copy of the Options view, texts and
+   cover copied from a list row, the Download button from the Practice button, all injected) shows cover, title,
+   artist, mapper, !bsr key, length, BPM, votes, difficulties by characteristic, and warnings for Noodle / Mapping
+   Extensions and 360°. Download sends the key to the step 5 queue; the button shows Waiting / percentage /
+   Installing / Installed, and a failure shows the queue's error text with Retry. Progress is polled on the main
+   thread from VRInputModule.Process (5 times a second, only while our screen is up). Checked on the console: two
+   downloads (10 MB, 15 MB) with progress, installed mark, closing the screen mid-download and reopening.
+   Moved to step 10: Cancel. Optional, later: preview audio from `previewURL`.
 9. **In-game UI: search.** Text search with the game's `UIKeyboard` (it is in the PS4 game: the level selection's
    search tab uses it; Siggi, 2026-12-17); sort (relevance, latest, rating).
-10. **Robustness.** Without CustomMaps (logs, stays idle) and without network, game quit mid-download (temp files cleaned at next start), BeatSaver rate limits, slow or dropped
+10. **Robustness.** Cancel (a queued request; a running download stops between chunks). Without CustomMaps (logs, stays idle) and without network, game quit mid-download (temp files cleaned at next start), BeatSaver rate limits, slow or dropped
     connections, a map that already exists under another folder name, many downloads in a row, RAM use.
 
 Later / maybe: curated and ranked lists, playlists (`.bplist`), updating a map to its latest version, deleting maps,

@@ -1,4 +1,4 @@
-// The BeatSaver screen. First version (step 7 spike): checks on the console that the pieces of docs/recon.md work.
+// The BeatSaver screen (steps 7-8): the latest maps, a details panel with Download, progress from the queue.
 //
 // - Flow coordinator: a TestFlowCoordinator on a new GameObject, presented by the main flow coordinator. Its back
 //   button is caught in FlowCoordinator.HandleScreenSystemBackButtonWasPressed.
@@ -25,11 +25,14 @@
 #include "https.h"
 #include "install.h"
 #include "log.h"
+#include "queue.h"
 
 #define AT(obj, off, type) (*(type *)((uint8_t *)(obj) + (off)))
 
 // Fields (2.04 dump).
 #define TESTFLOW_MAIN_VC        0xB0  // TestFlowCoordinator._viewController
+#define TESTFLOW_RIGHT_VC       0xC0  // TestFlowCoordinator._rightViewController
+#define FLOW_IS_ACTIVATED       0xA2  // FlowCoordinator._isActivated
 #define MAINFLOW_OPTIONS_VC     0x108 // MainFlowCoordinator._optionsViewController
 #define LCTV_TABLE_VIEW         0x20  // LevelCollectionTableView._tableView
 #define LCTV_ALPHABET           0x28  // LevelCollectionTableView._alphabetScrollbar
@@ -56,6 +59,7 @@
 #define RVA_OBJECT_SET_HIDE_FLAGS     0x02E6B2B0
 #define RVA_GO_CTOR_NAME              0x02E641E0 // GameObject(string)
 #define RVA_GO_GET_COMPONENT          0x02E5D5C0 // GetComponent(Type)
+#define RVA_GO_GET_COMPONENT_CHILD    0x02E62F20 // GetComponentInChildren(Type)
 #define RVA_GO_ADD_COMPONENT          0x02E63850
 #define RVA_GO_SET_ACTIVE             0x02E63C60
 #define RVA_GO_GET_TRANSFORM          0x02E63AB0
@@ -76,6 +80,8 @@
 #define RVA_LCTV_DID_SELECT           0x01B96490 // HandleDidSelectCellWithIndex
 #define RVA_LCTV_REFRESH_AVAILABILITY 0x01B96AC0
 #define RVA_TABLE_RELOAD              0x019DBC60
+#define RVA_TABLE_RELOAD_KEEP         0x019E0A40 // ReloadDataKeepingPosition
+#define RVA_VRINPUT_PROCESS           0x031F5A40 // VRUIControls.VRInputModule.Process
 #define RVA_TABLE_DEQUEUE             0x019DA830
 #define RVA_CELL_SET_REUSE_ID         0x019DD3A0
 #define RVA_INPUT_GET_TEXT            0x019D0310
@@ -309,12 +315,376 @@ static void set_title(const char *title)
     call("FlowCoordinator.SetTitle", M("HMUI", "FlowCoordinator", RVA_FLOW_SET_TITLE), g_flow, args);
 }
 
+// --- The details panel (right screen) ----------------------------------------------------------------------------
+
+static void *g_detail;  // its ViewController
+static uint32_t g_detail_handle;
+static void *g_d_cover, *g_d_title, *g_d_info, *g_d_status, *g_d_button, *g_d_button_text;
+static int g_selected = -1; // index in g_page
+
+typedef struct {
+    char key[16];
+    int id;
+    int last_state;
+} UiRequest;
+static UiRequest g_ui_req[64];
+static int g_ui_req_count;
+
+static UiRequest *request_for(const char *key)
+{
+    for (int i = 0; i < g_ui_req_count; i++)
+        if (strcmp(g_ui_req[i].key, key) == 0)
+            return &g_ui_req[i];
+    return NULL;
+}
+
+static void place(void *go, float x0, float y0, float x1, float y1)
+{
+    void *rt = transform_of(go);
+    set_vec2(rt, "set_anchorMin", x0, y0);
+    set_vec2(rt, "set_anchorMax", x1, y1);
+    set_vec2(rt, "set_pivot", 0.5f, 0.5f);
+    set_vec2(rt, "set_sizeDelta", 0, 0);
+    set_vec2(rt, "set_anchoredPosition", 0, 0);
+}
+
+static void set_float(void *obj, const char *klass_ns, const char *klass, const char *setter, float v)
+{
+    void *args[1] = {&v};
+    call(setter, N(klass_ns, klass, setter, 1), obj, args);
+}
+
+static void set_int(void *obj, const char *klass_ns, const char *klass, const char *setter, int32_t v)
+{
+    void *args[1] = {&v};
+    call(setter, N(klass_ns, klass, setter, 1), obj, args);
+}
+
+static void set_bool_prop(void *obj, const char *klass_ns, const char *klass, const char *setter, int v)
+{
+    uint8_t b = v ? 1 : 0;
+    void *args[1] = {&b};
+    call(setter, N(klass_ns, klass, setter, 1), obj, args);
+}
+
+#define TMP_ALIGN_TOP     258 // TextAlignmentOptions.Top
+#define TMP_ALIGN_TOPLEFT 257
+#define TMP_ALIGN_CENTER  514
+
+// A text from the song list's row style (a copy of its song-name text).
+static void *make_text(void *parent_t, void *template_text, const char *name, float size, int32_t align, float x0,
+                       float y0, float x1, float y1)
+{
+    void *go = instantiate(game_object(template_text), parent_t);
+    if (!go)
+        return NULL;
+    set_name(go, name);
+    place(go, x0, y0, x1, y1);
+    void *t = get_component(go, type_of("TMPro", "TMP_Text"));
+    if (t) {
+        set_bool_prop(t, "TMPro", "TMP_Text", "set_enableAutoSizing", 0);
+        set_float(t, "TMPro", "TMP_Text", "set_fontSize", size);
+        set_int(t, "TMPro", "TMP_Text", "set_alignment", align);
+        set_bool_prop(t, "TMPro", "TMP_Text", "set_enableWordWrapping", 1);
+        set_int(t, "TMPro", "TMP_Text", "set_overflowMode", 1); // Ellipsis
+        set_bool_prop(t, "TMPro", "TMP_Text", "set_richText", 1);
+        set_text(t, "");
+    }
+    set_active(go, 1);
+    return t;
+}
+
+static void destroy_in_children(void *go, Il2CppObject *type)
+{
+    if (!type)
+        return;
+    for (int guard = 0; guard < 8; guard++) {
+        void *args[1] = {type};
+        void *c = call("GetComponentInChildren", M("UnityEngine", "GameObject", RVA_GO_GET_COMPONENT_CHILD), go, args);
+        if (!c)
+            return;
+        void *dargs[1] = {c};
+        call("Object.DestroyImmediate", M("UnityEngine", "Object", RVA_OBJECT_DESTROY_IMMEDIATE), NULL, dargs);
+        if (g_err[0])
+            return;
+    }
+}
+
+// The level detail view's Practice button, as CustomMaps' mod menu uses it.
+static void *find_button(const char *wanted)
+{
+    void *args[1] = {type_of("UnityEngine.UI", "Button")};
+    Il2CppArray *all = (Il2CppArray *)call("Resources.FindObjectsOfTypeAll",
+                                           M("UnityEngine", "Resources", RVA_RESOURCES_FIND_ALL), NULL, args);
+    uintptr_t n = all ? il2cpp.array_length(all) : 0;
+    for (uintptr_t i = 0; i < n; i++) {
+        void *b = bridge_array_data(all)[i];
+        char name[64];
+        Il2CppString *s = (Il2CppString *)call("Object.name", N("UnityEngine", "Object", "get_name", 0), b, NULL);
+        if (strcmp(bridge_string_utf8(s, name, sizeof(name)), wanted) == 0)
+            return b;
+    }
+    return NULL;
+}
+
+static void update_status(void);
+
+static void on_download(void *context, const MethodInfo *method)
+{
+    (void)context;
+    (void)method;
+    if (g_selected < 0 || g_selected >= g_page.count)
+        return;
+    const BsMap *m = &g_page.maps[g_selected];
+    int id = queue_request_key(m->key);
+    LOG("ui: download %s -> request %d", m->key, id);
+    UiRequest *r = request_for(m->key);
+    if (id > 0) {
+        if (!r && g_ui_req_count < 64)
+            r = &g_ui_req[g_ui_req_count++];
+        if (r) {
+            snprintf(r->key, sizeof(r->key), "%s", m->key);
+            r->id = id;
+            r->last_state = -1;
+        }
+    }
+    update_status();
+}
+
+static int build_detail(void *options, void *level_table)
+{
+    void *args[1] = {game_object(options)};
+    void *go = call("Object.Instantiate", M("UnityEngine", "Object", RVA_OBJECT_INSTANTIATE), NULL, args);
+    if (!go)
+        return 0;
+    set_name(go, "BeatSaverDetail");
+    set_active(go, 0);
+    g_detail = get_component(go, type_of("HMUI", "ViewController"));
+    g_detail_handle = il2cpp.gchandle_new(g_detail, false);
+    void *fargs[1] = {il2cpp.string_new("Wrapper")};
+    void *wrapper = call("Transform.Find", M("UnityEngine", "Transform", RVA_TRANSFORM_FIND), transform_of(go), fargs);
+    if (wrapper)
+        set_active(game_object(wrapper), 0);
+    void *t = transform_of(go);
+
+    void *prefab = AT(level_table, LCTV_CELL_PREFAB, void *);
+    void *text_template = prefab ? AT(prefab, CELL_NAME, void *) : NULL;
+    void *cover_template = prefab ? AT(prefab, CELL_COVER, void *) : NULL;
+    if (!text_template || !cover_template) {
+        LOG("ui: detail: no text or cover template");
+        return 0;
+    }
+    void *cover_go = instantiate(game_object(cover_template), t);
+    set_name(cover_go, "Cover");
+    place(cover_go, 0.34f, 0.66f, 0.66f, 0.98f);
+    // The row's cover holds its badges ("UPDATED", promo): hide them.
+    void *cover_t = transform_of(cover_go);
+    Il2CppObject *nchild = call("Transform.childCount", N("UnityEngine", "Transform", "get_childCount", 0), cover_t, NULL);
+    int32_t children = nchild ? *(int32_t *)il2cpp.object_unbox(nchild) : 0;
+    for (int32_t i = 0; i < children; i++) {
+        void *cargs[1] = {&i};
+        void *child = call("Transform.GetChild", N("UnityEngine", "Transform", "GetChild", 1), cover_t, cargs);
+        if (child)
+            set_active(game_object(child), 0);
+    }
+    g_d_cover = get_component(cover_go, type_of("UnityEngine.UI", "Image"));
+    set_active(cover_go, 1);
+    g_d_title = make_text(t, text_template, "Title", 4.6f, TMP_ALIGN_CENTER, 0.02f, 0.555f, 0.98f, 0.665f);
+    if (g_d_title)
+        set_bool_prop(g_d_title, "TMPro", "TMP_Text", "set_enableWordWrapping", 0); // one line, cut with "..."
+    g_d_info = make_text(t, text_template, "Info", 3.0f, TMP_ALIGN_TOPLEFT, 0.04f, 0.17f, 0.96f, 0.58f);
+    g_d_status = make_text(t, text_template, "Status", 3.4f, TMP_ALIGN_CENTER, 0.02f, 0.11f, 0.98f, 0.17f);
+    if (g_d_info) {
+        set_int(g_d_info, "TMPro", "TMP_Text", "set_overflowMode", 0); // Overflow: never cut the details
+        set_int(g_d_info, "TMPro", "TMP_Text", "set_maxVisibleLines", 99);
+    }
+
+    void *practice = find_button("PracticeButton");
+    if (practice) {
+        void *bgo = instantiate(game_object(practice), t);
+        set_name(bgo, "DownloadButton");
+        destroy_in_children(bgo, type_of("BGLib.Polyglot", "LocalizedTextMeshProUGUI"));
+        destroy_in_children(bgo, type_of("", "LocalizedHoverHint"));
+        destroy_in_children(bgo, type_of("HMUI", "HoverHint"));
+        place(bgo, 0.30f, 0.00f, 0.70f, 0.10f);
+        g_d_button = get_component(bgo, type_of("UnityEngine.UI", "Button"));
+        void *targs[1] = {type_of("TMPro", "TMP_Text")};
+        g_d_button_text = call("GetComponentInChildren", M("UnityEngine", "GameObject", RVA_GO_GET_COMPONENT_CHILD), bgo, targs);
+        void *event = g_d_button ? call("Button.onClick", N("UnityEngine.UI", "Button", "get_onClick", 0), g_d_button, NULL) : NULL;
+        Il2CppObject *action = bridge_new_delegate(bridge_find_class(NULL, "UnityEngine.Events", "UnityAction"),
+                                                   (void *)on_download, NULL);
+        if (event && action) {
+            void *largs[1] = {action};
+            call("UnityEvent.AddListener", N("UnityEngine.Events", "UnityEvent", "AddListener", 1), event, largs);
+        }
+        set_active(bgo, 0); // shown once a map is selected
+    } else {
+        LOG("ui: detail: no PracticeButton to copy");
+    }
+    if (!inject(go))
+        return 0;
+    set_text(g_d_title, "Select a map");
+    LOG("ui: detail built (view %p, button %p)", g_detail, g_d_button);
+    return 1;
+}
+
+static const char *char_name(const char *c)
+{
+    if (strcmp(c, "OneSaber") == 0)
+        return "One Saber";
+    if (strcmp(c, "NoArrows") == 0)
+        return "No Arrows";
+    if (strcmp(c, "90Degree") == 0)
+        return "90\xC2\xB0";
+    if (strcmp(c, "360Degree") == 0)
+        return "360\xC2\xB0";
+    return c;
+}
+
+static void show_details(int idx)
+{
+    if (!g_detail || idx < 0 || idx >= g_page.count)
+        return;
+    g_selected = idx;
+    const BsMap *m = &g_page.maps[idx];
+    set_text(g_d_title, m->song_name);
+    void *sprite = cover_sprite(idx);
+    if (sprite && g_d_cover) {
+        void *sargs[1] = {sprite};
+        call("Image.sprite", N("UnityEngine.UI", "Image", "set_sprite", 1), g_d_cover, sargs);
+    }
+    char info[1600];
+    size_t n = 0;
+#define ADD(...) n += (size_t)snprintf(info + n, n < sizeof(info) ? sizeof(info) - n : 0, __VA_ARGS__)
+    if (m->song_sub_name[0])
+        ADD("%s\n", m->song_sub_name);
+    ADD("by %s\nmapped by <color=#89ff89>%s</color>   <color=#aaaaaa>!bsr %s</color>\n", m->song_author, m->mapper, m->key);
+    ADD("%d:%02d   %.0f BPM   ", m->duration / 60, m->duration % 60, m->bpm);
+    if (m->upvotes + m->downvotes)
+        ADD("%d%% (%d up, %d down)", (int)(m->score * 100 + 0.5), m->upvotes, m->downvotes);
+    else
+        ADD("no votes yet");
+    ADD("%s\n", m->ranked ? "   <color=#ffd35a>Ranked</color>" : "");
+    int ne = 0, me = 0, chroma = 0, rot360 = 0;
+    for (int i = 0; i < m->diff_count; i++) {
+        const BsDiff *d = &m->diffs[i];
+        ne |= d->ne;
+        me |= d->me;
+        chroma |= d->chroma;
+        rot360 |= strcmp(d->characteristic, "360Degree") == 0;
+        if (i == 0 || strcmp(d->characteristic, m->diffs[i - 1].characteristic) != 0)
+            ADD("%s%s: ", i ? "\n" : "", char_name(d->characteristic));
+        else
+            ADD(", ");
+        ADD("%s", strcmp(d->difficulty, "ExpertPlus") == 0 ? "Expert+" : d->difficulty);
+    }
+    ADD("\n");
+    if (ne || me)
+        ADD("<color=#ff8a5a>Uses %s: those difficulties won't play on PS4</color>\n",
+            ne && me ? "Noodle and Mapping Extensions" : ne ? "Noodle Extensions" : "Mapping Extensions");
+    if (rot360)
+        ADD("<color=#ff8a5a>360\xC2\xB0 difficulties aren't available on PS4</color>\n");
+    if (chroma)
+        ADD("<color=#aaaaaa>Chroma lights</color>\n");
+#undef ADD
+    set_text(g_d_info, info);
+    if (g_d_button)
+        set_active(game_object(g_d_button), 1);
+    update_status();
+}
+
+// Button and status line for the selected map (main thread; also from the frame hook).
+static char g_last_status[200], g_last_label[32];
+static int g_last_interactable = -1;
+
+static void update_status(void)
+{
+    if (g_selected < 0 || g_selected >= g_page.count || !g_d_button)
+        return;
+    const BsMap *m = &g_page.maps[g_selected];
+    char status[200] = "", label[32] = "Download";
+    int interactable = 1;
+    UiRequest *r = request_for(m->key);
+    BeatSaverDownloaderStatus st;
+    st.size = sizeof(st);
+    int have = r && queue_status(r->id, &st) == 0;
+    if (have && st.state == BEATSAVERDOWNLOADER_FAILED) {
+        snprintf(status, sizeof(status), "<color=#ff8a5a>%s</color>", st.error);
+        snprintf(label, sizeof(label), "Retry");
+    } else if (install_is_installed(m->hash) || (have && st.state >= BEATSAVERDOWNLOADER_INSTALLED)) {
+        snprintf(label, sizeof(label), "Installed");
+        interactable = 0;
+        if (have && st.state == BEATSAVERDOWNLOADER_INSTALLED)
+            snprintf(status, sizeof(status), "Installed: find it in Custom Levels");
+    } else if (have) {
+        interactable = 0;
+        switch (st.state) {
+        case BEATSAVERDOWNLOADER_QUEUED:
+            snprintf(label, sizeof(label), "Waiting");
+            break;
+        case BEATSAVERDOWNLOADER_DOWNLOADING:
+            if (st.total)
+                snprintf(label, sizeof(label), "%d%%", (int)(st.done * 100 / st.total));
+            else
+                snprintf(label, sizeof(label), "Downloading");
+            break;
+        case BEATSAVERDOWNLOADER_UNZIPPING:
+        case BEATSAVERDOWNLOADER_CHECKING:
+            snprintf(label, sizeof(label), "Installing");
+            break;
+        default:
+            snprintf(label, sizeof(label), "Starting");
+        }
+    }
+    if (strcmp(status, g_last_status) != 0) {
+        set_text(g_d_status, status);
+        snprintf(g_last_status, sizeof(g_last_status), "%s", status);
+    }
+    if (strcmp(label, g_last_label) != 0) {
+        set_text(g_d_button_text, label);
+        snprintf(g_last_label, sizeof(g_last_label), "%s", label);
+    }
+    if (interactable != g_last_interactable) {
+        set_bool_prop(g_d_button, "UnityEngine.UI", "Selectable", "set_interactable", interactable);
+        g_last_interactable = interactable;
+    }
+}
+
+// Every frame while the menu's pointers are active (VRInputModule.Process): progress, and the list's installed marks
+// once a download finished. Cheap unless our screen is up.
+static void ui_tick(void)
+{
+    if (!g_flow || !AT(g_flow, FLOW_IS_ACTIVATED, uint8_t))
+        return;
+    static uint64_t last;
+    uint64_t now = sceKernelGetProcessTime();
+    if (now - last < 200 * 1000)
+        return;
+    last = now;
+    update_status();
+    int finished_one = 0;
+    for (int i = 0; i < g_ui_req_count; i++) {
+        BeatSaverDownloaderStatus st;
+        st.size = sizeof(st);
+        if (queue_status(g_ui_req[i].id, &st) != 0)
+            continue;
+        if (st.state != g_ui_req[i].last_state && st.state == BEATSAVERDOWNLOADER_INSTALLED)
+            finished_one = 1;
+        g_ui_req[i].last_state = st.state;
+    }
+    if (finished_one && g_table) {
+        void *table_view = AT(g_table, LCTV_TABLE_VIEW, void *);
+        if (table_view)
+            call("TableView.ReloadDataKeepingPosition", M("HMUI", "TableView", RVA_TABLE_RELOAD_KEEP), table_view, NULL);
+    }
+}
+
 static void on_keyboard_ok(void *context, const MethodInfo *method)
 {
     (void)context;
     (void)method;
-    if (!g_input || !g_flow)
-        return;
+    if (!g_input || !g_flow || !AT(g_flow, FLOW_IS_ACTIVATED, uint8_t))
+        return; // the OK of another screen's input field
     Il2CppString *s = (Il2CppString *)call("InputFieldView.text", M("HMUI", "InputFieldView", RVA_INPUT_GET_TEXT), g_input, NULL);
     char text[256];
     bridge_string_utf8(s, text, sizeof(text));
@@ -409,6 +779,8 @@ static int build(void *main_flow)
     if (!inject(flow_go))
         return 0;
     set_ref(g_flow, TESTFLOW_MAIN_VC, g_view);
+    if (build_detail(options, level_table))
+        set_ref(g_flow, TESTFLOW_RIGHT_VC, g_detail);
     uint8_t yes = 1;
     void *bargs[1] = {&yes};
     call("FlowCoordinator.showBackButton", M("HMUI", "FlowCoordinator", RVA_FLOW_SET_SHOW_BACK), g_flow, bargs);
@@ -446,6 +818,13 @@ static void forget_screen(void)
         il2cpp.gchandle_free(g_flow_handle);
     if (g_view_handle)
         il2cpp.gchandle_free(g_view_handle);
+    if (g_detail_handle)
+        il2cpp.gchandle_free(g_detail_handle);
+    g_detail = g_d_cover = g_d_title = g_d_info = g_d_status = g_d_button = g_d_button_text = NULL;
+    g_detail_handle = 0;
+    g_selected = -1;
+    g_last_status[0] = g_last_label[0] = 0;
+    g_last_interactable = -1;
     g_flow = g_view = g_table = g_input = NULL;
     g_flow_handle = g_view_handle = 0;
     g_ok_listener_added = 0;
@@ -506,6 +885,14 @@ static cell_for_idx_fn orig_cell_for_idx;
 static did_select_fn orig_did_select;
 static refresh_availability_fn orig_refresh_availability;
 static back_fn orig_back;
+typedef void (*process_fn)(void *self, const MethodInfo *mi);
+static process_fn orig_process;
+
+static void hook_process(void *self, const MethodInfo *mi)
+{
+    orig_process(self, mi);
+    ui_tick();
+}
 
 static int32_t hook_number_of_cells(void *self, const MethodInfo *mi)
 {
@@ -570,9 +957,7 @@ static void hook_did_select(void *self, void *table_view, int32_t idx, const Met
     }
     if (idx >= 0 && idx < g_page.count) {
         LOG("ui: selected %d: %s (%s)", idx, g_page.maps[idx].key, g_page.maps[idx].name);
-        char title[300];
-        snprintf(title, sizeof(title), "%s", g_page.maps[idx].song_name);
-        set_title(title);
+        show_details(idx);
     }
 }
 
@@ -617,7 +1002,8 @@ int ui_install_hooks(void)
            hook_rva("LevelCollectionTableView::RefreshLevelsAvailability", RVA_LCTV_REFRESH_AVAILABILITY,
                     (void *)hook_refresh_availability, (void **)&orig_refresh_availability) +
            hook_rva("FlowCoordinator::HandleScreenSystemBackButtonWasPressed", RVA_FLOW_BACK_HANDLER, (void *)hook_back,
-                    (void **)&orig_back);
+                    (void **)&orig_back) +
+           hook_rva("VRInputModule::Process", RVA_VRINPUT_PROCESS, (void *)hook_process, (void **)&orig_process);
 }
 
 // --- Plugin thread -----------------------------------------------------------------------------------------------
