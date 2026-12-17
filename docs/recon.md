@@ -131,6 +131,20 @@ destroy textures that are no longer shown.
 work is queued and run from a detour on `VRUIControls.VRInputModule.Process` (0x031F5A40, every frame while the menu's
 pointers are active), which also refreshes progress. Mod-menu button callbacks already run on the main thread.
 
-**What the step 7 spike must show on the console:** our flow coordinator opens and the back button closes it; a copied
+**Tried on the console (2026-12-17, `src/ui.c`):** all of it works. The flow coordinator opens from the mod menu,
+back returns to the main menu (the mod menu comes back); the copied list shows the latest maps with covers and reports
+selection; Solo's real list is unaffected; the copied search field opens the game's keyboard and OK hands over its
+text; opening the screen again works. Two lessons:
+- **Copies must be injected.** Without it the game crashed (SIGSEGV, no managed exception) on the first frame after
+  presenting: `HMUI.ScrollView._platformHelper` and other `[Inject]` fields were null. On this console a null
+  access in game code is a crash, not a `NullReferenceException`. Fix: `DiContainer.InjectGameObject` (0x0324D200)
+  on each copy before it is first enabled, with the menu's container from `LevelCollectionViewController._container`
+  (+0x90), as BSML does on PC.
+- **Reload the table once presented**, through `PresentFlowCoordinator`'s finished callback: before that its visible
+  size is zero and it asks for no rows.
+- The author text of `LevelListTableCell` has rich text off: plain text only.
+- The keyboard's OK event fires for every input field; check that ours was the one being edited.
+
+**What the step 7 spike had to show on the console:** our flow coordinator opens and the back button closes it; a copied
 `LevelCollectionTableView` shows our rows with covers and reports selection, without disturbing the real song list;
 a copied search field opens the keyboard and its text can be read.

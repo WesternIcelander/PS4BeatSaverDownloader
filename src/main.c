@@ -7,11 +7,13 @@
 #include <GoldHEN.h>
 #include <orbis/libkernel.h>
 
+#include "bridge/il2cpp_bridge.h"
 #include "cmapi.h"
 #include "https.h"
 #include "install.h"
 #include "log.h"
 #include "selftest.h"
+#include "ui.h"
 
 #define attr_public __attribute__((visibility("default")))
 // GoldHEN calls the plugin entry points with a misaligned stack; realign so -O2 SSE stores do not fault.
@@ -26,8 +28,15 @@ attr_public uint32_t g_pluginVersion = BSD_VERSION;
 #define GAME_TITLE_ID "CUSA12878"
 #define DATA_DIR "/data/beatsaber/beatsaverdownloader"
 
+static volatile int g_hooks_failed = -1;
+
+// Runs on the game's main thread right after il2cpp_init returns, before any managed code.
+static void on_runtime_ready(void) { g_hooks_failed = ui_install_hooks(); }
+
 static void *attr_entry main_thread(void *arg)
 {
+    // First, so the bridge hooks il2cpp_init before it runs.
+    int have_bridge = bridge_start(120 * 1000, on_runtime_ready);
     // Plugins load in plugins.ini order: give CustomMaps time to load before looking for it.
     int have_cm = cmapi_load(30 * 1000);
     if (https_init(BSD_USER_AGENT) != 0)
@@ -38,6 +47,13 @@ static void *attr_entry main_thread(void *arg)
         install_cleanup();
         selftest_api_if_requested();     // step 3: the API client, only on request
         selftest_install_if_requested(); // step 4: download and install, only on request
+        if (have_bridge && bridge_wait_ready(120 * 1000)) {
+            LOG("game hooks: %d failed", g_hooks_failed);
+            if (g_hooks_failed == 0)
+                ui_start();
+        } else {
+            LOG("IL2CPP bridge not ready: no BeatSaver screen");
+        }
     }
 
     if (!have_cm)

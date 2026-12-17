@@ -1,0 +1,676 @@
+// The BeatSaver screen. First version (step 7 spike): checks on the console that the pieces of docs/recon.md work.
+//
+// - Flow coordinator: a TestFlowCoordinator on a new GameObject, presented by the main flow coordinator. Its back
+//   button is caught in FlowCoordinator.HandleScreenSystemBackButtonWasPressed.
+// - Main view: a copy of the Options view (as CustomMaps' mod menu) with its tiles hidden, holding a copy of the
+//   level list's LevelCollectionTableView (rows from BeatSaver through detours that only act on our copy) and a copy
+//   of the search tab's InputFieldView (the game's keyboard opens for it).
+//
+// Unity is only called on the main thread (the mod-menu callback and the detours). The plugin thread fetches the
+// page and the cover images beforehand.
+
+#include "ui.h"
+
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include <orbis/libkernel.h>
+
+#include "beatsaver.h"
+#include "bridge/hook.h"
+#include "bridge/il2cpp_bridge.h"
+#include "cmapi.h"
+#include "https.h"
+#include "install.h"
+#include "log.h"
+
+#define AT(obj, off, type) (*(type *)((uint8_t *)(obj) + (off)))
+
+// Fields (2.04 dump).
+#define TESTFLOW_MAIN_VC        0xB0  // TestFlowCoordinator._viewController
+#define MAINFLOW_OPTIONS_VC     0x108 // MainFlowCoordinator._optionsViewController
+#define LCTV_TABLE_VIEW         0x20  // LevelCollectionTableView._tableView
+#define LCTV_ALPHABET           0x28  // LevelCollectionTableView._alphabetScrollbar
+#define LCTV_CELL_PREFAB        0x30  // LevelCollectionTableView._levelCellPrefab
+#define LCTV_CELL_REUSE_ID      0x38  // LevelCollectionTableView._levelCellsReuseIdentifier
+#define LCTV_CELL_HEIGHT        0x50  // LevelCollectionTableView._cellHeight
+#define CELL_COVER              0x88  // LevelListTableCell._coverImage
+#define CELL_NAME               0x90  // LevelListTableCell._songNameText
+#define CELL_AUTHOR             0x98  // LevelListTableCell._songAuthorText
+#define CELL_FAVORITE           0xA0  // LevelListTableCell._favoritesBadgeImage
+#define CELL_DURATION           0xA8  // LevelListTableCell._songDurationText
+#define CELL_BPM                0xB0  // LevelListTableCell._songBpmText
+#define CELL_PROMO_GO           0xF0  // LevelListTableCell._promoBadgeGo
+#define CELL_UPDATED_GO         0xF8  // LevelListTableCell._updatedBadgeGo
+#define CELL_DEFAULT_COVER      0x100 // LevelListTableCell._defaultCoverImage
+#define SEARCH_INPUT            0x98  // LevelSearchViewController._searchTextInputFieldView
+#define LCVC_CONTAINER          0x90  // LevelCollectionViewController._container ([Inject] DiContainer)
+
+// Methods with same-arity overloads, by 2.04 dump address.
+#define RVA_OBJECT_INSTANTIATE        0x02E6A3D0 // Instantiate(Object)
+#define RVA_OBJECT_INSTANTIATE_PARENT 0x02E6A9C0 // Instantiate(Object, Transform)
+#define RVA_OBJECT_DESTROY_IMMEDIATE  0x02E6AF30
+#define RVA_OBJECT_SET_NAME           0x02E69920
+#define RVA_OBJECT_SET_HIDE_FLAGS     0x02E6B2B0
+#define RVA_GO_CTOR_NAME              0x02E641E0 // GameObject(string)
+#define RVA_GO_GET_COMPONENT          0x02E5D5C0 // GetComponent(Type)
+#define RVA_GO_ADD_COMPONENT          0x02E63850
+#define RVA_GO_SET_ACTIVE             0x02E63C60
+#define RVA_GO_GET_TRANSFORM          0x02E63AB0
+#define RVA_COMP_GET_GAMEOBJECT       0x02E5D4E0
+#define RVA_TRANSFORM_FIND            0x02E79FB0
+#define RVA_RESOURCES_FIND_ALL        0x02E5AED0 // Resources.FindObjectsOfTypeAll(Type)
+#define RVA_TEXTURE2D_CTOR            0x02E3DD20 // Texture2D(int, int)
+#define RVA_SPRITE_CREATE             0x02E7E020 // Sprite.Create(Texture2D, Rect, Vector2)
+#define RVA_FLOW_SET_TITLE            0x003AFC20
+#define RVA_FLOW_SET_SHOW_BACK        0x003B0150
+#define RVA_FLOW_PRESENT              0x003B1330
+#define RVA_FLOW_DISMISS              0x003B1EC0
+#define RVA_FLOW_BACK_HANDLER         0x003B4C50 // FlowCoordinator.HandleScreenSystemBackButtonWasPressed
+#define RVA_LCTV_INIT                 0x01B95220 // LevelCollectionTableView.Init()
+#define RVA_LCTV_CELL_SIZE            0x01B95B80
+#define RVA_LCTV_NUMBER_OF_CELLS      0x01B95C30
+#define RVA_LCTV_CELL_FOR_IDX         0x01B95D40
+#define RVA_LCTV_DID_SELECT           0x01B96490 // HandleDidSelectCellWithIndex
+#define RVA_LCTV_REFRESH_AVAILABILITY 0x01B96AC0
+#define RVA_TABLE_RELOAD              0x019DBC60
+#define RVA_TABLE_DEQUEUE             0x019DA830
+#define RVA_CELL_SET_REUSE_ID         0x019DD3A0
+#define RVA_INPUT_GET_TEXT            0x019D0310
+#define RVA_KEYBOARD_MANAGER_KEYBOARD 0x0035C570
+#define RVA_KEYBOARD_MANAGER_CLOSE    0x01D3BDE0
+#define RVA_DI_INJECT_GAME_OBJECT     0x0324D200 // Zenject.DiContainer.InjectGameObject(GameObject)
+#define RVA_KEYBOARD_ADD_OK           0x019BB1D0 // HMUI.UIKeyboard.add_okButtonWasPressedEvent
+
+// --- Data from the plugin thread ---------------------------------------------------------------------------------
+
+typedef struct {
+    unsigned char *data;
+    size_t len;
+} Bytes;
+
+static BsPage g_page;
+static Bytes g_cover_bytes[20];
+static volatile int g_page_ready;
+
+// --- Managed helpers ---------------------------------------------------------------------------------------------
+
+static char g_err[1024];
+
+static Il2CppObject *call(const char *what, const MethodInfo *m, void *obj, void **params)
+{
+    g_err[0] = 0;
+    if (!m) {
+        LOG("ui: %s: method not found", what);
+        snprintf(g_err, sizeof(g_err), "method not found");
+        return NULL;
+    }
+    Il2CppObject *r = bridge_invoke(m, obj, params, g_err, sizeof(g_err));
+    if (g_err[0])
+        LOG("ui: %s threw: %.500s", what, g_err);
+    return r;
+}
+
+static void set_ref(void *obj, int off, void *value)
+{
+    void **field = (void **)((uint8_t *)obj + off);
+    if (il2cpp.gc_wbarrier_set_field)
+        il2cpp.gc_wbarrier_set_field(obj, field, value);
+    else
+        *field = value;
+}
+
+static const MethodInfo *M(const char *ns, const char *klass, uint32_t rva)
+{
+    const MethodInfo *m = bridge_find_method_rva(NULL, ns, klass, rva);
+    if (!m)
+        LOG("ui: %s.%s @0x%x not found", ns, klass, rva);
+    return m;
+}
+
+static const MethodInfo *N(const char *ns, const char *klass, const char *name, int argc)
+{
+    const MethodInfo *m = bridge_find_method(NULL, ns, klass, name, argc);
+    if (!m)
+        LOG("ui: %s.%s::%s/%d not found", ns, klass, name, argc);
+    return m;
+}
+
+static Il2CppObject *type_of(const char *ns, const char *klass)
+{
+    Il2CppClass *k = bridge_find_class(NULL, ns, klass);
+    if (!k)
+        LOG("ui: class %s.%s not found", ns, klass);
+    return k ? bridge_type_object(k) : NULL;
+}
+
+static void *game_object(void *component)
+{
+    return call("Component.gameObject", M("UnityEngine", "Component", RVA_COMP_GET_GAMEOBJECT), component, NULL);
+}
+
+static void *transform_of(void *go)
+{
+    return call("GameObject.transform", M("UnityEngine", "GameObject", RVA_GO_GET_TRANSFORM), go, NULL);
+}
+
+static void *get_component(void *go, Il2CppObject *type)
+{
+    void *args[1] = {type};
+    return type ? call("GameObject.GetComponent", M("UnityEngine", "GameObject", RVA_GO_GET_COMPONENT), go, args) : NULL;
+}
+
+static void set_active(void *go, int active)
+{
+    uint8_t v = active ? 1 : 0;
+    void *args[1] = {&v};
+    call("GameObject.SetActive", M("UnityEngine", "GameObject", RVA_GO_SET_ACTIVE), go, args);
+}
+
+static void set_name(void *obj, const char *name)
+{
+    void *args[1] = {il2cpp.string_new(name)};
+    call("Object.name", M("UnityEngine", "Object", RVA_OBJECT_SET_NAME), obj, args);
+}
+
+static void *instantiate(void *obj, void *parent)
+{
+    if (!parent) {
+        void *args[1] = {obj};
+        return call("Object.Instantiate", M("UnityEngine", "Object", RVA_OBJECT_INSTANTIATE), NULL, args);
+    }
+    void *args[2] = {obj, parent};
+    return call("Object.Instantiate", M("UnityEngine", "Object", RVA_OBJECT_INSTANTIATE_PARENT), NULL, args);
+}
+
+static void set_text(void *tmp_text, const char *text)
+{
+    if (!tmp_text)
+        return;
+    void *args[1] = {il2cpp.string_new(text)};
+    call("TMP_Text.text", N("TMPro", "TMP_Text", "set_text", 1), tmp_text, args);
+}
+
+static void set_enabled(void *behaviour, int on)
+{
+    if (!behaviour)
+        return;
+    uint8_t v = on ? 1 : 0;
+    void *args[1] = {&v};
+    call("Behaviour.enabled", N("UnityEngine", "Behaviour", "set_enabled", 1), behaviour, args);
+}
+
+typedef struct {
+    float x, y;
+} Vec2;
+
+static void set_vec2(void *rect_transform, const char *setter, float x, float y)
+{
+    Vec2 v = {x, y};
+    void *args[1] = {&v};
+    call(setter, N("UnityEngine", "RectTransform", setter, 1), rect_transform, args);
+}
+
+static void *find_first(const char *ns, const char *klass, void *except)
+{
+    void *args[1] = {type_of(ns, klass)};
+    if (!args[0])
+        return NULL;
+    Il2CppArray *all = (Il2CppArray *)call("Resources.FindObjectsOfTypeAll",
+                                           M("UnityEngine", "Resources", RVA_RESOURCES_FIND_ALL), NULL, args);
+    uintptr_t n = all ? il2cpp.array_length(all) : 0;
+    for (uintptr_t i = 0; i < n; i++)
+        if (bridge_array_data(all)[i] != except)
+            return bridge_array_data(all)[i];
+    return NULL;
+}
+
+// Copies (Object.Instantiate) lose what Zenject injected (e.g. HMUI.ScrollView._platformHelper, used every frame: a
+// copy without it crashes the game). The menu's container injects them again, as BSML does on PC.
+static void *g_container;
+
+static int inject(void *go)
+{
+    void *args[1] = {go};
+    call("DiContainer.InjectGameObject", M("Zenject", "DiContainer", RVA_DI_INJECT_GAME_OBJECT), g_container, args);
+    return !g_err[0];
+}
+
+static void dont_unload(void *unity_object)
+{
+    int32_t flags = 32; // HideFlags.DontUnloadUnusedAsset
+    void *args[1] = {&flags};
+    if (unity_object)
+        call("Object.hideFlags", M("UnityEngine", "Object", RVA_OBJECT_SET_HIDE_FLAGS), unity_object, args);
+}
+
+// A Sprite from JPG/PNG bytes: Texture2D + ImageConversion.LoadImage + Sprite.Create (as CustomMaps' covers).
+static void *sprite_from_image(const unsigned char *bytes, size_t len)
+{
+    Il2CppClass *tex_k = bridge_find_class(NULL, "UnityEngine", "Texture2D");
+    void *tex = tex_k ? il2cpp.object_new(tex_k) : NULL;
+    int32_t w = 2, h = 2;
+    void *ctor_args[2] = {&w, &h};
+    if (!tex || (call("Texture2D..ctor", M("UnityEngine", "Texture2D", RVA_TEXTURE2D_CTOR), tex, ctor_args), g_err[0]))
+        return NULL;
+    uint32_t root = il2cpp.gchandle_new(tex, false);
+    Il2CppArray *arr = il2cpp.array_new(bridge_find_class(NULL, "System", "Byte"), (uintptr_t)len);
+    memcpy(bridge_array_data(arr), bytes, len);
+    void *load_args[2] = {tex, arr};
+    Il2CppObject *ok = call("ImageConversion.LoadImage", N("UnityEngine", "ImageConversion", "LoadImage", 2), NULL, load_args);
+    void *sprite = NULL;
+    if (ok && *(uint8_t *)il2cpp.object_unbox(ok)) {
+        Il2CppObject *bw = call("Texture.width", N("UnityEngine", "Texture", "get_width", 0), tex, NULL);
+        Il2CppObject *bh = call("Texture.height", N("UnityEngine", "Texture", "get_height", 0), tex, NULL);
+        int32_t tw = bw ? *(int32_t *)il2cpp.object_unbox(bw) : 0, th = bh ? *(int32_t *)il2cpp.object_unbox(bh) : 0;
+        struct { float x, y, w, h; } rect = {0, 0, (float)tw, (float)th};
+        Vec2 pivot = {0.5f, 0.5f};
+        void *sprite_args[3] = {tex, &rect, &pivot};
+        sprite = call("Sprite.Create", M("UnityEngine", "Sprite", RVA_SPRITE_CREATE), NULL, sprite_args);
+        dont_unload(tex);
+        dont_unload(sprite);
+    }
+    il2cpp.gchandle_free(root);
+    return sprite;
+}
+
+// --- The screen --------------------------------------------------------------------------------------------------
+
+static void *g_flow, *g_view, *g_table, *g_input, *g_keyboard_manager;
+static uint32_t g_flow_handle, g_view_handle;
+static void *g_sprites[20];
+static uint32_t g_sprite_handles[20];
+static int g_ok_listener_added;
+
+static int is_ours(void *table) { return table && table == g_table; }
+
+static void *cover_sprite(int i)
+{
+    if (i < 0 || i >= 20)
+        return NULL;
+    if (!g_sprites[i] && g_cover_bytes[i].data) {
+        g_sprites[i] = sprite_from_image(g_cover_bytes[i].data, g_cover_bytes[i].len);
+        if (g_sprites[i])
+            g_sprite_handles[i] = il2cpp.gchandle_new(g_sprites[i], false);
+        else
+            LOG("ui: cover %d: not an image the game can read", i);
+        free(g_cover_bytes[i].data); // tried once
+        g_cover_bytes[i].data = NULL;
+    }
+    return g_sprites[i];
+}
+
+static void set_title(const char *title)
+{
+    int32_t anim = 0;
+    void *args[2] = {il2cpp.string_new(title), &anim};
+    call("FlowCoordinator.SetTitle", M("HMUI", "FlowCoordinator", RVA_FLOW_SET_TITLE), g_flow, args);
+}
+
+static void on_keyboard_ok(void *context, const MethodInfo *method)
+{
+    (void)context;
+    (void)method;
+    if (!g_input || !g_flow)
+        return;
+    Il2CppString *s = (Il2CppString *)call("InputFieldView.text", M("HMUI", "InputFieldView", RVA_INPUT_GET_TEXT), g_input, NULL);
+    char text[256];
+    bridge_string_utf8(s, text, sizeof(text));
+    LOG("ui: keyboard OK, search text \"%s\"", text);
+    char title[300];
+    snprintf(title, sizeof(title), "Search: %s", text);
+    set_title(title);
+}
+
+// Builds the flow coordinator and its view once (they live as long as the menu scene; rooted with GC handles).
+static int build(void *main_flow)
+{
+    void *options = AT(main_flow, MAINFLOW_OPTIONS_VC, void *);
+    void *level_table = find_first("", "LevelCollectionTableView", NULL);
+    void *search = find_first("", "LevelSearchViewController", NULL);
+    void *search_input = search ? AT(search, SEARCH_INPUT, void *) : NULL;
+    g_keyboard_manager = find_first("", "UIKeyboardManager", NULL);
+    void *level_vc = find_first("", "LevelCollectionViewController", NULL);
+    g_container = level_vc ? AT(level_vc, LCVC_CONTAINER, void *) : NULL;
+    if (!g_container) {
+        LOG("ui: no DiContainer (LevelCollectionViewController %p)", level_vc);
+        return 0;
+    }
+    LOG("ui: templates: options %p, level table %p, search input %p, keyboard manager %p", options, level_table,
+        search_input, g_keyboard_manager);
+    if (!options || !level_table)
+        return 0;
+
+    // The view: a copy of the Options view without its tiles.
+    LOGD("ui: build: view");
+    void *args[1] = {game_object(options)};
+    void *view_go = call("Object.Instantiate", M("UnityEngine", "Object", RVA_OBJECT_INSTANTIATE), NULL, args);
+    if (!view_go)
+        return 0;
+    set_name(view_go, "BeatSaverView");
+    set_active(view_go, 0); // children copied in below must not run OnEnable before their fields are set
+    g_view = get_component(view_go, type_of("HMUI", "ViewController"));
+    g_view_handle = il2cpp.gchandle_new(g_view, false);
+    void *fargs[1] = {il2cpp.string_new("Wrapper")};
+    void *wrapper = call("Transform.Find", M("UnityEngine", "Transform", RVA_TRANSFORM_FIND), transform_of(view_go), fargs);
+    if (wrapper)
+        set_active(game_object(wrapper), 0);
+    void *view_t = transform_of(view_go);
+
+    // The list: a copy of the level list's table view.
+    LOGD("ui: build: list");
+    void *table_go = instantiate(game_object(level_table), view_t);
+    set_name(table_go, "BeatSaverTable");
+    g_table = get_component(table_go, type_of("", "LevelCollectionTableView"));
+    if (!g_table)
+        return 0;
+    void *alphabet = AT(g_table, LCTV_ALPHABET, void *);
+    if (alphabet)
+        set_active(game_object(alphabet), 0);
+    void *table_rt = transform_of(table_go);
+    set_vec2(table_rt, "set_anchorMin", 0, 0);
+    set_vec2(table_rt, "set_anchorMax", 1, 1);
+    set_vec2(table_rt, "set_pivot", 0.5f, 0.5f);
+    set_vec2(table_rt, "set_sizeDelta", -20, -12);
+    set_vec2(table_rt, "set_anchoredPosition", 0, -6);
+    set_active(table_go, 1);
+
+    // The search field: a copy of the search tab's.
+    LOGD("ui: build: search field");
+    if (search_input) {
+        void *input_go = instantiate(game_object(search_input), view_t);
+        set_name(input_go, "BeatSaverSearch");
+        g_input = get_component(input_go, type_of("HMUI", "InputFieldView"));
+        void *input_rt = transform_of(input_go);
+        set_vec2(input_rt, "set_anchorMin", 0.5f, 1);
+        set_vec2(input_rt, "set_anchorMax", 0.5f, 1);
+        set_vec2(input_rt, "set_pivot", 0.5f, 1);
+        set_vec2(input_rt, "set_anchoredPosition", 0, 0);
+        set_active(input_go, 1);
+    }
+
+    // Everything in the view gets what Zenject would have given it, before it is first enabled.
+    if (!inject(view_go))
+        return 0;
+
+    // The flow coordinator.
+    LOGD("ui: build: flow coordinator");
+    void *ctor_args[1] = {il2cpp.string_new("BeatSaverFlowCoordinator")};
+    Il2CppClass *go_k = bridge_find_class(NULL, "UnityEngine", "GameObject");
+    void *flow_go = il2cpp.object_new(go_k);
+    call("GameObject..ctor", M("UnityEngine", "GameObject", RVA_GO_CTOR_NAME), flow_go, ctor_args);
+    void *aargs[1] = {type_of("", "TestFlowCoordinator")};
+    g_flow = call("GameObject.AddComponent", M("UnityEngine", "GameObject", RVA_GO_ADD_COMPONENT), flow_go, aargs);
+    if (!g_flow)
+        return 0;
+    g_flow_handle = il2cpp.gchandle_new(g_flow, false);
+    if (!inject(flow_go))
+        return 0;
+    set_ref(g_flow, TESTFLOW_MAIN_VC, g_view);
+    uint8_t yes = 1;
+    void *bargs[1] = {&yes};
+    call("FlowCoordinator.showBackButton", M("HMUI", "FlowCoordinator", RVA_FLOW_SET_SHOW_BACK), g_flow, bargs);
+
+    // The table's data source is itself; our detours answer for it.
+    LOGD("ui: build: table's data source");
+    call("LevelCollectionTableView.Init", M("", "LevelCollectionTableView", RVA_LCTV_INIT), g_table, NULL);
+
+    if (g_keyboard_manager && !g_ok_listener_added) {
+        void *keyboard = call("UIKeyboardManager.keyboard", M("", "UIKeyboardManager", RVA_KEYBOARD_MANAGER_KEYBOARD),
+                              g_keyboard_manager, NULL);
+        Il2CppObject *action = bridge_new_delegate(bridge_find_class(NULL, "System", "Action"), (void *)on_keyboard_ok, NULL);
+        if (keyboard && action) {
+            void *kargs[1] = {action};
+            call("UIKeyboard.okButtonWasPressedEvent", M("HMUI", "UIKeyboard", RVA_KEYBOARD_ADD_OK), keyboard, kargs);
+            g_ok_listener_added = !g_err[0];
+        }
+    }
+    LOG("ui: screen built (flow %p, view %p, table %p, input %p)", g_flow, g_view, g_table, g_input);
+    return 1;
+}
+
+static int alive(void *unity_object)
+{
+    if (!unity_object)
+        return 0;
+    void *args[1] = {unity_object};
+    Il2CppObject *r = call("Object.op_Implicit", N("UnityEngine", "Object", "op_Implicit", 1), NULL, args);
+    return r && *(uint8_t *)il2cpp.object_unbox(r);
+}
+
+static void forget_screen(void)
+{
+    if (g_flow_handle)
+        il2cpp.gchandle_free(g_flow_handle);
+    if (g_view_handle)
+        il2cpp.gchandle_free(g_view_handle);
+    g_flow = g_view = g_table = g_input = NULL;
+    g_flow_handle = g_view_handle = 0;
+    g_ok_listener_added = 0;
+}
+
+static void reload_table(void)
+{
+    void *table_view = g_table ? AT(g_table, LCTV_TABLE_VIEW, void *) : NULL;
+    if (table_view)
+        call("TableView.ReloadData", M("HMUI", "TableView", RVA_TABLE_RELOAD), table_view, NULL);
+}
+
+// The table lays out rows for its visible size, which is zero until the view is on screen: reload once presented.
+static void on_presented(void *context, const MethodInfo *method)
+{
+    (void)context;
+    (void)method;
+    LOGD("ui: presented");
+    reload_table();
+}
+
+// Mod-menu button (main thread).
+static void open_screen(void *context)
+{
+    (void)context;
+    void *main_flow = g_cm.menu_flow_coordinator();
+    if (!main_flow)
+        return;
+    if (g_flow && !alive(g_flow))
+        forget_screen(); // the menu scene was reloaded
+    if (!g_flow && !build(main_flow)) {
+        LOG("ui: can't build the screen");
+        return;
+    }
+    LOGD("ui: SetTitle");
+    set_title(g_page_ready ? "BeatSaver: latest" : "BeatSaver: loading");
+    int32_t direction = 0; // Horizontal
+    uint8_t no = 0;
+    LOGD("ui: PresentFlowCoordinator");
+    // The delegate is stored by the flow coordinator before the next allocation that could collect it.
+    Il2CppObject *done = bridge_new_delegate(bridge_find_class(NULL, "System", "Action"), (void *)on_presented, NULL);
+    void *args[5] = {g_flow, done, &direction, &no, &no};
+    call("FlowCoordinator.PresentFlowCoordinator", M("HMUI", "FlowCoordinator", RVA_FLOW_PRESENT), main_flow, args);
+    LOG("ui: opened (%d maps)", g_page_ready ? g_page.count : 0);
+}
+
+// --- Detours -----------------------------------------------------------------------------------------------------
+
+typedef int32_t (*number_of_cells_fn)(void *self, const MethodInfo *mi);
+typedef float (*cell_size_fn)(void *self, int32_t idx, const MethodInfo *mi);
+typedef void *(*cell_for_idx_fn)(void *self, void *table_view, int32_t idx, const MethodInfo *mi);
+typedef void (*did_select_fn)(void *self, void *table_view, int32_t idx, const MethodInfo *mi);
+typedef void (*refresh_availability_fn)(void *self, const MethodInfo *mi);
+typedef void (*back_fn)(void *self, const MethodInfo *mi);
+static number_of_cells_fn orig_number_of_cells;
+static cell_size_fn orig_cell_size;
+static cell_for_idx_fn orig_cell_for_idx;
+static did_select_fn orig_did_select;
+static refresh_availability_fn orig_refresh_availability;
+static back_fn orig_back;
+
+static int32_t hook_number_of_cells(void *self, const MethodInfo *mi)
+{
+    if (!is_ours(self))
+        return orig_number_of_cells(self, mi);
+    LOGD("ui: NumberOfCells");
+    return g_page_ready ? g_page.count : 0;
+}
+
+static float hook_cell_size(void *self, int32_t idx, const MethodInfo *mi)
+{
+    if (!is_ours(self))
+        return orig_cell_size(self, idx, mi);
+    return AT(self, LCTV_CELL_HEIGHT, float);
+}
+
+static void *hook_cell_for_idx(void *self, void *table_view, int32_t idx, const MethodInfo *mi)
+{
+    if (!is_ours(self))
+        return orig_cell_for_idx(self, table_view, idx, mi);
+    LOGD("ui: CellForIdx %d", idx);
+    Il2CppString *reuse = AT(self, LCTV_CELL_REUSE_ID, Il2CppString *);
+    void *dargs[1] = {reuse};
+    void *cell = call("TableView.Dequeue", M("HMUI", "TableView", RVA_TABLE_DEQUEUE), table_view, dargs);
+    if (!cell) {
+        cell = instantiate(AT(self, LCTV_CELL_PREFAB, void *), NULL);
+        if (!cell)
+            return NULL;
+        call("TableCell.reuseIdentifier", M("HMUI", "TableCell", RVA_CELL_SET_REUSE_ID), cell, dargs);
+    }
+    if (idx < 0 || idx >= g_page.count)
+        return cell;
+    const BsMap *m = &g_page.maps[idx];
+    char author[400], duration[16], bpm[16];
+    snprintf(author, sizeof(author), "%s [%s]", m->song_author, m->mapper); // the cell's text has rich text off
+    snprintf(duration, sizeof(duration), "%d:%02d", m->duration / 60, m->duration % 60);
+    snprintf(bpm, sizeof(bpm), "%.0f", m->bpm);
+    set_text(AT(cell, CELL_NAME, void *), m->song_name);
+    set_text(AT(cell, CELL_AUTHOR, void *), author);
+    set_text(AT(cell, CELL_DURATION, void *), duration);
+    set_text(AT(cell, CELL_BPM, void *), bpm);
+    void *sprite = cover_sprite(idx);
+    if (!sprite)
+        sprite = AT(cell, CELL_DEFAULT_COVER, void *);
+    void *sargs[1] = {sprite};
+    if (AT(cell, CELL_COVER, void *))
+        call("Image.sprite", N("UnityEngine.UI", "Image", "set_sprite", 1), AT(cell, CELL_COVER, void *), sargs);
+    set_enabled(AT(cell, CELL_FAVORITE, void *), install_is_installed(m->hash)); // installed mark, for now
+    LOGD("ui: CellForIdx %d done (cell %p, sprite %p)", idx, cell, sprite);
+    if (AT(cell, CELL_PROMO_GO, void *))
+        set_active(AT(cell, CELL_PROMO_GO, void *), 0);
+    if (AT(cell, CELL_UPDATED_GO, void *))
+        set_active(AT(cell, CELL_UPDATED_GO, void *), 0);
+    return cell;
+}
+
+static void hook_did_select(void *self, void *table_view, int32_t idx, const MethodInfo *mi)
+{
+    if (!is_ours(self)) {
+        orig_did_select(self, table_view, idx, mi);
+        return;
+    }
+    if (idx >= 0 && idx < g_page.count) {
+        LOG("ui: selected %d: %s (%s)", idx, g_page.maps[idx].key, g_page.maps[idx].name);
+        char title[300];
+        snprintf(title, sizeof(title), "%s", g_page.maps[idx].song_name);
+        set_title(title);
+    }
+}
+
+static void hook_refresh_availability(void *self, const MethodInfo *mi)
+{
+    if (!is_ours(self))
+        orig_refresh_availability(self, mi);
+}
+
+static void hook_back(void *self, const MethodInfo *mi)
+{
+    if (!self || self != g_flow) {
+        orig_back(self, mi);
+        return;
+    }
+    LOG("ui: back");
+    if (g_keyboard_manager)
+        call("UIKeyboardManager.CloseKeyboard", M("", "UIKeyboardManager", RVA_KEYBOARD_MANAGER_CLOSE), g_keyboard_manager, NULL);
+    void *main_flow = g_cm.menu_flow_coordinator();
+    if (!main_flow)
+        return;
+    int32_t direction = 0;
+    uint8_t no = 0;
+    void *args[4] = {g_flow, &direction, NULL, &no};
+    call("FlowCoordinator.DismissFlowCoordinator", M("HMUI", "FlowCoordinator", RVA_FLOW_DISMISS), main_flow, args);
+}
+
+static int hook_rva(const char *name, uint32_t rva, void *replacement, void **orig)
+{
+    return hook_install(name, il2cpp_module.base + rva, replacement, orig) ? 0 : 1;
+}
+
+int ui_install_hooks(void)
+{
+    return hook_rva("LevelCollectionTableView::NumberOfCells", RVA_LCTV_NUMBER_OF_CELLS, (void *)hook_number_of_cells,
+                    (void **)&orig_number_of_cells) +
+           hook_rva("LevelCollectionTableView::CellSize", RVA_LCTV_CELL_SIZE, (void *)hook_cell_size, (void **)&orig_cell_size) +
+           hook_rva("LevelCollectionTableView::CellForIdx", RVA_LCTV_CELL_FOR_IDX, (void *)hook_cell_for_idx,
+                    (void **)&orig_cell_for_idx) +
+           hook_rva("LevelCollectionTableView::HandleDidSelectCellWithIndex", RVA_LCTV_DID_SELECT, (void *)hook_did_select,
+                    (void **)&orig_did_select) +
+           hook_rva("LevelCollectionTableView::RefreshLevelsAvailability", RVA_LCTV_REFRESH_AVAILABILITY,
+                    (void *)hook_refresh_availability, (void **)&orig_refresh_availability) +
+           hook_rva("FlowCoordinator::HandleScreenSystemBackButtonWasPressed", RVA_FLOW_BACK_HANDLER, (void *)hook_back,
+                    (void **)&orig_back);
+}
+
+// --- Plugin thread -----------------------------------------------------------------------------------------------
+
+typedef struct {
+    Bytes *b;
+    size_t cap;
+} BytesSink;
+
+static int bytes_sink(void *ctx, const void *data, size_t size)
+{
+    BytesSink *s = ctx;
+    if (s->b->len + size > 1024 * 1024)
+        return 1;
+    if (s->b->len + size > s->cap) {
+        size_t cap = s->cap ? s->cap * 2 : 64 * 1024;
+        while (cap < s->b->len + size)
+            cap *= 2;
+        unsigned char *p = realloc(s->b->data, cap);
+        if (!p)
+            return 1;
+        s->b->data = p;
+        s->cap = cap;
+    }
+    memcpy(s->b->data + s->b->len, data, size);
+    s->b->len += size;
+    return 0;
+}
+
+void ui_start(void)
+{
+    if (g_cm.add_menu_button("BeatSaver", open_screen, NULL) != 0)
+        LOG("ui: can't add the mod-menu button");
+    char err[200];
+    if (bs_get_latest(NULL, &g_page, err, sizeof(err)) != 0) {
+        LOG("ui: latest: %s", err);
+        return;
+    }
+    int covers = 0;
+    for (int i = 0; i < g_page.count && i < 20; i++) {
+        if (!g_page.maps[i].cover_url[0])
+            continue;
+        BytesSink s = {&g_cover_bytes[i], 0};
+        HttpsResult r;
+        https_get(g_page.maps[i].cover_url, bytes_sink, &s, &r);
+        if (r.rc != 0 || r.status != 200) {
+            free(g_cover_bytes[i].data);
+            g_cover_bytes[i].data = NULL;
+            g_cover_bytes[i].len = 0;
+        } else {
+            covers++;
+        }
+    }
+    __atomic_store_n(&g_page_ready, 1, __ATOMIC_RELEASE);
+    LOG("ui: latest page ready: %d maps, %d covers", g_page.count, covers);
+}

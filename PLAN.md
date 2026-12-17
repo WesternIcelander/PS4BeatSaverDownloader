@@ -164,7 +164,9 @@ GC handles for objects only C holds, no Tasks built in C, network and disk work 
 6. **"Already have it" index.** Know which BeatSaver hashes are installed (from CustomMaps'
    `/data/beatsaber/custommaps/hash-cache.tsv` if present, else hash ourselves), so lists can mark them and Download
    is skipped.
-7. **In-game UI: list.** A "BeatSaver" entry in CustomMaps' mod menu opens a screen with the latest maps: cover, name, mapper, BPM, rating,
+7. **In-game UI: list.** Trial version works on the console (2026-12-17, `src/ui.c`; see docs/recon.md): screen,
+   back button, latest maps with covers, selection, the game's keyboard. Still to do: paging, installed mark,
+   loading state, layout polish. A "BeatSaver" entry in CustomMaps' mod menu opens a screen with the latest maps: cover, name, mapper, BPM, rating,
    difficulties, installed mark. Paging. Built from the game's own view controllers and cells.
 8. **In-game UI: detail and download.** Selecting a map shows its details and a Download button with progress and
    Cancel; errors (no network, BeatSaver down, disk full, unsupported map: 360-only, Noodle/Mapping Extensions) as
