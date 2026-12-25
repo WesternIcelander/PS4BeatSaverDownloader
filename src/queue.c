@@ -222,7 +222,8 @@ static void run(const Request *job)
         st == INSTALL_OK ? out.folder : st == INSTALL_FAILED ? err : "");
 }
 
-// The queue file: one request per line ("<key>", "<http(s) URL> [hash]" or "playlist <http(s) URL of a .bplist>");
+// The queue file: one request per line ("<key>", "<http(s) URL> [hash]" or "playlist <http(s) URL of a .bplist, or
+// the path of one under /data/beatsaber/Playlists>");
 // read once, then deleted.
 static void read_queue_file(void)
 {

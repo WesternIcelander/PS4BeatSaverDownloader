@@ -258,9 +258,15 @@ download of more than 50 maps asks first (the button's first press says how many
 | P2 | Playlist requests (`src/playlist.c`, API version 3: request/status/cancel, queue file `playlist <url>`): fetch the .bplist, save it into `/data/beatsaber/Playlists/BeatSaver/BeatSaver - <title>.bplist` (as on PC; other hosts `Playlists/<title>.bplist`), reload, then install the missing maps by exact hash (`r2cdn.beatsaver.com/<hash>.zip`), one per worker turn so single maps go first. 429: wait 10 s, retry once | ✅ (console: Curator's Picks November 2026 saved, all 10 maps installed; Cancel on a 29-map playlist stopped mid-map) |
 | P3 | Screen: a "Playlists" tab (curated playlists; with search text, playlist search), playlist rows (maps, owner, total time, heart = on the console), details (owner, curated, maps/mappers, time, votes, description), Download / Update / Cancel with "map 3 of 20" progress, the >50 question | ✅ (console: curated list, details, the 102-map question, progress, Update) |
 | P4 | CustomMaps shows the packs (848f00b; pack id `custom_levelpack_Playlist_<path under Playlists>`). A saved playlist gets "Play" (Solo on its pack, via `BeatmapLevelsModel.GetLevelPack`) and "Update" (fetch again, get missing maps) | ✅ (console) |
+| P5 | **Get missing maps** (Siggi, 2026-12-25): an "On console" tab lists the playlist files CustomMaps reads (`Playlists/` and its folders, one level deep; search text filters by title), rows with "N maps, M missing" or "all here" and the pack's cover. Details: on the console / missing / the game's own levels, the file. "Play" + "Get M missing" (a playlist request with the file's path: only its missing maps, the file is left as it is; >50 asks), "Missing map 2 of 5" progress, Cancel | ✅ (console: 33 playlists scanned in 50 ms; a test playlist's 3 missing maps installed and the built-in song skipped, then Play opened its pack; a 60-map one asked first, Cancel stopped it after 2) |
 
-Later / maybe: curated and ranked lists, playlists (`.bplist`), updating a map to its latest version, deleting maps,
-a "more by this mapper" link, one-click from BeatSaver's site (no: needs a PC-side helper).
+Polish (2026-12-25): the main button (Download / Play / Cancel) is a copy of the game's filled Play button
+(`StandardLevelDetailView._actionButton`), the second one keeps the Practice look; playlist rows hide the cell's
+`BpmIcon`. Checked on the console.
+
+Later / maybe: curated and ranked map lists, updating a map to its latest version, a "more by this mapper" link,
+preview audio, one-click from BeatSaver's site (no: needs a PC-side helper). Done since: playlists, deleting maps
+(CustomMaps), curated playlists.
 
 ## Risks
 

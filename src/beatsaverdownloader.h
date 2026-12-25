@@ -81,6 +81,8 @@ typedef int (*beatsaverdownloader_request_cancel_fn)(int id);
 // requested meanwhile go first. A playlist with thousands of maps is allowed: ask the player first. Returns a playlist
 // request id (> 0, its own numbering) or an error above; asking again for a URL whose request hasn't finished returns
 // the same id. At most 8 playlist requests are kept.
+// url may also be the path of a playlist file already on the console (under /data/beatsaber/Playlists/): then only
+// its missing maps are installed, and the file is left as it is.
 int beatsaverdownloader_request_playlist(const char *url);
 typedef int (*beatsaverdownloader_request_playlist_fn)(const char *url);
 

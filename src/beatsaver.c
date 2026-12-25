@@ -210,7 +210,8 @@ static void lower(char *s)
             *s = (char)(*s + 32);
 }
 
-int bs_parse_bplist(const char *text, size_t len, char *title, size_t title_cap, BsPlaylistSong **songs, int *count,
+int bs_parse_bplist(const char *text, size_t len, char *title, size_t title_cap, char *author, size_t author_cap,
+                    BsPlaylistSong **songs, int *count,
                     char *err, size_t errcap)
 {
     *songs = NULL;
@@ -225,6 +226,8 @@ int bs_parse_bplist(const char *text, size_t len, char *title, size_t title_cap,
     const CmJsonNode *root = g_cm.json_root(json);
     const CmJsonNode *list = get(root, "songs");
     get_str(root, "playlistTitle", title, title_cap);
+    if (author)
+        get_str(root, "playlistAuthor", author, author_cap);
     int rc = -1;
     if (!list || list->type != CM_JSON_ARRAY) {
         snprintf(err, errcap, "not a playlist (no songs)");

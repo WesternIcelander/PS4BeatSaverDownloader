@@ -84,8 +84,9 @@ int bs_parse_map_json(const char *text, size_t len, BsMap *map, char *err, size_
 int bs_parse_page_json(const char *text, size_t len, BsPage *page, char *err, size_t errcap);
 int bs_parse_playlist(const CmJsonNode *obj, BsPlaylist *pl);
 int bs_parse_playlist_page_json(const char *text, size_t len, BsPlaylistPage *page, char *err, size_t errcap);
-// A .bplist: its title and songs (malloc'd array in *songs, the caller frees it). 0 on success.
-int bs_parse_bplist(const char *text, size_t len, char *title, size_t title_cap, BsPlaylistSong **songs, int *count,
+// A .bplist: its title, author (may be NULL) and songs (malloc'd array in *songs, the caller frees it). 0 on success.
+int bs_parse_bplist(const char *text, size_t len, char *title, size_t title_cap, char *author, size_t author_cap,
+                    BsPlaylistSong **songs, int *count,
                     char *err, size_t errcap);
 
 // The folder name BeatSaverDownloader on PC uses: "<key> (<songName> - <levelAuthorName>)" with the characters

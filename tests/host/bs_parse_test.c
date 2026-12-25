@@ -139,7 +139,7 @@ int main(int argc, char **argv)
             char title[128];
             BsPlaylistSong *songs;
             int count;
-            if (bs_parse_bplist(text, len, title, sizeof(title), &songs, &count, err, sizeof(err)) == 0) {
+            if (bs_parse_bplist(text, len, title, sizeof(title), NULL, 0, &songs, &count, err, sizeof(err)) == 0) {
                 printf("# ");
                 fputs(title, stdout); // field() starts with a tab
                 printf("\t%d\n", count);

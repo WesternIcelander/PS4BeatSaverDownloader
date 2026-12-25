@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 #include <orbis/libkernel.h>
 
@@ -49,10 +50,15 @@ int playlist_init(void)
     return 0;
 }
 
+static int is_local(const char *url) { return strncmp(url, PLAYLISTS_DIR "/", sizeof(PLAYLISTS_DIR)) == 0; }
+
 int playlist_request(const char *url)
 {
-    if (!url || (strncmp(url, "https://", 8) != 0 && strncmp(url, "http://", 7) != 0) ||
-        strlen(url) >= sizeof(g_pl[0].url) || strchr(url, ' ') || strchr(url, '\n'))
+    // A local path may hold spaces ("BeatSaver - Curator's Picks.bplist"), a URL may not.
+    if (!url || strlen(url) >= sizeof(g_pl[0].url) || strchr(url, '\n') || strchr(url, '\r'))
+        return BEATSAVERDOWNLOADER_ERR_ARGUMENT;
+    if (is_local(url) ? strstr(url, "/..") != NULL
+                      : (strncmp(url, "https://", 8) != 0 && strncmp(url, "http://", 7) != 0) || strchr(url, ' '))
         return BEATSAVERDOWNLOADER_ERR_ARGUMENT;
     if (!__atomic_load_n(&g_ok, __ATOMIC_ACQUIRE))
         return BEATSAVERDOWNLOADER_ERR_NOT_RUNNING;
@@ -178,9 +184,65 @@ static int write_file(const char *path, const char *data, size_t len)
     return rc;
 }
 
+#define MAX_LOCAL_BYTES (16 * 1024 * 1024) // as CustomMaps reads them (covers make big files)
+
+// A whole file into a malloc'd, NUL-terminated buffer. 0 on success.
+static int read_whole(const char *path, char **data, size_t *len)
+{
+    *data = NULL;
+    *len = 0;
+    int fd = bfs_open_read(path);
+    if (fd < 0)
+        return -1;
+    int64_t size = bfs_size(fd);
+    char *buf = size >= 0 && size <= MAX_LOCAL_BYTES ? malloc((size_t)size + 1) : NULL;
+    int rc = -1;
+    if (buf && bfs_pread(fd, buf, (size_t)size, 0) == size) {
+        buf[size] = 0;
+        *data = buf;
+        *len = (size_t)size;
+        buf = NULL;
+        rc = 0;
+    }
+    free(buf);
+    bfs_close(fd);
+    return rc;
+}
+
+// A playlist already on the console: read it, nothing to save. 0 on success (g_songs filled).
+static int open_local(const PlRequest *job)
+{
+    char err[160] = "", title[128] = "";
+    char *data;
+    size_t len;
+    if (read_whole(job->url, &data, &len) != 0) {
+        end(job->id, BEATSAVERDOWNLOADER_FAILED, "can't read the playlist file");
+        return -1;
+    }
+    int rc = bs_parse_bplist(data, len, title, sizeof(title), NULL, 0, &g_songs, &g_song_count, err, sizeof(err));
+    free(data);
+    if (rc != 0) {
+        end(job->id, BEATSAVERDOWNLOADER_FAILED, err[0] ? err : "not a playlist");
+        return -1;
+    }
+    LOG("playlist: #%d \"%s\": %d songs (on the console)", job->id, title, g_song_count);
+    scePthreadMutexLock(&g_lock);
+    PlRequest *r = slot(job->id);
+    if (r->id == job->id) {
+        snprintf(r->st.title, sizeof(r->st.title), "%s", title);
+        snprintf(r->st.file, sizeof(r->st.file), "%s", job->url);
+        r->st.maps = g_song_count;
+        r->st.state = BEATSAVERDOWNLOADER_DOWNLOADING;
+    }
+    scePthreadMutexUnlock(&g_lock);
+    return 0;
+}
+
 // Fetches and saves the playlist. 0 on success (g_songs filled).
 static int fetch(const PlRequest *job)
 {
+    if (is_local(job->url))
+        return open_local(job);
     char err[160] = "", title[128] = "", path[256];
     char *data = NULL;
     size_t len = 0;
@@ -191,7 +253,7 @@ static int fetch(const PlRequest *job)
         got = bs_get_raw(job->url, &data, &len, err, sizeof(err));
     }
     if (got != 0 ||
-        bs_parse_bplist(data, len, title, sizeof(title), &g_songs, &g_song_count, err, sizeof(err)) != 0) {
+        bs_parse_bplist(data, len, title, sizeof(title), NULL, 0, &g_songs, &g_song_count, err, sizeof(err)) != 0) {
         free(data);
         end(job->id, BEATSAVERDOWNLOADER_FAILED, err[0] ? err : "can't fetch the playlist");
         return -1;
@@ -342,4 +404,92 @@ int playlist_step(void)
     }
     install_song(job.id, job.st.done);
     return 1;
+}
+
+// --- Playlists on the console ------------------------------------------------------------------------------------
+
+int playlist_read_local(const char *path, PlaylistLocal *pl)
+{
+    memset(pl, 0, sizeof(*pl));
+    snprintf(pl->path, sizeof(pl->path), "%s", path);
+    char *data, err[160];
+    size_t len;
+    if (read_whole(path, &data, &len) != 0)
+        return -1;
+    BsPlaylistSong *songs = NULL;
+    int count = 0;
+    int rc = bs_parse_bplist(data, len, pl->title, sizeof(pl->title), pl->author, sizeof(pl->author), &songs, &count,
+                             err, sizeof(err));
+    free(data);
+    if (rc != 0) {
+        LOG("playlist: %s: %s", path, err);
+        return -1;
+    }
+    pl->maps = count;
+    for (int i = 0; i < count; i++) {
+        if (!songs[i].hash[0] && !songs[i].key[0])
+            pl->builtin++;
+        else if (!songs[i].hash[0] || !install_is_installed(songs[i].hash))
+            pl->missing++;
+    }
+    free(songs);
+    if (!pl->title[0]) { // the file name, without folder and extension
+        const char *name = strrchr(path, '/');
+        snprintf(pl->title, sizeof(pl->title), "%s", name ? name + 1 : path);
+        char *dot = strrchr(pl->title, '.');
+        if (dot && dot != pl->title)
+            *dot = 0;
+    }
+    return 0;
+}
+
+typedef struct {
+    char (*paths)[256];
+    int count, max;
+    const char *dir; // being listed
+    int depth;
+} ScanCtx;
+
+static int is_playlist_name(const char *name)
+{
+    size_t n = strlen(name);
+    return (n > 7 && strcasecmp(name + n - 7, ".bplist") == 0) || (n > 5 && strcasecmp(name + n - 5, ".json") == 0);
+}
+
+static void on_scan_entry(const char *name, int is_dir, void *vctx)
+{
+    ScanCtx *c = vctx;
+    char path[256];
+    if ((size_t)snprintf(path, sizeof(path), "%s/%s", c->dir, name) >= sizeof(path))
+        return;
+    if (is_dir) {
+        if (c->depth > 0 || name[0] == '.')
+            return;
+        const char *dir = c->dir;
+        c->dir = path;
+        c->depth++;
+        bfs_list(path, on_scan_entry, c);
+        c->depth--;
+        c->dir = dir;
+    } else if (is_playlist_name(name) && c->count < c->max) {
+        memcpy(c->paths[c->count++], path, sizeof(path));
+    }
+}
+
+static int cmp_path(const void *a, const void *b) { return strcasecmp((const char *)a, (const char *)b); }
+
+int playlist_scan(PlaylistLocal *out, int max)
+{
+    ScanCtx c = {.paths = malloc(sizeof(*c.paths) * (size_t)(max > 0 ? max : 1)), .max = max, .dir = PLAYLISTS_DIR};
+    if (!c.paths)
+        return 0;
+    bfs_list(PLAYLISTS_DIR, on_scan_entry, &c);
+    qsort(c.paths, (size_t)c.count, sizeof(*c.paths), cmp_path);
+    int n = 0;
+    for (int i = 0; i < c.count; i++)
+        if (playlist_read_local(c.paths[i], &out[n]) == 0)
+            n++;
+    free(c.paths);
+    LOG("playlist: %d playlist files on the console", n);
+    return n;
 }

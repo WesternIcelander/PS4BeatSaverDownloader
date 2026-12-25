@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 #include <orbis/libkernel.h>
 
@@ -61,6 +62,8 @@
 #define SEARCH_INPUT            0x98  // LevelSearchViewController._searchTextInputFieldView
 #define GSVC_SELECTION          0x78  // GameplaySetupViewController._selectionSegmentedControl (the sort's template)
 #define SEGMENTED_SELECTED      0x60  // SegmentedControl._selectedCellNumber
+#define PACK_COVER              0x28  // BeatmapLevelPack.coverImage
+#define DETAIL_ACTION_BUTTON    0x20  // StandardLevelDetailView._actionButton (the filled Play button)
 #define LCVC_CONTAINER          0x90  // LevelCollectionViewController._container ([Inject] DiContainer)
 
 // Methods with same-arity overloads, by 2.04 dump address.
@@ -127,6 +130,10 @@ typedef struct {
     int is_pl;
     BsPlaylist pl;     // is_pl
     int saved;         // is_pl: its .bplist is on the console
+    int local;         // is_pl: a playlist file on the console ("On console"; pl.id is made from its path)
+    char path[256];    // local: the file
+    int missing;       // local: its custom maps that aren't installed
+    int builtin;       // local: its songs that aren't custom maps
     int cover_state;
     unsigned char *cover; // COVER_BYTES: from the loader, freed once made into a sprite
     size_t cover_len;
@@ -137,9 +144,9 @@ typedef struct {
 static Item g_items[LIST_MAX];
 static int g_count;          // filled items (written under the lock; read atomically)
 static int g_list_gen;
-enum { SORT_NEWEST, SORT_RELEVANCE, SORT_RATING, SORT_PLAYLISTS, SORT_COUNT };
-static const char *const k_sort_label[SORT_COUNT] = {"Newest", "Best match", "Top rated", "Playlists"};
-static const char *const k_sort_api[SORT_COUNT] = {"Latest", "Relevance", "Rating", ""};
+enum { SORT_NEWEST, SORT_RELEVANCE, SORT_RATING, SORT_PLAYLISTS, SORT_LOCAL, SORT_COUNT };
+static const char *const k_sort_label[SORT_COUNT] = {"Newest", "Best match", "Top rated", "Playlists", "On console"};
+static const char *const k_sort_api[SORT_COUNT] = {"Latest", "Relevance", "Rating", "", ""};
 static int g_list_sort;      // SORT_*
 static int g_list_search;    // 0: /maps/latest (newest, no text), 1: /search/text with g_list_query and g_list_sort
 static char g_list_query[128];
@@ -353,11 +360,21 @@ static const char *mapper_of(const BsMap *m) { return m->mapper[0] ? m->mapper :
 static int is_ours(void *table) { return table && table == g_table; }
 
 // A sprite for item i's cover once its bytes are here (main thread).
+// The cover CustomMaps gave the pack of a playlist file (its own sprite: never destroyed here), or NULL.
+static void *pack_of(const char *path);
+static void *pack_cover(const char *path)
+{
+    void *pack = pack_of(path);
+    return pack ? AT(pack, PACK_COVER, void *) : NULL;
+}
+
 static void *cover_sprite(int i)
 {
     if (i < 0 || i >= list_count())
         return NULL;
     Item *it = &g_items[i];
+    if (it->local)
+        return pack_cover(it->path);
     if (it->sprite)
         return it->sprite;
     unsigned char *bytes = NULL;
@@ -457,7 +474,14 @@ static void list_title(char *out, size_t cap)
     snprintf(query, sizeof(query), "%s", g_list_query);
     int search = g_list_search, sort = g_list_sort;
     LIST_UNLOCK();
-    if (sort == SORT_PLAYLISTS && query[0])
+    if (sort == SORT_LOCAL) {
+        snprintf(out, cap, "Playlists on this console%s%s", query[0] ? ": " : "", query);
+        if (n == 0 && !loading && !err[0]) {
+            size_t len = strlen(out);
+            snprintf(out + len, cap - len, query[0] ? " (nothing found)" : " (none yet)");
+            return;
+        }
+    } else if (sort == SORT_PLAYLISTS && query[0])
         snprintf(out, cap, "Playlists: %s", query);
     else if (sort == SORT_PLAYLISTS)
         snprintf(out, cap, "BeatSaver: curated playlists");
@@ -485,6 +509,7 @@ static void set_title(const char *title)
 
 static void *g_detail;  // its ViewController
 static uint32_t g_detail_handle;
+static void *g_default_cover; // the level cell's default cover (a game asset)
 static void *g_d_cover, *g_d_title, *g_d_info, *g_d_status, *g_d_button, *g_d_button_text;
 static void *g_d_button2, *g_d_button2_text; // "Update", next to "Play" for a saved playlist
 static int g_two_buttons = -1;               // the layout shown
@@ -494,9 +519,15 @@ static int g_have_sel;
 static int g_sel_is_pl;      // a playlist is shown (g_sel_pl)
 static BsPlaylist g_sel_pl;
 static int g_sel_pl_saved;
+static int g_sel_local;      // a playlist file on the console: g_sel_path, g_sel_missing, g_sel_builtin
+static char g_sel_path[256];
+static int g_sel_missing, g_sel_builtin;
 static int g_pl_armed;       // the playlist whose big download was asked about (press again), or 0
 #define PL_ASK_ABOVE 50      // more maps than this: the first press asks (Siggi, 2026-12-17)
-static char g_last_status[200], g_last_label[32];
+static char g_last_status[200], g_last_label[32], g_last_label2[32];
+
+// What a playlist request is made with: the .bplist's URL, or the file on the console.
+static const char *sel_pl_url(void) { return g_sel_local ? g_sel_path : g_sel_pl.download_url; }
 
 typedef struct {
     char key[16];
@@ -698,34 +729,45 @@ static void open_solo(void *main_flow, void *pack, void *level)
     call("FlowCoordinator.DismissFlowCoordinator", M("HMUI", "FlowCoordinator", RVA_FLOW_DISMISS), main_flow, dargs);
 }
 
-// The saved playlist's pack in Custom Levels (CustomMaps: "custom_levelpack_Playlist_" + its path under Playlists).
+// The pack CustomMaps made for a playlist file ("custom_levelpack_Playlist_" + its path under Playlists), or NULL.
+static void *pack_of(const char *path)
+{
+    void *main_flow = g_cm.menu_flow_coordinator();
+    void *model = main_flow ? AT(main_flow, MAINFLOW_LEVELS_MODEL, void *) : NULL;
+    if (!model)
+        return NULL;
+    char pack_id[340];
+    const char *rel = strncmp(path, PLAYLISTS_DIR "/", sizeof(PLAYLISTS_DIR)) == 0 ? path + sizeof(PLAYLISTS_DIR) : path;
+    snprintf(pack_id, sizeof(pack_id), "custom_levelpack_Playlist_%s", rel);
+    void *args[1] = {il2cpp.string_new(pack_id)};
+    return call("BeatmapLevelsModel.GetLevelPack", M("", "BeatmapLevelsModel", RVA_LEVELS_GET_PACK), model, args);
+}
+
+// The saved playlist's pack in Custom Levels.
 static void play_playlist(void)
 {
     void *main_flow = g_cm.menu_flow_coordinator();
     if (!main_flow)
         return;
     const BsPlaylist *p = &g_sel_pl;
-    char path[300], pack_id[340];
+    char path[300];
     UiPlRequest *r = pl_request_for(p->id);
     BeatSaverDownloaderPlaylistStatus st;
     st.size = sizeof(st);
-    if (r && playlist_status(r->id, &st) == 0 && st.file[0]) // the name it was saved under (its own title)
+    if (g_sel_local)
+        snprintf(path, sizeof(path), "%s", g_sel_path);
+    else if (r && playlist_status(r->id, &st) == 0 && st.file[0]) // the name it was saved under (its own title)
         snprintf(path, sizeof(path), "%s", st.file);
     else
         playlist_path(p->download_url, p->name, path, sizeof(path));
-    const char *rel = strncmp(path, PLAYLISTS_DIR "/", sizeof(PLAYLISTS_DIR)) == 0 ? path + sizeof(PLAYLISTS_DIR) : path;
-    snprintf(pack_id, sizeof(pack_id), "custom_levelpack_Playlist_%s", rel);
-    void *model = AT(main_flow, MAINFLOW_LEVELS_MODEL, void *);
-    void *args[1] = {il2cpp.string_new(pack_id)};
-    void *pack = model ? call("BeatmapLevelsModel.GetLevelPack", M("", "BeatmapLevelsModel", RVA_LEVELS_GET_PACK), model, args)
-                       : NULL;
+    void *pack = pack_of(path);
     if (!pack) {
-        LOG("ui: play playlist: no pack \"%s\"", pack_id);
+        LOG("ui: play playlist: no pack for %s", path);
         set_text(g_d_status, "Not in Custom Levels yet: try again in a moment");
         snprintf(g_last_status, sizeof(g_last_status), "-");
         return;
     }
-    LOG("ui: play playlist %d (%s)", p->id, pack_id);
+    LOG("ui: play playlist %d (%s)", p->id, path);
     open_solo(main_flow, pack, NULL);
 }
 
@@ -742,7 +784,7 @@ static void pl_download(void)
     const BsPlaylist *p = &g_sel_pl;
     UiPlRequest *r = pl_request_for(p->id);
     g_pl_armed = 0;
-    int id = playlist_request(p->download_url);
+    int id = playlist_request(sel_pl_url());
     LOG("ui: download playlist %d (%s) -> request %d", p->id, p->name, id);
     if (id > 0) {
         if (!r)
@@ -754,13 +796,20 @@ static void pl_download(void)
     update_status();
 }
 
-// The second button (a saved playlist): fetch it again and get the maps it is missing.
+// The second button: a saved playlist from BeatSaver is fetched again, then gets the maps it is missing; a playlist
+// file on the console only gets its missing maps (more than PL_ASK_ABOVE: the first press asks).
 static void on_update(void *context, const MethodInfo *method)
 {
     (void)context;
     (void)method;
-    if (g_have_sel && g_sel_is_pl && !pl_running())
-        pl_download();
+    if (!g_have_sel || !g_sel_is_pl || pl_running())
+        return;
+    if (g_sel_local && g_sel_missing > PL_ASK_ABOVE && g_pl_armed != g_sel_pl.id) {
+        g_pl_armed = g_sel_pl.id;
+        update_status();
+        return;
+    }
+    pl_download();
 }
 
 static void pl_button(void)
@@ -867,6 +916,7 @@ static int build_detail(void *options, void *level_table)
     void *prefab = AT(level_table, LCTV_CELL_PREFAB, void *);
     void *text_template = prefab ? AT(prefab, CELL_NAME, void *) : NULL;
     void *cover_template = prefab ? AT(prefab, CELL_COVER, void *) : NULL;
+    g_default_cover = prefab ? AT(prefab, CELL_DEFAULT_COVER, void *) : NULL;
     if (!text_template || !cover_template) {
         LOG("ui: detail: no text or cover template");
         return 0;
@@ -898,11 +948,17 @@ static int build_detail(void *options, void *level_table)
         set_int(g_d_info, "TMPro", "TMP_Text", "set_maxVisibleLines", 99);
     }
 
+    // As the game shows a level: the filled Play button (Download/Play/Cancel), the Practice look for the second one.
     void *practice = find_button("PracticeButton");
+    void *detail_view = find_first("", "StandardLevelDetailView", NULL);
+    void *action = detail_view ? AT(detail_view, DETAIL_ACTION_BUTTON, void *) : NULL;
+    if (!action)
+        LOG("ui: detail: no Play button to copy, using the Practice look");
     if (practice) {
-        make_button(t, practice, "DownloadButton", (void *)on_download, &g_d_button, &g_d_button_text);
+        make_button(t, action ? action : practice, "DownloadButton", (void *)on_download, &g_d_button, &g_d_button_text);
         make_button(t, practice, "UpdateButton", (void *)on_update, &g_d_button2, &g_d_button2_text);
         set_text(g_d_button2_text, "Update");
+        snprintf(g_last_label2, sizeof(g_last_label2), "Update");
     } else {
         LOG("ui: detail: no PracticeButton to copy");
     }
@@ -953,11 +1009,37 @@ static void show_playlist(int idx)
 {
     g_sel_pl = g_items[idx].pl;
     g_sel_pl_saved = g_items[idx].saved;
+    g_sel_local = g_items[idx].local;
+    snprintf(g_sel_path, sizeof(g_sel_path), "%s", g_items[idx].path);
+    g_sel_missing = g_items[idx].missing;
+    g_sel_builtin = g_items[idx].builtin;
     const BsPlaylist *p = &g_sel_pl;
     set_text(g_d_title, p->name);
     char info[1600];
     size_t n = 0;
 #define ADD(...) n += (size_t)snprintf(info + n, n < sizeof(info) ? sizeof(info) - n : 0, __VA_ARGS__)
+    if (g_sel_local) {
+        if (p->owner[0]) {
+            ADD("playlist by <color=#89ff89>");
+            n = add_plain(info, n, sizeof(info), p->owner, 60, 1);
+            ADD("</color>\n");
+        }
+        int custom = p->maps - g_sel_builtin;
+        ADD("%d map%s", p->maps, p->maps == 1 ? "" : "s");
+        if (g_sel_builtin)
+            ADD(" (%d of them the game's own)", g_sel_builtin);
+        ADD("\n");
+        if (custom > 0)
+            ADD("%d on this console, %s%d missing%s\n", custom - g_sel_missing,
+                g_sel_missing ? "<color=#ffd35a>" : "", g_sel_missing, g_sel_missing ? "</color>" : "");
+        const char *rel = strncmp(g_sel_path, PLAYLISTS_DIR "/", sizeof(PLAYLISTS_DIR)) == 0
+                              ? g_sel_path + sizeof(PLAYLISTS_DIR) : g_sel_path;
+        ADD("\n<color=#aaaaaa>Playlists/");
+        n = add_plain(info, n, sizeof(info), rel, 200, 1);
+        ADD("</color>");
+        set_text(g_d_info, info);
+        return;
+    }
     ADD("playlist by <color=#89ff89>%s</color>%s\n", p->owner, p->curated ? "   <color=#ffd35a>Curated</color>" : "");
     ADD("%d map%s by %d mapper%s, ", p->maps, p->maps == 1 ? "" : "s", p->mappers, p->mappers == 1 ? "" : "s");
     if (p->duration >= 3600)
@@ -986,9 +1068,11 @@ static void show_details(int idx)
     if (g_pl_armed && (!g_sel_is_pl || g_items[idx].pl.id != g_pl_armed))
         g_pl_armed = 0;
     if (g_sel_is_pl) {
+        void *sprite = cover_sprite(idx);
+        if (!sprite && g_items[idx].local) // a playlist without an image: the default cover, as its row
+            sprite = g_default_cover;
         if (g_d_cover)
             set_active(game_object(g_d_cover), 1);
-        void *sprite = cover_sprite(idx);
         if (g_d_cover) {
             void *sargs[1] = {sprite ? sprite : NULL};
             if (sprite)
@@ -1055,6 +1139,7 @@ static void detail_clear(void)
     g_selected = -1;
     g_have_sel = 0;
     g_sel_is_pl = 0;
+    g_sel_local = 0;
     g_pl_armed = 0;
     if (!g_detail)
         return;
@@ -1074,7 +1159,7 @@ static void detail_clear(void)
 // Button and status line for the selected map (main thread; also from the frame hook).
 static int g_last_interactable = -1;
 
-static void pl_status(char *status, size_t scap, char *label, size_t lcap)
+static void pl_status(char *status, size_t scap, char *label, size_t lcap, char *label2, size_t l2cap)
 {
     const BsPlaylist *p = &g_sel_pl;
     UiPlRequest *r = pl_request_for(p->id);
@@ -1088,7 +1173,14 @@ static void pl_status(char *status, size_t scap, char *label, size_t lcap)
             snprintf(status, scap, "Waiting for the downloads before it");
         else if (st.state == BEATSAVERDOWNLOADER_LOOKING_UP)
             snprintf(status, scap, "Asking BeatSaver");
-        else if (st.map_total && st.current[0])
+        else if (g_sel_local) { // the maps already here go by in no time: count the missing ones
+            int k = st.installed + st.failed + 1, of = g_sel_missing > 0 ? g_sel_missing : 1;
+            if (st.map_total && st.current[0])
+                snprintf(status, scap, "Missing map %d of %d: %.60s (%d%%)", k > of ? of : k, of, st.current,
+                         (int)(st.map_done * 100 / st.map_total));
+            else
+                snprintf(status, scap, "Missing map %d of %d", k > of ? of : k, of);
+        } else if (st.map_total && st.current[0])
             snprintf(status, scap, "Map %d of %d: %.60s (%d%%)", st.done + 1, st.maps, st.current,
                      (int)(st.map_done * 100 / st.map_total));
         else
@@ -1105,7 +1197,20 @@ static void pl_status(char *status, size_t scap, char *label, size_t lcap)
         if (!g_sel_pl_saved)
             snprintf(label, lcap, "Retry");
     } else if (have && st.state == BEATSAVERDOWNLOADER_CANCELLED) {
-        snprintf(status, scap, "Cancelled after %d of %d maps", st.done, st.maps);
+        if (g_sel_local)
+            snprintf(status, scap, "Cancelled: %d new", st.installed);
+        else
+            snprintf(status, scap, "Cancelled after %d of %d maps", st.done, st.maps);
+    } else if (g_sel_local && g_pl_armed == p->id) {
+        snprintf(status, scap, "%d maps missing: press again to get them all", g_sel_missing);
+    } else if (g_sel_local) {
+        int custom = p->maps - g_sel_builtin;
+        if (g_sel_missing)
+            snprintf(status, scap, "%d of %d map%s missing", g_sel_missing, custom, custom == 1 ? "" : "s");
+        else if (custom > 0)
+            snprintf(status, scap, "All maps on this console");
+        else
+            snprintf(status, scap, "Only the game's own levels");
     } else if (g_pl_armed == p->id) {
         snprintf(label, lcap, "Download all");
         if (p->duration >= 3600)
@@ -1116,6 +1221,13 @@ static void pl_status(char *status, size_t scap, char *label, size_t lcap)
     } else if (g_sel_pl_saved) {
         snprintf(status, scap, "On this console: a pack in Custom Levels");
     }
+    // The second button (next to Play): Update, or for a playlist file, its missing maps.
+    if (!g_sel_local)
+        snprintf(label2, l2cap, "Update");
+    else if (g_pl_armed == p->id)
+        snprintf(label2, l2cap, "Get all %d", g_sel_missing);
+    else
+        snprintf(label2, l2cap, "Get %d missing", g_sel_missing);
 }
 
 static void update_status(void)
@@ -1123,10 +1235,10 @@ static void update_status(void)
     if (!g_have_sel || !g_d_button)
         return;
     const BsMap *m = &g_sel_map;
-    char status[200] = "", label[32] = "Download";
+    char status[200] = "", label[32] = "Download", label2[32] = "";
     int interactable = 1;
     if (g_sel_is_pl) {
-        pl_status(status, sizeof(status), label, sizeof(label));
+        pl_status(status, sizeof(status), label, sizeof(label), label2, sizeof(label2));
     } else {
         UiRequest *r = request_for(m->key);
         BeatSaverDownloaderStatus st;
@@ -1166,7 +1278,8 @@ static void update_status(void)
             }
         }
     }
-    int two = g_sel_is_pl && g_sel_pl_saved && !pl_running(); // Play + Update
+    // Play + Update (a playlist file: Play + its missing maps, while it has some)
+    int two = g_sel_is_pl && g_sel_pl_saved && !pl_running() && (!g_sel_local || g_sel_missing > 0);
     if (g_d_button2 && two != g_two_buttons) {
         place(game_object(g_d_button), two ? 0.52f : 0.30f, 0.00f, two ? 0.90f : 0.70f, 0.10f);
         place(game_object(g_d_button2), 0.10f, 0.00f, 0.48f, 0.10f);
@@ -1180,6 +1293,10 @@ static void update_status(void)
     if (strcmp(label, g_last_label) != 0) {
         set_text(g_d_button_text, label);
         snprintf(g_last_label, sizeof(g_last_label), "%s", label);
+    }
+    if (two && g_d_button2_text && strcmp(label2, g_last_label2) != 0) {
+        set_text(g_d_button2_text, label2);
+        snprintf(g_last_label2, sizeof(g_last_label2), "%s", label2);
     }
     if (interactable != g_last_interactable) {
         set_bool_prop(g_d_button, "UnityEngine.UI", "Selectable", "set_interactable", interactable);
@@ -1256,6 +1373,17 @@ static void ui_tick(void)
         g_ui_pl[i].last_state = st.state;
         if (!st.file[0])
             continue;
+        if (st.state >= BEATSAVERDOWNLOADER_INSTALLED) // finished: the maps it got aren't missing any more
+            for (int k = 0; k < list_count(); k++)
+                if (g_items[k].local && g_items[k].pl.id == g_ui_pl[i].pl_id) {
+                    int left = g_items[k].missing - st.installed;
+                    g_items[k].missing = left > 0 ? left : 0;
+                    if (g_sel_is_pl && g_sel_local && g_sel_pl.id == g_ui_pl[i].pl_id && g_selected == k) {
+                        g_sel_missing = g_items[k].missing;
+                        show_playlist(k); // the counts in the details
+                    }
+                    finished_one = 1;
+                }
         // Saved (it is once maps download): the row's heart, and "Update" from now on.
         for (int k = 0; k < list_count(); k++)
             if (g_items[k].is_pl && g_items[k].pl.id == g_ui_pl[i].pl_id && !g_items[k].saved) {
@@ -1310,7 +1438,7 @@ static void build_sort(void *view_t)
     set_vec2(t, "set_anchorMin", 0.5f, 1);
     set_vec2(t, "set_anchorMax", 0.5f, 1);
     set_vec2(t, "set_pivot", 0.5f, 1);
-    set_vec2(t, "set_sizeDelta", 80, 5.5f);
+    set_vec2(t, "set_sizeDelta", 100, 5.5f);
     set_vec2(t, "set_anchoredPosition", 0, -6.5f);
     set_active(go, 1);
 }
@@ -1348,8 +1476,8 @@ static void on_keyboard_ok(void *context, const MethodInfo *method)
         t[--n] = 0;
     LOG("ui: keyboard OK, search text \"%s\"", t);
     // Text: best match first, unless "Top rated" is chosen; no text: back to the newest maps (or top rated).
-    // Playlists: the text searches playlists.
-    int sort = g_list_sort == SORT_RATING || g_list_sort == SORT_PLAYLISTS ? g_list_sort
+    // Playlists: the text searches playlists; On console: it filters them by title.
+    int sort = g_list_sort == SORT_RATING || g_list_sort == SORT_PLAYLISTS || g_list_sort == SORT_LOCAL ? g_list_sort
                : *t                                                       ? SORT_RELEVANCE
                                                                           : SORT_NEWEST;
     sort_select(sort);
@@ -1490,7 +1618,7 @@ static void forget_screen(void)
     g_two_buttons = -1;
     g_detail_handle = 0;
     g_selected = -1;
-    g_last_status[0] = g_last_label[0] = 0;
+    g_last_status[0] = g_last_label[0] = g_last_label2[0] = 0;
     g_last_interactable = -1;
     g_flow = g_view = g_table = g_input = g_sort_ctl = NULL;
     g_flow_handle = g_view_handle = 0;
@@ -1582,6 +1710,22 @@ static float hook_cell_size(void *self, int32_t idx, const MethodInfo *mi)
     return AT(self, LCTV_CELL_HEIGHT, float);
 }
 
+// The cell's BPM icon ("BpmIcon", next to the BPM text; checked on the console): a playlist row has no BPM. Cells
+// are reused, so map rows switch it on again.
+static void cell_bpm_icon(void *cell, int on)
+{
+    void *text = AT(cell, CELL_BPM, void *);
+    void *parent = text ? call("Transform.parent", N("UnityEngine", "Transform", "get_parent", 0),
+                               transform_of(game_object(text)), NULL)
+                        : NULL;
+    if (!parent)
+        return;
+    void *args[1] = {il2cpp.string_new("BpmIcon")};
+    void *icon = call("Transform.Find", M("UnityEngine", "Transform", RVA_TRANSFORM_FIND), parent, args);
+    if (icon)
+        set_active(game_object(icon), on);
+}
+
 static void *hook_cell_for_idx(void *self, void *table_view, int32_t idx, const MethodInfo *mi)
 {
     if (!is_ours(self))
@@ -1605,7 +1749,21 @@ static void *hook_cell_for_idx(void *self, void *table_view, int32_t idx, const 
         const BsPlaylist *p = &g_items[idx].pl;
         char author[200], duration[16];
         snprintf(author, sizeof(author), "%d maps, by %s", p->maps, p->owner);
-        if (p->duration >= 3600)
+        if (g_items[idx].local) {
+            int custom = p->maps - g_items[idx].builtin;
+            int n = snprintf(author, sizeof(author), "%d map%s, ", p->maps, p->maps == 1 ? "" : "s");
+            if (custom <= 0)
+                snprintf(author + n, sizeof(author) - n, "the game's own");
+            else if (g_items[idx].missing)
+                snprintf(author + n, sizeof(author) - n, "%d missing", g_items[idx].missing);
+            else
+                snprintf(author + n, sizeof(author) - n, "all here");
+            if (p->owner[0] && strlen(author) + 4 < sizeof(author))
+                snprintf(author + strlen(author), sizeof(author) - strlen(author), ", by %s", p->owner);
+        }
+        if (g_items[idx].local)
+            duration[0] = 0; // a .bplist doesn't say
+        else if (p->duration >= 3600)
             snprintf(duration, sizeof(duration), "%dh %02dm", p->duration / 3600, p->duration / 60 % 60);
         else
             snprintf(duration, sizeof(duration), "%d:%02d", p->duration / 60, p->duration % 60);
@@ -1617,7 +1775,9 @@ static void *hook_cell_for_idx(void *self, void *table_view, int32_t idx, const 
         void *sargs[1] = {sprite ? sprite : AT(cell, CELL_DEFAULT_COVER, void *)};
         if (AT(cell, CELL_COVER, void *))
             call("Image.sprite", N("UnityEngine.UI", "Image", "set_sprite", 1), AT(cell, CELL_COVER, void *), sargs);
-        set_enabled(AT(cell, CELL_FAVORITE, void *), g_items[idx].saved); // on the console
+        // The heart: on the console (On console: all its maps are)
+        set_enabled(AT(cell, CELL_FAVORITE, void *), g_items[idx].local ? g_items[idx].missing == 0 : g_items[idx].saved);
+        cell_bpm_icon(cell, 0);
         if (AT(cell, CELL_PROMO_GO, void *))
             set_active(AT(cell, CELL_PROMO_GO, void *), 0);
         if (AT(cell, CELL_UPDATED_GO, void *))
@@ -1633,6 +1793,7 @@ static void *hook_cell_for_idx(void *self, void *table_view, int32_t idx, const 
     set_text(AT(cell, CELL_AUTHOR, void *), author);
     set_text(AT(cell, CELL_DURATION, void *), duration);
     set_text(AT(cell, CELL_BPM, void *), bpm);
+    cell_bpm_icon(cell, 1); // cells are reused: a playlist row may have hidden it
     void *sprite = cover_sprite(idx);
     if (!sprite)
         sprite = AT(cell, CELL_DEFAULT_COVER, void *);
@@ -1732,6 +1893,65 @@ static int buf_sink(void *ctx, const void *data, size_t size)
     return 0;
 }
 
+// A playlist file's id in the UI (negative: BeatSaver's ids are positive), the same for its path in every scan.
+static int local_id(const char *path)
+{
+    uint32_t h = 2166136261u;
+    for (const char *p = path; *p; p++)
+        h = (h ^ (uint8_t)*p) * 16777619u;
+    return -(int)(h & 0x3fffffff) - 1;
+}
+
+static int contains_nocase(const char *text, const char *word)
+{
+    size_t n = strlen(word);
+    for (; *text; text++)
+        if (strncasecmp(text, word, n) == 0)
+            return 1;
+    return n == 0;
+}
+
+// "On console": the playlist files, read on the loader thread (file reads; the missing maps checked with CustomMaps).
+static void load_local(int gen, const char *query)
+{
+    static PlaylistLocal found[LIST_MAX];
+    int n = playlist_scan(found, LIST_MAX);
+    LIST_LOCK();
+    if (gen == g_list_gen) {
+        int k = 0;
+        for (int i = 0; i < n && g_count + k < LIST_MAX; i++) {
+            const PlaylistLocal *f = &found[i];
+            if (query[0] && !contains_nocase(f->title, query))
+                continue;
+            Item *it = &g_items[g_count + k++];
+            memset(&it->map, 0, sizeof(it->map));
+            memset(&it->pl, 0, sizeof(it->pl));
+            it->is_pl = 1;
+            it->local = 1;
+            it->saved = 1;
+            it->pl.id = local_id(f->path);
+            snprintf(it->pl.name, sizeof(it->pl.name), "%s", f->title);
+            snprintf(it->pl.owner, sizeof(it->pl.owner), "%s", f->author);
+            it->pl.maps = f->maps;
+            snprintf(it->path, sizeof(it->path), "%s", f->path);
+            it->missing = f->missing;
+            it->builtin = f->builtin;
+            snprintf(it->map.key, sizeof(it->map.key), "pl%d", it->pl.id);
+            snprintf(it->map.name, sizeof(it->map.name), "%s", f->title);
+            it->cover_state = COVER_DONE; // the cover is the pack's (CustomMaps made it)
+            it->cover = NULL;
+            it->sprite = NULL;
+            it->sprite_handle = 0;
+        }
+        __atomic_store_n(&g_count, g_count + k, __ATOMIC_RELEASE);
+        g_list_more = 0;
+        g_list_loading = g_job_pending;
+        g_rows_dirty = 1;
+        LOG("ui: list: %d playlist files%s%s", k, query[0] ? " matching " : "", query);
+    }
+    LIST_UNLOCK();
+}
+
 static void load_page(void)
 {
     LIST_LOCK();
@@ -1743,6 +1963,10 @@ static void load_page(void)
     g_job_pending = 0;
     LIST_UNLOCK();
 
+    if (sort == SORT_LOCAL) {
+        load_local(gen, query);
+        return;
+    }
     char err[160] = "";
     int pl = sort == SORT_PLAYLISTS;
     int rc = pl       ? bs_search_playlists(query, page, &g_stage_pl, err, sizeof(err))
@@ -1767,6 +1991,7 @@ static void load_page(void)
             for (int k = 0; k < n; k++) {
                 Item *it = &g_items[g_count + k];
                 it->is_pl = pl;
+                it->local = 0;
                 if (pl) {
                     memset(&it->map, 0, sizeof(it->map));
                     it->pl = g_stage_pl.lists[k];

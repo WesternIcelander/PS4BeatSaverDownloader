@@ -74,3 +74,21 @@ int bfs_write_text(const char *path, const char *text)
     bfs_close(fd);
     return rc;
 }
+
+int bfs_list(const char *path, void (*fn)(const char *name, int is_dir, void *ctx), void *ctx)
+{
+    DIR *d = opendir(path);
+    if (!d)
+        return -1;
+    struct dirent *e;
+    while ((e = readdir(d)) != NULL) {
+        if (strcmp(e->d_name, ".") == 0 || strcmp(e->d_name, "..") == 0)
+            continue;
+        char child[1024];
+        struct stat st;
+        snprintf(child, sizeof(child), "%s/%s", path, e->d_name);
+        fn(e->d_name, lstat(child, &st) == 0 && S_ISDIR(st.st_mode), ctx);
+    }
+    closedir(d);
+    return 0;
+}

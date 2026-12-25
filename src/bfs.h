@@ -19,3 +19,5 @@ int bfs_rename(const char *from, const char *to);
 int bfs_remove(const char *path);      // a file
 int bfs_remove_tree(const char *path); // a directory and everything in it (no symlinks followed); 0 if gone
 int bfs_write_text(const char *path, const char *text);
+// Calls fn for each entry of a directory (not "." or ".."). 0, or -1 if it can't be opened.
+int bfs_list(const char *path, void (*fn)(const char *name, int is_dir, void *ctx), void *ctx);

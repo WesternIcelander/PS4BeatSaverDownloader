@@ -98,3 +98,25 @@ int bfs_write_text(const char *path, const char *text)
     bfs_close(fd);
     return rc;
 }
+
+int bfs_list(const char *path, void (*fn)(const char *name, int is_dir, void *ctx), void *ctx)
+{
+    int fd = sceKernelOpen(path, O_RDONLY_ | O_DIRECTORY_, 0);
+    if (fd < 0)
+        return -1;
+    char buf[4096];
+    int n;
+    while ((n = sceKernelGetdents(fd, buf, sizeof(buf))) > 0) {
+        for (int off = 0; off < n;) {
+            KDirent *d = (KDirent *)(buf + off);
+            if (d->d_reclen == 0)
+                break;
+            off += d->d_reclen;
+            if (d->d_fileno == 0 || strcmp(d->d_name, ".") == 0 || strcmp(d->d_name, "..") == 0)
+                continue;
+            fn(d->d_name, d->d_type == DT_DIR_, ctx);
+        }
+    }
+    sceKernelClose(fd);
+    return 0;
+}
